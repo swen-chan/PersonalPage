@@ -9,6 +9,7 @@ const zhUrl = rootUrl + "zh/";
 const personId = rootUrl + "#swen-chan";
 const socialImageUrl = rootUrl + "assets/social/swen-chan-og.png";
 const canonicalEipUrl = "https://github.com/EIP-Playground/EIP-Playground";
+const recentTechnicalOrg = "FunDeSci / DeSci Asia";
 
 const pages = [
   {
@@ -192,6 +193,10 @@ for (const page of pages) {
     (tag) => getAttribute(tag, "href") === canonicalEipUrl,
   );
   assert.ok(eipLink, page.file + " must link to the organization EIP repository");
+  assert.ok(
+    html.includes(recentTechnicalOrg),
+    page.file + " must include the recent FunDeSci technical role",
+  );
   assert.doesNotMatch(html, /Shenzhen|深圳/, page.file + " must stay location-neutral");
   assertLocalReferencesExist(html, page);
 
@@ -246,6 +251,11 @@ assert.match(
 );
 const appEipMatch = app.match(/eipPlayground:\s*["']([^"']+)["']/);
 assert.equal(appEipMatch?.[1], canonicalEipUrl);
+assert.equal(
+  app.split(recentTechnicalOrg).length - 1,
+  2,
+  "Runtime copy must include the recent technical role in both languages",
+);
 assert.match(
   app,
   /document\.documentElement\.lang\.toLowerCase\(\)\.startsWith\(["']zh["']\)/,
@@ -257,5 +267,5 @@ assert.match(app, /new URL\(["']\.["'], document\.currentScript\?\.src/);
 assert.doesNotMatch(app, /Shenzhen|深圳/, "Bilingual identity copy must stay location-neutral");
 
 console.log(
-  "SEO checks passed: localized canonicals, reciprocal hreflang, static content, social cards, JSON-LD, assets, sitemap, and project links.",
+  "SEO checks passed: localized canonicals, reciprocal hreflang, recent-role content, social cards, JSON-LD, assets, sitemap, and project links.",
 );

@@ -29,9 +29,9 @@ const inquiryMailto =
 
 const copy = {
   en: {
-    pageTitle: "Swen Chan | AI Product & Embedded Systems Builder",
+    pageTitle: "Swen Chan | AI Product & Technology Builder",
     metaDescription:
-      "Swen Chan is a founder and product and technology builder creating 0-to-1 AI products, developer tools, and embedded systems.",
+      "Swen Chan is a founder and hands-on product and technology builder working across full-stack Web3 platforms, AI workflows, and embedded systems.",
     navigationLabel: "Primary navigation",
     languageLabel: "Language switch",
     nav: {
@@ -41,19 +41,19 @@ const copy = {
       contact: "Contact",
     },
     heroKicker: "Founder & Product / Technology Builder",
-    heroTitle: "Building 0-to-1 products across AI, Web3, and embedded systems.",
+    heroTitle: "Building products across AI, full-stack Web3, and embedded systems.",
     heroIntro:
-      "I work from user discovery and product definition through AI workflows, software prototypes, and hardware-software integration.",
+      "I work from user discovery and product definition through full-stack delivery, AI workflows, and hardware-software integration.",
     availability:
       "Open to remote and international product and technology roles, and selected collaborations",
     primaryCta: "View selected work",
     secondaryCta: "Contact me",
     heroCardLabel: "Current focus",
-    heroCardTitle: "Hands-on work, from product definition to implementation.",
+    heroCardTitle: "Current technical work, from platform maintenance to embedded systems.",
     heroCardList: [
+      "Maintaining FunDeSci's React / Node.js platform and shipping tested wallet UX fixes.",
       "Leading software and embedded systems development for Puff.",
-      "Building Deal Agent for hospitality commerce, operations, and programmable payments.",
-      "Working across AI products, developer tools, and hardware-software integration.",
+      "Building Deal Agent for hospitality commerce and operations.",
     ],
     signalsLabel: "Selected outcomes",
     signals: [
@@ -150,10 +150,17 @@ const copy = {
       },
     ],
     experienceEyebrow: "Experience",
-    experienceTitle: "Product, ecosystem, education, and evaluation work.",
+    experienceTitle: "Technical delivery, product, ecosystem, and evaluation work.",
     experienceIntro:
-      "Roles that show how I work across market context, technical execution, and delivery.",
+      "Roles that show how I move between user context, hands-on engineering, and delivery.",
     experience: [
+      {
+        date: "Sep 2026 - Present",
+        organization: "FunDeSci / DeSci Asia",
+        role: "Technical Lead (Volunteer) · Code contributor since Jul 2026",
+        description:
+          "Maintain the React / Node.js (Express) platform, triage user issues, refine frontend UX, and support MongoDB-backed operations. Shipped tested ENS wallet-display and safe profile-prefill flows in merged PRs #2-4, and fixed a wallet-signer mismatch in donation approval checks.",
+      },
       {
         date: "Jun - Aug 2026",
         organization: "Virtuals / EconomyOS",
@@ -178,7 +185,7 @@ const copy = {
     ],
     capabilitiesEyebrow: "Capabilities",
     capabilitiesTitle:
-      "Useful across product, software, hardware, and ecosystem boundaries.",
+      "Useful across product, full-stack software, hardware, and ecosystem boundaries.",
     capabilitiesIntro:
       "My strongest contribution is connecting these disciplines around a concrete product or program outcome.",
     capabilities: [
@@ -191,8 +198,8 @@ const copy = {
         text: "AI-agent workflows, applied AI products, Python, data analysis, model evaluation, and statistical validation.",
       },
       {
-        title: "Software & Embedded",
-        text: "ESP32, BLE, embedded state machines, sensor integration, actuator control, and hardware-software integration.",
+        title: "Full-Stack & Embedded Systems",
+        text: "React, Node.js / Express, REST APIs, MongoDB, wallet UX, ESP32, BLE, and hardware-software integration.",
       },
       {
         title: "Ecosystem & Education",
@@ -241,9 +248,9 @@ const copy = {
     ],
   },
   zh: {
-    pageTitle: "Swen Chan | AI 产品与嵌入式系统建设者",
+    pageTitle: "Swen Chan | AI 产品与技术建设者",
     metaDescription:
-      "Swen Chan 是创业者与产品技术建设者，专注从 0 到 1 推进 AI 产品、开发者工具与嵌入式系统。",
+      "Swen Chan 是创业者与一线产品技术建设者，实践方向横跨全栈 Web3 平台、AI 工作流与嵌入式系统。",
     navigationLabel: "主导航",
     languageLabel: "语言切换",
     nav: {
@@ -253,18 +260,18 @@ const copy = {
       contact: "联系",
     },
     heroKicker: "创业者与产品 / 技术建设者",
-    heroTitle: "构建横跨 AI、Web3 与嵌入式系统的 0-to-1 产品。",
+    heroTitle: "构建横跨 AI、全栈 Web3 与嵌入式系统的产品。",
     heroIntro:
-      "从用户探索和产品定义，一直推进到 AI 工作流、软件原型与软硬件整合。",
+      "从用户探索和产品定义，一直推进到全栈交付、AI 工作流与软硬件整合。",
     availability: "开放远程与国际化的产品、技术岗位，以及合适的合作机会",
     primaryCta: "查看代表项目",
     secondaryCta: "联系我",
     heroCardLabel: "当前重点",
-    heroCardTitle: "从产品定义到具体实现，保持一线动手。",
+    heroCardTitle: "当前技术工作，从平台维护到嵌入式系统。",
     heroCardList: [
+      "维护 FunDeSci 的 React / Node.js 平台，并交付经过测试的钱包体验修复。",
       "负责 Puff 的软件与嵌入式系统开发。",
-      "推进连接酒店商业、运营、库存工作流与可编程支付的 Deal Agent。",
-      "持续实践 AI 产品、开发者工具与软硬件整合。",
+      "推进面向酒店商业与运营场景的 Deal Agent。",
     ],
     signalsLabel: "代表成果",
     signals: [
@@ -345,10 +352,17 @@ const copy = {
       },
     ],
     experienceEyebrow: "经历",
-    experienceTitle: "产品、生态、教育与模型评估实践。",
+    experienceTitle: "技术交付、产品、生态与评估实践。",
     experienceIntro:
-      "这些经历体现了我如何在市场语境、技术执行和项目交付之间切换。",
+      "这些经历体现了我如何在用户语境、一线工程与项目交付之间切换。",
     experience: [
+      {
+        date: "2026.09 - 至今",
+        organization: "FunDeSci / DeSci Asia",
+        role: "技术负责人（志愿者）· 2026.07 起参与代码贡献",
+        description:
+          "维护 React / Node.js（Express）平台，处理用户问题、优化前端体验，并支持基于 MongoDB 的业务操作。通过测试交付 ENS 钱包展示与安全的资料预填流程（合并 PR #2-4），并修复捐赠授权检查中的钱包签名者不一致问题。",
+      },
       {
         date: "2026.06 - 2026.08",
         organization: "Virtuals / EconomyOS",
@@ -372,7 +386,7 @@ const copy = {
       },
     ],
     capabilitiesEyebrow: "核心能力",
-    capabilitiesTitle: "在产品、软件、硬件与生态边界之间推进工作。",
+    capabilitiesTitle: "在产品、全栈软件、硬件与生态边界之间推进工作。",
     capabilitiesIntro:
       "我的主要价值，是围绕一个具体产品或项目结果，把不同能力连接起来。",
     capabilities: [
@@ -385,8 +399,8 @@ const copy = {
         text: "AI Agent 工作流、应用型 AI 产品、Python、数据分析、模型评估与统计验证。",
       },
       {
-        title: "软件与嵌入式",
-        text: "ESP32、BLE、嵌入式状态机、传感器集成、执行器控制与软硬件整合。",
+        title: "全栈与嵌入式系统",
+        text: "React、Node.js / Express、REST API、MongoDB、钱包体验、ESP32、BLE 与软硬件整合。",
       },
       {
         title: "生态与教育",
