@@ -215,9 +215,7 @@ h2,
 h3,
 .button,
 .signal-item strong,
-.timeline-date,
-.capability-index,
-.capability-card-index {
+.timeline-date {
   font-family: "Space Grotesk", "Noto Sans SC", sans-serif;
 }
 
@@ -299,8 +297,7 @@ main {
 .panel,
 .signal-track,
 .project-card,
-.timeline,
-.capability-card {
+.timeline {
   border: 1px solid rgba(255, 255, 255, 0.56);
   box-shadow: var(--shadow);
 }
@@ -407,7 +404,6 @@ h3 {
 .section-intro,
 .project-card > p:not(.project-role, .project-detail),
 .timeline-item > div > p:last-child,
-.capability-card > p:last-child,
 .contact-note {
   color: var(--muted);
   line-height: 1.7;
@@ -1255,42 +1251,6 @@ h3 {
   margin: 10px 0 0;
 }
 
-.capability-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  padding-bottom: 20px;
-}
-
-.capability-card {
-  min-height: 265px;
-  padding: 22px;
-  border-radius: var(--radius-lg);
-  background: rgba(255, 252, 245, 0.74);
-}
-
-.capability-card:nth-child(even) {
-  transform: translateY(20px);
-}
-
-.capability-index,
-.capability-card-index {
-  margin: 0 0 54px;
-  color: var(--warm);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
-.capability-card h3 {
-  font-size: 1.17rem;
-}
-
-.capability-card > p:last-child {
-  margin: 12px 0 0;
-  font-size: 0.92rem;
-}
-
 .contact-card {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.55fr);
@@ -1373,7 +1333,6 @@ h3 {
 .signal-strip,
 .project-card,
 .timeline,
-.capability-card,
 .contact-card {
   animation: rise 0.65s ease both;
 }
@@ -1382,18 +1341,15 @@ h3 {
   animation-delay: 0.08s;
 }
 
-.project-card:nth-child(2),
-.capability-card:nth-child(2) {
+.project-card:nth-child(2) {
   animation-delay: 0.06s;
 }
 
-.project-card:nth-child(3),
-.capability-card:nth-child(3) {
+.project-card:nth-child(3) {
   animation-delay: 0.12s;
 }
 
-.project-card:nth-child(4),
-.capability-card:nth-child(4) {
+.project-card:nth-child(4) {
   animation-delay: 0.18s;
 }
 
@@ -1450,10 +1406,6 @@ h3 {
     transition-duration: 0.01ms !important;
   }
 
-  .capability-card:nth-child(even) {
-    transform: none;
-  }
-
   .atlas-path-dashed,
   .atlas-drift-one,
   .atlas-drift-two,
@@ -1480,15 +1432,6 @@ h3 {
   .contact-card {
     grid-template-columns: 1fr;
     gap: 24px;
-  }
-
-  .capability-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding-bottom: 0;
-  }
-
-  .capability-card:nth-child(even) {
-    transform: none;
   }
 }
 
@@ -1638,19 +1581,6 @@ h3 {
     grid-template-columns: 1fr;
     gap: 12px;
     padding: 22px;
-  }
-
-  .capability-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .capability-card {
-    min-height: 220px;
-  }
-
-  .capability-index,
-  .capability-card-index {
-    margin-bottom: 38px;
   }
 
   .contact-card {

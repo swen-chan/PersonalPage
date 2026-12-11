@@ -39,7 +39,6 @@ const copy = {
     nav: {
       work: "Work",
       experience: "Experience",
-      capabilities: "Capabilities",
       contact: "Contact",
     },
     heroKicker: "Founder & Product / Technology Builder",
@@ -218,29 +217,6 @@ const copy = {
           "Led the Python-based analysis and model evaluation module, including automated scoring analysis, human-rating comparison, and reliability assessment.",
       },
     ],
-    capabilitiesEyebrow: "Capabilities",
-    capabilitiesTitle:
-      "Useful across product, full-stack software, hardware, and ecosystem boundaries.",
-    capabilitiesIntro:
-      "My strongest contribution is connecting these disciplines around a concrete product or program outcome.",
-    capabilities: [
-      {
-        title: "Product & Execution",
-        text: "0-to-1 product development, product strategy, rapid prototyping, user discovery, and cross-functional execution.",
-      },
-      {
-        title: "AI & Data",
-        text: "AI-agent workflows, applied AI products, Python, data analysis, model evaluation, and statistical validation.",
-      },
-      {
-        title: "Full-Stack & Embedded Systems",
-        text: "React, Node.js / Express, REST APIs, MongoDB, wallet UX, ESP32, BLE, and hardware-software integration.",
-      },
-      {
-        title: "Ecosystem & Education",
-        text: "Developer education, curriculum and program design, partner coordination, community operations, and bilingual delivery.",
-      },
-    ],
     contactEyebrow: "Contact",
     contactTitle:
       "If my background fits what you are building, send me a concise note.",
@@ -272,7 +248,6 @@ const copy = {
     nav: {
       work: "项目",
       experience: "经历",
-      capabilities: "能力",
       contact: "联系",
     },
     heroKicker: "创业者与产品 / 技术建设者",
@@ -431,28 +406,6 @@ const copy = {
           "负责 Python 数据分析与模型评估模块，包括自动评分分析、与人工评分对比及可靠性评估。",
       },
     ],
-    capabilitiesEyebrow: "核心能力",
-    capabilitiesTitle: "在产品、全栈软件、硬件与生态边界之间推进工作。",
-    capabilitiesIntro:
-      "我的主要价值，是围绕一个具体产品或项目结果，把不同能力连接起来。",
-    capabilities: [
-      {
-        title: "产品与执行",
-        text: "0-to-1 产品开发、产品策略、快速原型、用户探索与跨团队执行。",
-      },
-      {
-        title: "AI 与数据",
-        text: "AI Agent 工作流、应用型 AI 产品、Python、数据分析、模型评估与统计验证。",
-      },
-      {
-        title: "全栈与嵌入式系统",
-        text: "React、Node.js / Express、REST API、MongoDB、钱包体验、ESP32、BLE 与软硬件整合。",
-      },
-      {
-        title: "生态与教育",
-        text: "开发者教育、课程与项目设计、合作方协调、社区运营与双语交付。",
-      },
-    ],
     contactEyebrow: "联系",
     contactTitle: "如果我的经历与你正在做的事情契合，欢迎发一段简洁的信息。",
     contactIntro:
@@ -507,7 +460,6 @@ const elements = {
   languageSwitch: document.querySelector(".lang-switch"),
   navWork: byId("navWork"),
   navExperience: byId("navExperience"),
-  navCapabilities: byId("navCapabilities"),
   navContact: byId("navContact"),
   heroKicker: byId("heroKicker"),
   heroTitle: byId("heroTitle"),
@@ -528,10 +480,6 @@ const elements = {
   experienceTitle: byId("experienceTitle"),
   experienceIntro: byId("experienceIntro"),
   experienceList: byId("experienceList"),
-  capabilitiesEyebrow: byId("capabilitiesEyebrow"),
-  capabilitiesTitle: byId("capabilitiesTitle"),
-  capabilitiesIntro: byId("capabilitiesIntro"),
-  capabilityGrid: byId("capabilityGrid"),
   contactEyebrow: byId("contactEyebrow"),
   contactTitle: byId("contactTitle"),
   contactIntro: byId("contactIntro"),
@@ -1097,23 +1045,6 @@ function renderExperience(items) {
   });
 }
 
-function renderNumberedCards(container, items, className) {
-  container.replaceChildren();
-  items.forEach((item, index) => {
-    const card = document.createElement("article");
-    card.className = className;
-    const number = document.createElement("p");
-    number.className = `${className}-index`;
-    number.textContent = String(index + 1).padStart(2, "0");
-    const title = document.createElement("h3");
-    title.textContent = item.title;
-    const text = document.createElement("p");
-    text.textContent = item.text;
-    card.append(number, title, text);
-    container.append(card);
-  });
-}
-
 function updateMetadata(content) {
   document.title = content.pageTitle;
   const description = document.querySelector('meta[name="description"]');
@@ -1138,7 +1069,6 @@ function renderLanguage(lang) {
   elements.languageSwitch.setAttribute("aria-label", content.languageLabel);
   elements.navWork.textContent = content.nav.work;
   elements.navExperience.textContent = content.nav.experience;
-  elements.navCapabilities.textContent = content.nav.capabilities;
   elements.navContact.textContent = content.nav.contact;
   elements.heroKicker.textContent = content.heroKicker;
   elements.heroTitle.textContent = content.heroTitle;
@@ -1163,9 +1093,6 @@ function renderLanguage(lang) {
   elements.experienceEyebrow.textContent = content.experienceEyebrow;
   elements.experienceTitle.textContent = content.experienceTitle;
   elements.experienceIntro.textContent = content.experienceIntro;
-  elements.capabilitiesEyebrow.textContent = content.capabilitiesEyebrow;
-  elements.capabilitiesTitle.textContent = content.capabilitiesTitle;
-  elements.capabilitiesIntro.textContent = content.capabilitiesIntro;
   elements.contactEyebrow.textContent = content.contactEyebrow;
   elements.contactTitle.textContent = content.contactTitle;
   elements.contactIntro.textContent = content.contactIntro;
@@ -1177,7 +1104,6 @@ function renderLanguage(lang) {
   renderSignals(content.signals, content);
   renderProjects(content.projects, content.projectNavigationLabel);
   renderExperience(content.experience);
-  renderNumberedCards(elements.capabilityGrid, content.capabilities, "capability-card");
 
   elements.contactActions.replaceChildren();
   content.contactActions.forEach((action) => {

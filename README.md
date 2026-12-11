@@ -13,7 +13,6 @@ The page is designed for three audiences:
 - Hero: positioning, remote and international availability, current focus, and contact links
 - Selected Work: Xiangji, Puff, AI × Web3 School, Deal Agent, and EIP Playground
 - Experience: Xiangji founder & full-stack product delivery, FunDeSci technical leadership, plus selected ecosystem, education, and evaluation work
-- Capabilities: product, AI/data, full-stack and embedded systems, and ecosystem work
 - Contact
 
 The source resume is not copied into this repository because it contains private contact information.
