@@ -13,6 +13,8 @@ const profile = {
     github: "https://github.com/swen-chan",
     telegram: "https://t.me/redemptionandy",
     x: "https://x.com/SwenChan",
+    xiangjiAward:
+      "https://x.com/SwenChan/status/2127302414114177381?a=lmG_EmDxRGYl27eezCM&s=20",
     dealAgentX: "https://x.com/DealAgentX",
     dealAgentDemo: "https://youtu.be/gT6-i7709qg?si=DhPN-qFMMHsZE-E1",
     dealAgentAward: "https://x.com/SwenChan/status/2046253680199098439?s=20",
@@ -51,16 +53,16 @@ const copy = {
     heroCardLabel: "Current focus",
     heroCardTitle: "Current technical work, from platform maintenance to embedded systems.",
     heroCardList: [
+      "Building Xiangji's node-merchant map and dual-OAuth platform across 30 Rural Construction DAO nodes.",
       "Maintaining FunDeSci's React / Node.js platform and shipping tested wallet UX fixes.",
       "Leading software and embedded systems development for Puff.",
       "Building Deal Agent for hospitality commerce and operations.",
     ],
     signalsLabel: "Selected outcomes",
+    signalsNavLabel: "Scroll selected outcomes",
+    signalsPrevLabel: "Previous outcomes",
+    signalsNextLabel: "More outcomes",
     signals: [
-      {
-        value: "1st Place",
-        label: "The Scaling Summit AI Agent Demo Day",
-      },
       {
         value: "15 selected",
         label: "Sequoia China AGI Builders, from nearly 2,000 applicants",
@@ -70,6 +72,14 @@ const copy = {
         label: "AI × Web3 School participants",
       },
       {
+        value: "1st Place",
+        label: "The Scaling Summit AI Agent Demo Day",
+      },
+      {
+        value: "1st Place",
+        label: "2nd Rural Hackathon",
+      },
+      {
         value: "2nd Place",
         label: "Spark AI Hackathon",
       },
@@ -77,9 +87,28 @@ const copy = {
     workEyebrow: "Selected work",
     workTitle: "Products and programs I have helped move from idea to reality.",
     workIntro:
-      "A focused selection across embedded products, AI-native commerce, developer tools, and ecosystem education.",
+      "A focused selection across ecosystem platforms, embedded products, AI-native commerce, developer tools, and education.",
     projectNavigationLabel: "Choose a project",
     projects: [
+      {
+        slug: "xiangji",
+        title: "Xiangji",
+        role: "Founder · Nov 2026 - Present",
+        description:
+          "A map-based online exhibition and community discovery platform connecting 30 official Rural Construction DAO nodes with local merchants, stories, and storefronts.",
+        detail:
+          "1st Place at the 2nd Rural Hackathon; features interactive node-merchant mapping, QR onboarding and poster cards, dual OAuth 2.0 identity binding, and community feed sharing.",
+        featured: true,
+        media: {
+          poster: siteAssetUrl("assets/projects/xiangji.jpg?v=20261212"),
+          alt: "Xiangji nationwide node and local merchant exhibition map",
+        },
+        actions: [
+          { label: "Award record", href: profile.links.xiangjiAward, icon: "x" },
+          { label: "Live site", soon: "Coming soon" },
+          { label: "GitHub", soon: "Coming soon" },
+        ],
+      },
       {
         slug: "puff",
         title: "Puff",
@@ -88,7 +117,6 @@ const copy = {
           "A multisensory desktop companion integrating visual expression, motion, sound, scent, and sensor-based interactions.",
         detail:
           "ESP32 control logic · BLE · sensors · actuators · interaction state machines",
-        featured: true,
         media: {
           poster: siteAssetUrl("assets/puff/puff-card.jpg?v=20260912b"),
           video: siteAssetUrl("assets/puff/puff-preview.mp4?v=20260912"),
@@ -154,6 +182,13 @@ const copy = {
     experienceIntro:
       "Roles that show how I move between user context, hands-on engineering, and delivery.",
     experience: [
+      {
+        date: "Nov 2026 - Present",
+        organization: "Xiangji (乡集) · Rural Construction DAO Ecosystem",
+        role: "Founder · 1st Place, 2nd Rural Hackathon",
+        description:
+          "Evolved Xiangji from a 1st-place prototype at the 2nd Rural Hackathon into an ecosystem application across 30 official Rural Construction DAO nodes. Built the TypeScript / Hono and Drizzle (PostgreSQL) backend, zero-bundle Leaflet map frontend, and Aliyun OSS media pipeline, shipping dual OAuth 2.0 (PKCE) identity binding with automatic merchant claiming, community deep-link sharing, and a CLI batch importer for pilot-node onboarding.",
+      },
       {
         date: "Sep 2026 - Present",
         organization: "FunDeSci / DeSci Asia",
@@ -269,23 +304,47 @@ const copy = {
     heroCardLabel: "当前重点",
     heroCardTitle: "当前技术工作，从平台维护到嵌入式系统。",
     heroCardList: [
+      "推进覆盖全国 30 个乡建 DAO 节点的《乡集》地图展览与双 OAuth 身份平台。",
       "维护 FunDeSci 的 React / Node.js 平台，并交付经过测试的钱包体验修复。",
       "负责 Puff 的软件与嵌入式系统开发。",
       "推进面向酒店商业与运营场景的 Deal Agent。",
     ],
     signalsLabel: "代表成果",
+    signalsNavLabel: "左右滑动查看更多代表成果",
+    signalsPrevLabel: "查看前序成果",
+    signalsNextLabel: "查看更多成果",
     signals: [
-      { value: "第一名", label: "The Scaling Summit AI Agent Demo Day" },
       { value: "入选 15 人", label: "红杉中国 AGI Builders，近 2,000 人申请" },
       { value: "1,000+", label: "AI × Web3 School 参与者" },
+      { value: "第一名", label: "The Scaling Summit AI Agent Demo Day" },
+      { value: "一等奖", label: "第二届乡建黑客松" },
       { value: "第二名", label: "Spark AI Hackathon" },
     ],
     workEyebrow: "代表项目",
     workTitle: "把产品和项目从想法推进到真实结果。",
     workIntro:
-      "聚焦展示嵌入式产品、AI 原生商业、开发者工具与生态教育方面的实践。",
+      "聚焦展示生态平台、嵌入式产品、AI 原生商业、开发者工具与教育方面的实践。",
     projectNavigationLabel: "选择项目",
     projects: [
+      {
+        slug: "xiangji",
+        title: "乡集",
+        role: "Founder · 2026.11 - 至今",
+        description:
+          "连接全国 30 个乡建 DAO 官方节点与在地商户的地图式线上展览、风物导览与社区交流平台。",
+        detail:
+          "第二届乡建黑客松一等奖；涵盖全国节点地图导览、商户扫码入驻与展览名片生成、乡建 DAO & Semi 双 OAuth 2.0 数字身份绑定及社区广场联动。",
+        featured: true,
+        media: {
+          poster: siteAssetUrl("assets/projects/xiangji.jpg?v=20261212"),
+          alt: "乡集全国乡建节点与在地商户线上展览地图界面",
+        },
+        actions: [
+          { label: "获奖记录", href: profile.links.xiangjiAward, icon: "x" },
+          { label: "线上站点", soon: "Coming soon" },
+          { label: "GitHub", soon: "Coming soon" },
+        ],
+      },
       {
         slug: "puff",
         title: "Puff",
@@ -293,7 +352,6 @@ const copy = {
         description:
           "一款多感官桌面陪伴设备，整合视觉表达、动作、声音、气味和基于传感器的互动。",
         detail: "ESP32 控制逻辑 · BLE · 传感器 · 执行器 · 交互状态机",
-        featured: true,
         media: {
           poster: siteAssetUrl("assets/puff/puff-card.jpg?v=20260912b"),
           video: siteAssetUrl("assets/puff/puff-preview.mp4?v=20260912"),
@@ -356,6 +414,13 @@ const copy = {
     experienceIntro:
       "这些经历体现了我如何在用户语境、一线工程与项目交付之间切换。",
     experience: [
+      {
+        date: "2026.11 - 至今",
+        organization: "乡集 (Xiangji) · 乡建 DAO 生态",
+        role: "Founder · 第二届乡建黑客松一等奖",
+        description:
+          "将《乡集》从第二届乡建黑客松一等奖原型推进为覆盖全国 30 个乡建 DAO 官方节点的生态应用。主导 TypeScript / Hono + Drizzle（PostgreSQL）后端、零打包依赖 Leaflet 地图前端与阿里云 OSS 媒体链路开发，交付双 OAuth 2.0（PKCE）数字身份绑定与主理人自动认领、社区广场深链分享及试点节点收集包一键导入工具。",
+      },
       {
         date: "2026.09 - 至今",
         organization: "FunDeSci / DeSci Asia",
@@ -547,9 +612,16 @@ function renderQuickLinks(items) {
   });
 }
 
-function renderSignals(items, label) {
+function renderSignals(items, content) {
   elements.signalStrip.replaceChildren();
-  elements.signalStrip.setAttribute("aria-label", label);
+  elements.signalStrip.setAttribute("aria-label", content.signalsLabel);
+
+  const track = document.createElement("div");
+  track.className = "signal-track";
+  track.tabIndex = 0;
+  track.setAttribute("role", "region");
+  track.setAttribute("aria-label", content.signalsLabel);
+
   items.forEach((item) => {
     const card = document.createElement("article");
     card.className = "signal-item";
@@ -558,21 +630,185 @@ function renderSignals(items, label) {
     const text = document.createElement("span");
     text.textContent = item.label;
     card.append(value, text);
-    elements.signalStrip.append(card);
+    track.append(card);
   });
+
+  elements.signalStrip.append(track);
+  setupSignalStrip(track, content);
 }
 
-function createProjectAction({ label, href }) {
+let signalResizeCleanup = null;
+
+function setupSignalStrip(track, content) {
+  signalResizeCleanup?.();
+  signalResizeCleanup = null;
+
+  const parent = elements.signalStrip;
+  parent.querySelector(".signal-nav")?.remove();
+
+  const nav = document.createElement("div");
+  nav.className = "signal-nav";
+  nav.setAttribute("aria-label", content.signalsNavLabel);
+
+  const prevBtn = document.createElement("button");
+  prevBtn.type = "button";
+  prevBtn.className = "signal-nav-btn";
+  prevBtn.setAttribute("aria-label", content.signalsPrevLabel);
+  prevBtn.textContent = "‹";
+
+  const progress = document.createElement("div");
+  progress.className = "signal-progress";
+  progress.setAttribute("aria-hidden", "true");
+  const thumb = document.createElement("span");
+  thumb.className = "signal-progress-thumb";
+  progress.append(thumb);
+
+  const nextBtn = document.createElement("button");
+  nextBtn.type = "button";
+  nextBtn.className = "signal-nav-btn";
+  nextBtn.setAttribute("aria-label", content.signalsNextLabel);
+  nextBtn.textContent = "›";
+
+  nav.append(prevBtn, progress, nextBtn);
+  parent.append(nav);
+
+  const getStepWidth = () => {
+    const firstCard = track.querySelector(".signal-item");
+    return firstCard ? firstCard.getBoundingClientRect().width : track.clientWidth / 4;
+  };
+
+  const updateSignalControls = () => {
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    const hasOverflow = maxScroll > 4;
+    parent.classList.toggle("is-scrollable", hasOverflow);
+    nav.hidden = !hasOverflow;
+    if (!hasOverflow) return;
+
+    const current = Math.min(maxScroll, Math.max(0, track.scrollLeft));
+    prevBtn.disabled = current <= 4;
+    nextBtn.disabled = current >= maxScroll - 4;
+    parent.classList.toggle("has-more-left", current > 4);
+    parent.classList.toggle("has-more-right", current < maxScroll - 4);
+
+    const visibleRatio = Math.max(0.22, Math.min(1, track.clientWidth / track.scrollWidth));
+    const progressRatio = maxScroll > 0 ? current / maxScroll : 0;
+    const thumbWidthPercent = visibleRatio * 100;
+    const thumbOffsetPercent = progressRatio * (100 - thumbWidthPercent);
+    thumb.style.width = `${thumbWidthPercent}%`;
+    thumb.style.left = `${thumbOffsetPercent}%`;
+  };
+
+  const scrollByCards = (direction) => {
+    const step = getStepWidth();
+    track.scrollBy({
+      left: direction * step,
+      behavior: reducedMotionQuery.matches ? "auto" : "smooth",
+    });
+  };
+
+  prevBtn.addEventListener("click", () => scrollByCards(-1));
+  nextBtn.addEventListener("click", () => scrollByCards(1));
+  track.addEventListener("scroll", updateSignalControls, { passive: true });
+  track.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      scrollByCards(1);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      scrollByCards(-1);
+    }
+  });
+
+  let isDragging = false;
+  let dragMoved = false;
+  let startX = 0;
+  let startScrollLeft = 0;
+  let snapCleanupTimer = null;
+
+  track.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    if (!parent.classList.contains("is-scrollable")) return;
+    window.clearTimeout(snapCleanupTimer);
+    track.classList.remove("is-snapping");
+    isDragging = true;
+    dragMoved = false;
+    startX = event.clientX;
+    startScrollLeft = track.scrollLeft;
+  });
+
+  track.addEventListener("pointermove", (event) => {
+    if (!isDragging) return;
+    const deltaX = event.clientX - startX;
+    if (!dragMoved && Math.abs(deltaX) > 4) {
+      dragMoved = true;
+      track.classList.add("is-dragging");
+      track.setPointerCapture?.(event.pointerId);
+    }
+    if (dragMoved) {
+      event.preventDefault();
+      track.scrollLeft = startScrollLeft - deltaX;
+    }
+  });
+
+  const finishDrag = (event) => {
+    if (!isDragging) return;
+    isDragging = false;
+    track.classList.remove("is-dragging");
+    if (dragMoved && event?.pointerId !== undefined) {
+      track.releasePointerCapture?.(event.pointerId);
+    }
+    if (dragMoved) {
+      const step = getStepWidth();
+      if (step > 0) {
+        const targetLeft = Math.round(track.scrollLeft / step) * step;
+        track.classList.add("is-snapping");
+        track.scrollTo({
+          left: targetLeft,
+          behavior: reducedMotionQuery.matches ? "auto" : "smooth",
+        });
+        snapCleanupTimer = window.setTimeout(() => {
+          track.classList.remove("is-snapping");
+        }, 280);
+      }
+    }
+  };
+
+  track.addEventListener("pointerup", finishDrag);
+  track.addEventListener("pointercancel", finishDrag);
+
+  window.addEventListener("resize", updateSignalControls);
+  signalResizeCleanup = () => window.removeEventListener("resize", updateSignalControls);
+  window.requestAnimationFrame(updateSignalControls);
+}
+
+function createProjectAction({ label, href, icon, soon }) {
+  if (soon) {
+    const badge = document.createElement("span");
+    badge.className = "project-link project-link-soon";
+    badge.tabIndex = 0;
+    badge.dataset.tooltip = soon;
+    badge.setAttribute("title", soon);
+    badge.setAttribute("aria-label", `${label} — ${soon}`);
+    badge.textContent = label;
+    return badge;
+  }
+
   const link = document.createElement("a");
   link.className = "project-link";
+  if (icon && ICONS[icon]) {
+    link.classList.add("project-link-with-icon");
+    link.insertAdjacentHTML("afterbegin", ICONS[icon]);
+  }
   link.href = href;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
-  link.textContent = label;
+  const textNode = document.createElement("span");
+  textNode.textContent = label;
+  link.append(textNode);
   return link;
 }
 
-let activeProjectSlug = "puff";
+let activeProjectSlug = "xiangji";
 const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 const projectAutoplayDelay = 3500;
@@ -708,7 +944,7 @@ function setupProjectStage() {
     card.addEventListener("pointerleave", () => stopProjectPreview(card));
     card.addEventListener("focusin", () => setActiveProject(card));
     card.addEventListener("click", (event) => {
-      if (event.target.closest("a")) return;
+      if (event.target.closest("a, .project-link-soon")) return;
       setActiveProject(card, { userInitiated: true });
     });
     card.addEventListener("keydown", (event) => {
@@ -994,7 +1230,7 @@ function renderLanguage(lang) {
   elements.footerAvailability.textContent = content.footerAvailability;
 
   renderQuickLinks(content.quickLinks);
-  renderSignals(content.signals, content.signalsLabel);
+  renderSignals(content.signals, content);
   renderProjects(content.projects, content.projectNavigationLabel);
   renderExperience(content.experience);
   renderNumberedCards(elements.capabilityGrid, content.capabilities, "capability-card");

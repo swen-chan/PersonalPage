@@ -9,6 +9,8 @@ const zhUrl = rootUrl + "zh/";
 const personId = rootUrl + "#swen-chan";
 const socialImageUrl = rootUrl + "assets/social/swen-chan-og.png";
 const canonicalEipUrl = "https://github.com/EIP-Playground/EIP-Playground";
+const xiangjiAwardUrl =
+  "https://x.com/SwenChan/status/2127302414114177381?a=lmG_EmDxRGYl27eezCM&s=20";
 const recentTechnicalOrg = "FunDeSci / DeSci Asia";
 
 const pages = [
@@ -193,6 +195,20 @@ for (const page of pages) {
     (tag) => getAttribute(tag, "href") === canonicalEipUrl,
   );
   assert.ok(eipLink, page.file + " must link to the organization EIP repository");
+  const xiangjiAwardLink = getTags(html, "a").find(
+    (tag) =>
+      (getAttribute(tag, "href") ?? "").replaceAll("&amp;", "&") === xiangjiAwardUrl,
+  );
+  assert.ok(xiangjiAwardLink, page.file + " must link to the Xiangji award post on X");
+  assert.ok(
+    html.includes('data-project="xiangji"'),
+    page.file + " must include the Xiangji project card",
+  );
+  assert.equal(
+    [...html.matchAll(/class=["']signal-item["']/g)].length,
+    5,
+    page.file + " must include all 5 signal items",
+  );
   assert.ok(
     html.includes(recentTechnicalOrg),
     page.file + " must include the recent FunDeSci technical role",
@@ -251,6 +267,9 @@ assert.match(
 );
 const appEipMatch = app.match(/eipPlayground:\s*["']([^"']+)["']/);
 assert.equal(appEipMatch?.[1], canonicalEipUrl);
+const appXiangjiMatch = app.match(/xiangjiAward:\s*["']([^"']+)["']/);
+assert.equal(appXiangjiMatch?.[1], xiangjiAwardUrl);
+assert.match(app, /let activeProjectSlug = ["']xiangji["'];/);
 assert.equal(
   app.split(recentTechnicalOrg).length - 1,
   2,
