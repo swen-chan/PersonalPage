@@ -36,6 +36,14 @@ const copy = {
       "Swen Chan is a founder and hands-on product and technology builder working across full-stack Web3 platforms, AI workflows, and embedded systems.",
     navigationLabel: "Primary navigation",
     languageLabel: "Language switch",
+    railLabel: "Page sections",
+    rail: {
+      overview: "Overview",
+      work: "Work",
+      experience: "Experience",
+      contact: "Contact",
+    },
+    scrollCue: "Scroll for selected work",
     nav: {
       work: "Work",
       experience: "Experience",
@@ -180,6 +188,9 @@ const copy = {
     experienceTitle: "Technical delivery, product, ecosystem, and evaluation work.",
     experienceIntro:
       "Roles that show how I move between user context, hands-on engineering, and delivery.",
+    experienceNavLabel: "Scroll experience cards",
+    experiencePrevLabel: "Previous experience",
+    experienceNextLabel: "More experience",
     experience: [
       {
         date: "Nov 2026 - Present",
@@ -245,6 +256,14 @@ const copy = {
       "Swen Chan 是创业者与一线产品技术建设者，实践方向横跨全栈 Web3 平台、AI 工作流与嵌入式系统。",
     navigationLabel: "主导航",
     languageLabel: "语言切换",
+    railLabel: "页面分区导航",
+    rail: {
+      overview: "概览",
+      work: "项目",
+      experience: "经历",
+      contact: "联系",
+    },
+    scrollCue: "下滑查看代表项目",
     nav: {
       work: "项目",
       experience: "经历",
@@ -369,6 +388,9 @@ const copy = {
     experienceTitle: "技术交付、产品、生态与评估实践。",
     experienceIntro:
       "这些经历体现了我如何在用户语境、一线工程与项目交付之间切换。",
+    experienceNavLabel: "左右滑动查看经历",
+    experiencePrevLabel: "查看前序经历",
+    experienceNextLabel: "查看更多经历",
     experience: [
       {
         date: "2026.11 - 至今",
@@ -458,6 +480,8 @@ const elements = {
   brandName: byId("brandName"),
   siteNav: document.querySelector(".site-nav"),
   languageSwitch: document.querySelector(".lang-switch"),
+  sectionRail: byId("sectionRail"),
+  scrollCueText: byId("scrollCueText"),
   navWork: byId("navWork"),
   navExperience: byId("navExperience"),
   navContact: byId("navContact"),
@@ -492,7 +516,7 @@ const elements = {
 
 const languageLinks = document.querySelectorAll("[data-lang-toggle]");
 
-function createIconLink({ label, href, icon }, className) {
+function createIconLink({ label, href, icon }, className, { showLabel = false } = {}) {
   const link = document.createElement("a");
   link.className = className;
   link.href = href;
@@ -505,7 +529,7 @@ function createIconLink({ label, href, icon }, className) {
   link.insertAdjacentHTML("afterbegin", ICONS[icon] ?? "");
 
   const labelNode = document.createElement("span");
-  labelNode.className = "sr-only";
+  if (!showLabel) labelNode.className = "sr-only";
   labelNode.textContent = label;
   link.append(labelNode);
   return link;
@@ -546,22 +570,27 @@ function renderSignals(items, content) {
 }
 
 let signalResizeCleanup = null;
+let experienceResizeCleanup = null;
 
-function setupSignalStrip(track, content) {
-  signalResizeCleanup?.();
-  signalResizeCleanup = null;
-
-  const parent = elements.signalStrip;
-  parent.querySelector(".signal-nav")?.remove();
+function attachHorizontalCarousel({
+  track,
+  parent,
+  itemSelector,
+  navClass = "signal-nav",
+  navLabel,
+  prevLabel,
+  nextLabel,
+}) {
+  parent.querySelector(`.${navClass}`)?.remove();
 
   const nav = document.createElement("div");
-  nav.className = "signal-nav";
-  nav.setAttribute("aria-label", content.signalsNavLabel);
+  nav.className = `signal-nav ${navClass}`;
+  nav.setAttribute("aria-label", navLabel);
 
   const prevBtn = document.createElement("button");
   prevBtn.type = "button";
   prevBtn.className = "signal-nav-btn";
-  prevBtn.setAttribute("aria-label", content.signalsPrevLabel);
+  prevBtn.setAttribute("aria-label", prevLabel);
   prevBtn.textContent = "‹";
 
   const progress = document.createElement("div");
@@ -574,18 +603,21 @@ function setupSignalStrip(track, content) {
   const nextBtn = document.createElement("button");
   nextBtn.type = "button";
   nextBtn.className = "signal-nav-btn";
-  nextBtn.setAttribute("aria-label", content.signalsNextLabel);
+  nextBtn.setAttribute("aria-label", nextLabel);
   nextBtn.textContent = "›";
 
   nav.append(prevBtn, progress, nextBtn);
   parent.append(nav);
 
   const getStepWidth = () => {
-    const firstCard = track.querySelector(".signal-item");
-    return firstCard ? firstCard.getBoundingClientRect().width : track.clientWidth / 4;
+    const firstCard = track.querySelector(itemSelector);
+    if (!firstCard) return track.clientWidth / 4;
+    const styles = window.getComputedStyle(track);
+    const gap = parseFloat(styles.columnGap || styles.gap || "0") || 0;
+    return firstCard.getBoundingClientRect().width + gap;
   };
 
-  const updateSignalControls = () => {
+  const updateControls = () => {
     const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
     const hasOverflow = maxScroll > 4;
     parent.classList.toggle("is-scrollable", hasOverflow);
@@ -598,7 +630,7 @@ function setupSignalStrip(track, content) {
     parent.classList.toggle("has-more-left", current > 4);
     parent.classList.toggle("has-more-right", current < maxScroll - 4);
 
-    const visibleRatio = Math.max(0.22, Math.min(1, track.clientWidth / track.scrollWidth));
+    const visibleRatio = Math.max(0.2, Math.min(1, track.clientWidth / track.scrollWidth));
     const progressRatio = maxScroll > 0 ? current / maxScroll : 0;
     const thumbWidthPercent = visibleRatio * 100;
     const thumbOffsetPercent = progressRatio * (100 - thumbWidthPercent);
@@ -616,7 +648,7 @@ function setupSignalStrip(track, content) {
 
   prevBtn.addEventListener("click", () => scrollByCards(-1));
   nextBtn.addEventListener("click", () => scrollByCards(1));
-  track.addEventListener("scroll", updateSignalControls, { passive: true });
+  track.addEventListener("scroll", updateControls, { passive: true });
   track.addEventListener("keydown", (event) => {
     if (event.key === "ArrowRight") {
       event.preventDefault();
@@ -633,7 +665,7 @@ function setupSignalStrip(track, content) {
   let startScrollLeft = 0;
   let snapCleanupTimer = null;
 
-  track.addEventListener("pointerdown", (event) => {
+  const onPointerDown = (event) => {
     if (event.pointerType !== "mouse" || event.button !== 0) return;
     if (!parent.classList.contains("is-scrollable")) return;
     window.clearTimeout(snapCleanupTimer);
@@ -642,9 +674,9 @@ function setupSignalStrip(track, content) {
     dragMoved = false;
     startX = event.clientX;
     startScrollLeft = track.scrollLeft;
-  });
+  };
 
-  track.addEventListener("pointermove", (event) => {
+  const onPointerMove = (event) => {
     if (!isDragging) return;
     const deltaX = event.clientX - startX;
     if (!dragMoved && Math.abs(deltaX) > 4) {
@@ -656,7 +688,7 @@ function setupSignalStrip(track, content) {
       event.preventDefault();
       track.scrollLeft = startScrollLeft - deltaX;
     }
-  });
+  };
 
   const finishDrag = (event) => {
     if (!isDragging) return;
@@ -681,12 +713,36 @@ function setupSignalStrip(track, content) {
     }
   };
 
+  track.addEventListener("pointerdown", onPointerDown);
+  track.addEventListener("pointermove", onPointerMove);
   track.addEventListener("pointerup", finishDrag);
   track.addEventListener("pointercancel", finishDrag);
+  window.addEventListener("resize", updateControls);
+  window.requestAnimationFrame(updateControls);
 
-  window.addEventListener("resize", updateSignalControls);
-  signalResizeCleanup = () => window.removeEventListener("resize", updateSignalControls);
-  window.requestAnimationFrame(updateSignalControls);
+  return () => {
+    window.clearTimeout(snapCleanupTimer);
+    track.removeEventListener("scroll", updateControls);
+    track.removeEventListener("pointerdown", onPointerDown);
+    track.removeEventListener("pointermove", onPointerMove);
+    track.removeEventListener("pointerup", finishDrag);
+    track.removeEventListener("pointercancel", finishDrag);
+    window.removeEventListener("resize", updateControls);
+    nav.remove();
+  };
+}
+
+function setupSignalStrip(track, content) {
+  signalResizeCleanup?.();
+  signalResizeCleanup = attachHorizontalCarousel({
+    track,
+    parent: elements.signalStrip,
+    itemSelector: ".signal-item",
+    navClass: "signal-strip-nav",
+    navLabel: content.signalsNavLabel,
+    prevLabel: content.signalsPrevLabel,
+    nextLabel: content.signalsNextLabel,
+  });
 }
 
 function createProjectAction({ label, href, icon, soon }) {
@@ -1023,26 +1079,43 @@ function renderProjects(items, navigationLabel) {
   setupProjectStage();
 }
 
-function renderExperience(items) {
+function renderExperience(items, content) {
   elements.experienceList.replaceChildren();
-  items.forEach((item) => {
+  items.forEach((item, index) => {
     const row = document.createElement("article");
-    row.className = "timeline-item";
-    const date = document.createElement("p");
-    date.className = "timeline-date";
-    date.textContent = item.date;
-    const body = document.createElement("div");
+    row.className =
+      index < 2 ? "timeline-item timeline-item-featured" : "timeline-item";
+    const head = document.createElement("div");
+    head.className = "timeline-head";
     const organization = document.createElement("p");
     organization.className = "timeline-org";
     organization.textContent = item.organization;
+    const date = document.createElement("p");
+    date.className = "timeline-date";
+    date.textContent = item.date;
+    head.append(organization, date);
+
     const title = document.createElement("h3");
     title.textContent = item.role;
     const description = document.createElement("p");
+    description.className = "timeline-desc";
     description.textContent = item.description;
-    body.append(organization, title, description);
-    row.append(date, body);
+    row.append(head, title, description);
     elements.experienceList.append(row);
   });
+
+  experienceResizeCleanup?.();
+  if (elements.experienceList.parentElement) {
+    experienceResizeCleanup = attachHorizontalCarousel({
+      track: elements.experienceList,
+      parent: elements.experienceList.parentElement,
+      itemSelector: ".timeline-item",
+      navClass: "experience-strip-nav",
+      navLabel: content.experienceNavLabel,
+      prevLabel: content.experiencePrevLabel,
+      nextLabel: content.experienceNextLabel,
+    });
+  }
 }
 
 function updateMetadata(content) {
@@ -1067,6 +1140,19 @@ function renderLanguage(lang) {
   elements.brandName.textContent = profile.name;
   elements.siteNav.setAttribute("aria-label", content.navigationLabel);
   elements.languageSwitch.setAttribute("aria-label", content.languageLabel);
+  if (elements.sectionRail) {
+    elements.sectionRail.setAttribute("aria-label", content.railLabel);
+    elements.sectionRail.querySelectorAll("[data-rail-target]").forEach((dot, idx) => {
+      const key = dot.dataset.railTarget;
+      const labelText = content.rail[key] ?? key;
+      const labelSpan = dot.querySelector(".rail-label");
+      if (labelSpan) labelSpan.textContent = labelText;
+      dot.setAttribute("aria-label", `${String(idx + 1).padStart(2, "0")} · ${labelText}`);
+    });
+  }
+  if (elements.scrollCueText) {
+    elements.scrollCueText.textContent = content.scrollCue;
+  }
   elements.navWork.textContent = content.nav.work;
   elements.navExperience.textContent = content.nav.experience;
   elements.navContact.textContent = content.nav.contact;
@@ -1103,11 +1189,13 @@ function renderLanguage(lang) {
   renderQuickLinks(content.quickLinks);
   renderSignals(content.signals, content);
   renderProjects(content.projects, content.projectNavigationLabel);
-  renderExperience(content.experience);
+  renderExperience(content.experience, content);
 
   elements.contactActions.replaceChildren();
   content.contactActions.forEach((action) => {
-    elements.contactActions.append(createIconLink(action, "contact-link"));
+    elements.contactActions.append(
+      createIconLink(action, "contact-link contact-link-labeled", { showLabel: true }),
+    );
   });
 
   languageLinks.forEach((link) => {
@@ -1133,3 +1221,89 @@ const initialLanguage = document.documentElement.lang.toLowerCase().startsWith("
   : "en";
 
 renderLanguage(initialLanguage);
+
+function setupSnapDeck() {
+  const screens = [...document.querySelectorAll(".snap-screen[data-screen]")];
+  if (!screens.length) return;
+
+  const railDots = [...document.querySelectorAll("[data-rail-target]")];
+  const navMap = new Map([
+    ["work", elements.navWork],
+    ["experience", elements.navExperience],
+    ["contact", elements.navContact],
+  ]);
+
+  let activeScreenId = screens[0].dataset.screen;
+
+  const setActiveScreen = (screenId) => {
+    if (!screenId) return;
+    activeScreenId = screenId;
+
+    screens.forEach((screen) => {
+      const isCurrent = screen.dataset.screen === screenId;
+      screen.classList.toggle("is-active-screen", isCurrent);
+      if (isCurrent) screen.classList.add("is-inview");
+    });
+
+    railDots.forEach((dot) => {
+      const isCurrent = dot.dataset.railTarget === screenId;
+      dot.classList.toggle("is-active", isCurrent);
+      if (isCurrent) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+
+    for (const [key, navLink] of navMap) {
+      if (!navLink) continue;
+      const isCurrent = key === screenId;
+      navLink.classList.toggle("is-active", isCurrent);
+      if (isCurrent) navLink.setAttribute("aria-current", "location");
+      else navLink.removeAttribute("aria-current");
+    }
+  };
+
+  setActiveScreen(activeScreenId);
+
+  if ("IntersectionObserver" in window) {
+    const ratios = new Map(screens.map((s) => [s.dataset.screen, 0]));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          ratios.set(entry.target.dataset.screen, entry.isIntersecting ? entry.intersectionRatio : 0);
+        });
+        let bestId = activeScreenId;
+        let bestRatio = 0;
+        for (const [id, ratio] of ratios) {
+          if (ratio > bestRatio) {
+            bestRatio = ratio;
+            bestId = id;
+          }
+        }
+        if (bestRatio >= 0.25) setActiveScreen(bestId);
+      },
+      { threshold: [0.15, 0.35, 0.55, 0.75] },
+    );
+    screens.forEach((screen) => observer.observe(screen));
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    const tag = document.activeElement?.tagName;
+    if (tag && ["INPUT", "TEXTAREA", "SELECT"].includes(tag)) return;
+
+    const forward = ["PageDown"].includes(event.key) || (event.key === "ArrowDown" && !document.activeElement?.closest(".signal-track, .timeline"));
+    const backward = ["PageUp"].includes(event.key) || (event.key === "ArrowUp" && !document.activeElement?.closest(".signal-track, .timeline"));
+    if (!forward && !backward) return;
+
+    const currentIndex = screens.findIndex((s) => s.dataset.screen === activeScreenId);
+    const nextIndex = currentIndex + (forward ? 1 : -1);
+    if (nextIndex < 0 || nextIndex >= screens.length) return;
+
+    event.preventDefault();
+    screens[nextIndex].scrollIntoView({
+      behavior: reducedMotionQuery.matches ? "auto" : "smooth",
+      block: "start",
+    });
+  });
+}
+
+setupSnapDeck();

@@ -209,6 +209,12 @@ for (const page of pages) {
     5,
     page.file + " must include all 5 signal items",
   );
+  for (const screenId of ["overview", "work", "experience", "contact"]) {
+    assert.ok(
+      html.includes(`data-screen="${screenId}"`),
+      page.file + " must include snap screen: " + screenId,
+    );
+  }
   assert.ok(
     html.includes(recentTechnicalOrg),
     page.file + " must include the recent FunDeSci technical role",

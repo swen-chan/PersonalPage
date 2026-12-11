@@ -61,7 +61,7 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../styles.css?v=20261212d" />
+    <link rel="stylesheet" href="../styles.css?v=20261212e" />
 
     <script type="application/ld+json">
       {
@@ -154,8 +154,17 @@
         </div>
       </header>
 
-      <main id="main">
-        <section class="hero panel" aria-labelledby="heroTitle">
+      <nav class="section-rail" id="sectionRail" aria-label="页面分区导航">
+        <a class="rail-dot is-active" href="#overview" data-rail-target="overview" aria-label="01 · 概览" aria-current="true"><span class="rail-label">概览</span></a>
+        <a class="rail-dot" href="#work" data-rail-target="work" aria-label="02 · 项目"><span class="rail-label">项目</span></a>
+        <a class="rail-dot" href="#experience" data-rail-target="experience" aria-label="03 · 经历"><span class="rail-label">经历</span></a>
+        <a class="rail-dot" href="#contact" data-rail-target="contact" aria-label="04 · 联系"><span class="rail-label">联系</span></a>
+      </nav>
+
+      <main id="main" class="snap-deck">
+        <section class="snap-screen snap-screen-overview is-inview" id="overview" data-screen="overview" aria-labelledby="heroTitle">
+          <div class="screen-frame screen-frame-overview">
+            <div class="hero panel">
           <div class="hero-copy">
             <p class="eyebrow" id="heroKicker">创业者与产品 / 技术建设者</p>
             <h1 id="heroTitle">构建横跨 AI、全栈 Web3 与嵌入式系统的产品。</h1>
@@ -188,22 +197,30 @@
               <li>维护 FunDeSci 的 React / Node.js 平台，并交付经过测试的钱包体验修复。</li>
               <li>负责 Puff 的软件与嵌入式系统开发。</li>
               <li>推进面向酒店商业与运营场景的 Deal Agent。</li>
-            </ul>
-          </aside>
-        </section>
+              </ul>
+            </aside>
+          </div>
 
-        <section class="signal-strip" id="signalStrip" aria-label="代表成果">
-          <div class="signal-track" tabindex="0" role="region" aria-label="代表成果">
-            <article class="signal-item"><strong>入选 15 人</strong><span>红杉中国 AGI Builders，近 2,000 人申请</span></article>
-            <article class="signal-item"><strong>1,000+</strong><span>AI × Web3 School 参与者</span></article>
-            <article class="signal-item"><strong>第一名</strong><span>The Scaling Summit AI Agent Demo Day</span></article>
-            <article class="signal-item"><strong>一等奖</strong><span>第二届乡建黑客松</span></article>
-            <article class="signal-item"><strong>第二名</strong><span>Spark AI Hackathon</span></article>
+          <div class="signal-strip" id="signalStrip" role="region" aria-label="代表成果">
+            <div class="signal-track" tabindex="0" role="region" aria-label="代表成果">
+              <article class="signal-item"><strong>入选 15 人</strong><span>红杉中国 AGI Builders，近 2,000 人申请</span></article>
+              <article class="signal-item"><strong>1,000+</strong><span>AI × Web3 School 参与者</span></article>
+              <article class="signal-item"><strong>第一名</strong><span>The Scaling Summit AI Agent Demo Day</span></article>
+              <article class="signal-item"><strong>一等奖</strong><span>第二届乡建黑客松</span></article>
+              <article class="signal-item"><strong>第二名</strong><span>Spark AI Hackathon</span></article>
+            </div>
+          </div>
+
+          <a class="scroll-cue" id="scrollCue" href="#work">
+            <span id="scrollCueText">下滑查看代表项目</span>
+            <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+          </a>
           </div>
         </section>
 
-        <section class="section" id="work" aria-labelledby="workTitle">
-          <div class="section-heading section-heading-split">
+        <section class="snap-screen section" id="work" data-screen="work" aria-labelledby="workTitle">
+          <div class="screen-frame">
+            <div class="section-heading section-heading-split">
             <div><p class="eyebrow" id="workEyebrow">代表项目</p><h2 id="workTitle">把产品和项目从想法推进到真实结果。</h2></div>
             <p class="section-intro" id="workIntro">聚焦展示生态平台、嵌入式产品、AI 原生商业、开发者工具与教育方面的实践。</p>
           </div>
@@ -220,34 +237,39 @@
             <article class="project-card" data-project="ai-web3-school" tabindex="0" aria-expanded="false"><figure class="project-media"><img src="../assets/projects/ai-web3-school.jpg?v=20260912b" alt="AI Web3 School 官方数字立方体主视觉" loading="lazy" decoding="async"></figure><span class="project-door project-door-left" aria-hidden="true"></span><span class="project-door project-door-right" aria-hidden="true"></span><div class="project-card-shell"><div class="project-card-meta"><span class="project-number">03</span><p class="project-role">联合发起人 &amp; 助教 · 2026.03 - 2026.06</p></div><h3>AI × Web3 School</h3><div class="project-card-content" aria-hidden="true"><p>面向全球开发者的教育项目，连接课程、讲师、生态合作方、社区运营与多周黑客松。</p><p class="project-detail">累计触达 1,000+ 名参与者。</p><div class="project-actions"><a class="project-link" href="https://aiweb3.school" target="_blank" rel="noopener noreferrer">官网</a><a class="project-link" href="https://x.com/aiweb3school" target="_blank" rel="noopener noreferrer">项目 X</a></div></div></div></article>
             <article class="project-card" data-project="deal-agent" tabindex="0" aria-expanded="false"><figure class="project-media"><img src="../assets/projects/deal-agent.jpg?v=20260912b" alt="Deal Agent 酒店预订对话式产品演示" loading="lazy" decoding="async"></figure><span class="project-door project-door-left" aria-hidden="true"></span><span class="project-door project-door-right" aria-hidden="true"></span><div class="project-card-shell"><div class="project-card-meta"><span class="project-number">04</span><p class="project-role">Founder · 2026.03 - 至今</p></div><h3>Deal Agent</h3><div class="project-card-content" aria-hidden="true"><p>面向酒店场景的 AI 原生商业与运营产品，连接库存工作流与可编程支付。</p><p class="project-detail">香港 The Scaling Summit AI Agent Demo Day 第一名；入选红杉中国首期 AGI Builders 项目，为近 2,000 名全球申请者中的 15 人之一。</p><div class="project-actions"><a class="project-link" href="https://x.com/DealAgentX" target="_blank" rel="noopener noreferrer">项目 X</a><a class="project-link" href="https://youtu.be/gT6-i7709qg?si=DhPN-qFMMHsZE-E1" target="_blank" rel="noopener noreferrer">演示视频</a><a class="project-link" href="https://x.com/SwenChan/status/2046253680199098439?s=20" target="_blank" rel="noopener noreferrer">获奖记录</a></div></div></div></article>
             <article class="project-card" data-project="eip-playground" tabindex="0" aria-expanded="false"><figure class="project-media"><img src="../assets/projects/eip-playground.jpg?v=20260912b" alt="EIP Playground 像素风学习环境与熊猫导师" loading="lazy" decoding="async"></figure><span class="project-door project-door-left" aria-hidden="true"></span><span class="project-door project-door-right" aria-hidden="true"></span><div class="project-card-shell"><div class="project-card-meta"><span class="project-number">05</span><p class="project-role">Founder · 后端与 AI Agent 开发 · 2026.02 - 2026.04</p></div><h3>EIP Playground</h3><div class="project-card-content" aria-hidden="true"><p>一个用于探索 Ethereum Improvement Proposals 的交互式开发者工具。</p><p class="project-detail">Spark AI Hackathon 第二名。</p><div class="project-actions"><a class="project-link" href="https://github.com/EIP-Playground/EIP-Playground" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></div></article>
+            </div>
           </div>
         </section>
 
-        <section class="section" id="experience" aria-labelledby="experienceTitle">
-          <div class="section-heading section-heading-split">
-            <div><p class="eyebrow" id="experienceEyebrow">经历</p><h2 id="experienceTitle">技术交付、产品、生态与评估实践。</h2></div>
-            <p class="section-intro" id="experienceIntro">这些经历体现了我如何在用户语境、一线工程与项目交付之间切换。</p>
-          </div>
-          <div class="timeline" id="experienceList">
-            <article class="timeline-item"><p class="timeline-date">2026.11 - 至今</p><div><p class="timeline-org">乡集 (Xiangji) · 乡建 DAO 生态</p><h3>Founder · 第二届乡建黑客松一等奖</h3><p>将《乡集》从第二届乡建黑客松一等奖原型推进为覆盖全国 30 个乡建 DAO 官方节点的生态应用。主导 TypeScript / Hono + Drizzle（PostgreSQL）后端、零打包依赖 Leaflet 地图前端与阿里云 OSS 媒体链路开发，交付双 OAuth 2.0（PKCE）数字身份绑定与主理人自动认领、社区广场深链分享及试点节点收集包一键导入工具。</p></div></article>
-            <article class="timeline-item"><p class="timeline-date">2026.09 - 至今</p><div><p class="timeline-org">FunDeSci / DeSci Asia</p><h3>技术负责人（志愿者）· 2026.07 起参与代码贡献</h3><p>维护 React / Node.js（Express）平台，处理用户问题、优化前端体验，并支持基于 MongoDB 的业务操作。通过测试交付 ENS 钱包展示与安全的资料预填流程（合并 PR #2-4），并修复捐赠授权检查中的钱包签名者不一致问题。</p></div></article>
-            <article class="timeline-item"><p class="timeline-date">2026.06 - 2026.08</p><div><p class="timeline-org">Virtuals / EconomyOS</p><h3>中国区商务拓展</h3><p>拓展中国开发者生态与创业公司合作，并将创始人和开发者反馈转化为产品及生态建议。</p></div></article>
-            <article class="timeline-item"><p class="timeline-date">2026.07</p><div><p class="timeline-org">青少年 AI 创作项目</p><h3>项目负责人及主讲</h3><p>设计并交付项目制 AI 课程，引导学员从想法推进到原型和最终展示。</p></div></article>
-            <article class="timeline-item"><p class="timeline-date">2026.04 - 2026.08</p><div><p class="timeline-org">虚拟物理实验自动评分评估</p><h3>Python 数据分析与模型评估</h3><p>负责 Python 数据分析与模型评估模块，包括自动评分分析、与人工评分对比及可靠性评估。</p></div></article>
+        <section class="snap-screen section" id="experience" data-screen="experience" aria-labelledby="experienceTitle">
+          <div class="screen-frame">
+            <div class="section-heading section-heading-split">
+              <div><p class="eyebrow" id="experienceEyebrow">经历</p><h2 id="experienceTitle">技术交付、产品、生态与评估实践。</h2></div>
+              <p class="section-intro" id="experienceIntro">这些经历体现了我如何在用户语境、一线工程与项目交付之间切换。</p>
+            </div>
+            <div class="timeline timeline-bento" id="experienceList">
+              <article class="timeline-item timeline-item-featured"><div class="timeline-head"><p class="timeline-org">乡集 (Xiangji) · 乡建 DAO 生态</p><p class="timeline-date">2026.11 - 至今</p></div><h3>Founder · 第二届乡建黑客松一等奖</h3><p class="timeline-desc">将《乡集》从第二届乡建黑客松一等奖原型推进为覆盖全国 30 个乡建 DAO 官方节点的生态应用。主导 TypeScript / Hono + Drizzle（PostgreSQL）后端、零打包依赖 Leaflet 地图前端与阿里云 OSS 媒体链路开发，交付双 OAuth 2.0（PKCE）数字身份绑定与主理人自动认领、社区广场深链分享及试点节点收集包一键导入工具。</p></article>
+              <article class="timeline-item timeline-item-featured"><div class="timeline-head"><p class="timeline-org">FunDeSci / DeSci Asia</p><p class="timeline-date">2026.09 - 至今</p></div><h3>技术负责人（志愿者）· 2026.07 起参与代码贡献</h3><p class="timeline-desc">维护 React / Node.js（Express）平台，处理用户问题、优化前端体验，并支持基于 MongoDB 的业务操作。通过测试交付 ENS 钱包展示与安全的资料预填流程（合并 PR #2-4），并修复捐赠授权检查中的钱包签名者不一致问题。</p></article>
+              <article class="timeline-item"><div class="timeline-head"><p class="timeline-org">Virtuals / EconomyOS</p><p class="timeline-date">2026.06 - 2026.08</p></div><h3>中国区商务拓展</h3><p class="timeline-desc">拓展中国开发者生态与创业公司合作，并将创始人和开发者反馈转化为产品及生态建议。</p></article>
+              <article class="timeline-item"><div class="timeline-head"><p class="timeline-org">青少年 AI 创作项目</p><p class="timeline-date">2026.07</p></div><h3>项目负责人及主讲</h3><p class="timeline-desc">设计并交付项目制 AI 课程，引导学员从想法推进到原型和最终展示。</p></article>
+              <article class="timeline-item"><div class="timeline-head"><p class="timeline-org">虚拟物理实验自动评分评估</p><p class="timeline-date">2026.04 - 2026.08</p></div><h3>Python 数据分析与模型评估</h3><p class="timeline-desc">负责 Python 数据分析与模型评估模块，包括自动评分分析、与人工评分对比及可靠性评估。</p></article>
+            </div>
           </div>
         </section>
 
-        <section class="section" id="contact" aria-labelledby="contactTitle">
-          <article class="contact-card panel">
-            <div><p class="eyebrow" id="contactEyebrow">联系</p><h2 id="contactTitle">如果我的经历与你正在做的事情契合，欢迎发一段简洁的信息。</h2><p class="section-intro" id="contactIntro">我开放远程与国际化的产品、技术岗位、合适的合作机会，以及相关的生态工作。</p></div>
-            <div class="contact-side"><div class="contact-actions" id="contactActions"><a href="https://www.linkedin.com/in/swenchan" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/swen-chan" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://t.me/redemptionandy" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://x.com/SwenChan" target="_blank" rel="noopener noreferrer">X</a><a href="mailto:swenchan96@gmail.com">邮箱</a></div><p class="contact-note" id="contactNote">如有需要，可以单独索取最新版简历。</p></div>
-          </article>
+        <section class="snap-screen section snap-screen-contact" id="contact" data-screen="contact" aria-labelledby="contactTitle">
+          <div class="screen-frame screen-frame-contact">
+            <article class="contact-card panel">
+              <div><p class="eyebrow" id="contactEyebrow">联系</p><h2 id="contactTitle">如果我的经历与你正在做的事情契合，欢迎发一段简洁的信息。</h2><p class="section-intro" id="contactIntro">我开放远程与国际化的产品、技术岗位、合适的合作机会，以及相关的生态工作。</p></div>
+              <div class="contact-side"><div class="contact-actions" id="contactActions"><a href="https://www.linkedin.com/in/swenchan" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/swen-chan" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://t.me/redemptionandy" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://x.com/SwenChan" target="_blank" rel="noopener noreferrer">X</a><a href="mailto:swenchan96@gmail.com">邮箱</a></div><p class="contact-note" id="contactNote">如有需要，可以单独索取最新版简历。</p></div>
+            </article>
+
+            <footer class="site-footer"><span id="footerName">Swen Chan</span><span id="footerAvailability">远程与国际机会</span></footer>
+          </div>
         </section>
       </main>
-
-      <footer class="site-footer"><span id="footerName">Swen Chan</span><span id="footerAvailability">远程与国际机会</span></footer>
     </div>
 
-    <script src="../app.js?v=20261212c"></script>
+    <script src="../app.js?v=20261212e"></script>
   </body>
 </html>
