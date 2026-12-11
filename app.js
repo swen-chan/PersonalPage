@@ -128,6 +128,22 @@ const copy = {
         ],
       },
       {
+        slug: "ai-web3-school",
+        title: "AI × Web3 School",
+        role: "Co-Initiator & Tutor · Mar - Jun 2026",
+        description:
+          "A global developer education initiative connecting curriculum, instructors, ecosystem partners, community operations, and a multi-week hackathon.",
+        detail: "Reached 1,000+ participants.",
+        media: {
+          poster: siteAssetUrl("assets/projects/ai-web3-school.jpg?v=20260912b"),
+          alt: "AI Web3 School official digital-cube hero artwork",
+        },
+        actions: [
+          { label: "Website", href: profile.links.aiWeb3School },
+          { label: "Project on X", href: profile.links.aiWeb3SchoolX },
+        ],
+      },
+      {
         slug: "deal-agent",
         title: "Deal Agent",
         role: "Founder · Mar 2026 - Present",
@@ -158,22 +174,6 @@ const copy = {
         },
         actions: [
           { label: "GitHub", href: profile.links.eipPlayground },
-        ],
-      },
-      {
-        slug: "ai-web3-school",
-        title: "AI × Web3 School",
-        role: "Co-Founder & TA · Mar - Jun 2026",
-        description:
-          "A global developer education initiative connecting curriculum, instructors, ecosystem partners, community operations, and a multi-week hackathon.",
-        detail: "Reached 1,000+ participants.",
-        media: {
-          poster: siteAssetUrl("assets/projects/ai-web3-school.jpg?v=20260912b"),
-          alt: "AI Web3 School official digital-cube hero artwork",
-        },
-        actions: [
-          { label: "Website", href: profile.links.aiWeb3School },
-          { label: "Project on X", href: profile.links.aiWeb3SchoolX },
         ],
       },
     ],
@@ -239,25 +239,6 @@ const copy = {
       {
         title: "Ecosystem & Education",
         text: "Developer education, curriculum and program design, partner coordination, community operations, and bilingual delivery.",
-      },
-    ],
-    collaborationEyebrow: "Ways to collaborate",
-    collaborationTitle:
-      "I am most useful where a promising direction needs both definition and hands-on execution.",
-    collaborationIntro:
-      "The exact format can be a role, a focused project, or an early-stage collaboration.",
-    collaboration: [
-      {
-        title: "Product & technology roles",
-        text: "Early-stage teams that need someone to connect product definition, prototyping, and technical delivery.",
-      },
-      {
-        title: "0-to-1 product collaboration",
-        text: "Turning a validated direction into a prototype, demo, workflow, or first usable system.",
-      },
-      {
-        title: "Developer ecosystem & education",
-        text: "Developer-facing products, education programs, technical storytelling, and ecosystem initiatives.",
       },
     ],
     contactEyebrow: "Contact",
@@ -363,6 +344,22 @@ const copy = {
         ],
       },
       {
+        slug: "ai-web3-school",
+        title: "AI × Web3 School",
+        role: "联合发起人 & 助教 · 2026.03 - 2026.06",
+        description:
+          "面向全球开发者的教育项目，连接课程、讲师、生态合作方、社区运营与多周黑客松。",
+        detail: "累计触达 1,000+ 名参与者。",
+        media: {
+          poster: siteAssetUrl("assets/projects/ai-web3-school.jpg?v=20260912b"),
+          alt: "AI Web3 School 官方数字立方体主视觉",
+        },
+        actions: [
+          { label: "官网", href: profile.links.aiWeb3School },
+          { label: "项目 X", href: profile.links.aiWeb3SchoolX },
+        ],
+      },
+      {
         slug: "deal-agent",
         title: "Deal Agent",
         role: "Founder · 2026.03 - 至今",
@@ -391,22 +388,6 @@ const copy = {
           alt: "EIP Playground 像素风学习环境与熊猫导师",
         },
         actions: [{ label: "GitHub", href: profile.links.eipPlayground }],
-      },
-      {
-        slug: "ai-web3-school",
-        title: "AI × Web3 School",
-        role: "Co-Founder & TA · 2026.03 - 2026.06",
-        description:
-          "面向全球开发者的教育项目，连接课程、讲师、生态合作方、社区运营与多周黑客松。",
-        detail: "累计触达 1,000+ 名参与者。",
-        media: {
-          poster: siteAssetUrl("assets/projects/ai-web3-school.jpg?v=20260912b"),
-          alt: "AI Web3 School 官方数字立方体主视觉",
-        },
-        actions: [
-          { label: "官网", href: profile.links.aiWeb3School },
-          { label: "项目 X", href: profile.links.aiWeb3SchoolX },
-        ],
       },
     ],
     experienceEyebrow: "经历",
@@ -470,23 +451,6 @@ const copy = {
       {
         title: "生态与教育",
         text: "开发者教育、课程与项目设计、合作方协调、社区运营与双语交付。",
-      },
-    ],
-    collaborationEyebrow: "合作方向",
-    collaborationTitle: "当一个有潜力的方向既需要定义，也需要动手推进时，我通常最有价值。",
-    collaborationIntro: "合作形式可以是一份岗位、一个聚焦项目，或早期阶段的共同探索。",
-    collaboration: [
-      {
-        title: "产品与技术岗位",
-        text: "适合需要连接产品定义、原型和技术交付的早期团队。",
-      },
-      {
-        title: "0-to-1 产品合作",
-        text: "把已经验证的方向推进为原型、演示、工作流或首个可用系统。",
-      },
-      {
-        title: "开发者生态与教育",
-        text: "面向开发者的产品、教育项目、技术叙事与生态计划。",
       },
     ],
     contactEyebrow: "联系",
@@ -568,10 +532,6 @@ const elements = {
   capabilitiesTitle: byId("capabilitiesTitle"),
   capabilitiesIntro: byId("capabilitiesIntro"),
   capabilityGrid: byId("capabilityGrid"),
-  collaborationEyebrow: byId("collaborationEyebrow"),
-  collaborationTitle: byId("collaborationTitle"),
-  collaborationIntro: byId("collaborationIntro"),
-  collaborationList: byId("collaborationList"),
   contactEyebrow: byId("contactEyebrow"),
   contactTitle: byId("contactTitle"),
   contactIntro: byId("contactIntro"),
@@ -1154,19 +1114,6 @@ function renderNumberedCards(container, items, className) {
   });
 }
 
-function renderCollaboration(items) {
-  elements.collaborationList.replaceChildren();
-  items.forEach((item) => {
-    const row = document.createElement("article");
-    const title = document.createElement("h3");
-    title.textContent = item.title;
-    const text = document.createElement("p");
-    text.textContent = item.text;
-    row.append(title, text);
-    elements.collaborationList.append(row);
-  });
-}
-
 function updateMetadata(content) {
   document.title = content.pageTitle;
   const description = document.querySelector('meta[name="description"]');
@@ -1219,9 +1166,6 @@ function renderLanguage(lang) {
   elements.capabilitiesEyebrow.textContent = content.capabilitiesEyebrow;
   elements.capabilitiesTitle.textContent = content.capabilitiesTitle;
   elements.capabilitiesIntro.textContent = content.capabilitiesIntro;
-  elements.collaborationEyebrow.textContent = content.collaborationEyebrow;
-  elements.collaborationTitle.textContent = content.collaborationTitle;
-  elements.collaborationIntro.textContent = content.collaborationIntro;
   elements.contactEyebrow.textContent = content.contactEyebrow;
   elements.contactTitle.textContent = content.contactTitle;
   elements.contactIntro.textContent = content.contactIntro;
@@ -1234,7 +1178,6 @@ function renderLanguage(lang) {
   renderProjects(content.projects, content.projectNavigationLabel);
   renderExperience(content.experience);
   renderNumberedCards(elements.capabilityGrid, content.capabilities, "capability-card");
-  renderCollaboration(content.collaboration);
 
   elements.contactActions.replaceChildren();
   content.contactActions.forEach((action) => {
