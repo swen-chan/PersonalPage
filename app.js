@@ -31,9 +31,9 @@ const inquiryMailto =
 
 const copy = {
   en: {
-    pageTitle: "Swen Chan | Software Engineer · AI & Web3 Infrastructure",
+    pageTitle: "Swen Chan | Problem Solver · AI, Web3 & Real-World Systems",
     metaDescription:
-      "Swen Chan is a software engineer with a finance and economics background, building AI applications and Web3 infrastructure from requirements analysis to client delivery.",
+      "Swen Chan is a problem solver and pragmatic optimist architecting products and systems across AI, Web3, and the real world, grounded in computer science, finance, and financial management.",
     navigationLabel: "Primary navigation",
     languageLabel: "Language switch",
     railLabel: "Page sections",
@@ -49,10 +49,10 @@ const copy = {
       experience: "Experience",
       contact: "Contact",
     },
-    heroKicker: "Software Engineer · Finance & Economics Background",
-    heroTitle: "Software engineer building AI applications and Web3 infrastructure.",
+    heroKicker: "Problem Solver · Pragmatic Optimist",
+    heroTitle: "Architecting products and systems across AI, Web3, and the real world.",
     heroIntro:
-      "Backed by finance and financial management experience, covering the full lifecycle from requirements analysis and system development to client communication and delivery.",
+      "Grounded in computer science, finance, and financial management—moving end-to-end from problem framing and system architecture to client communication and delivery.",
     availability:
       "Open to remote and international product and technology roles, and selected collaborations",
     primaryCta: "View selected work",
@@ -275,9 +275,9 @@ const copy = {
     ],
   },
   zh: {
-    pageTitle: "Swen Chan | 软件工程师 · AI 应用与 Web3 基础设施",
+    pageTitle: "Swen Chan | 问题解决者 · AI、Web3 与现实世界系统",
     metaDescription:
-      "Swen Chan 是具有金融与经济学背景的软件工程师，专注于 AI 应用与 Web3 基础设施，覆盖从需求分析、系统开发到客户沟通与项目交付的全流程。",
+      "Swen Chan 是问题解决者与务实的实干乐观主义者，横跨 AI、Web3 与现实世界构建产品与系统，兼具计算机、金融与财务管理背景。",
     navigationLabel: "主导航",
     languageLabel: "语言切换",
     railLabel: "页面分区导航",
@@ -293,10 +293,10 @@ const copy = {
       experience: "经历",
       contact: "联系",
     },
-    heroKicker: "软件工程师 · 金融与经济学背景",
-    heroTitle: "专注 AI 应用与 Web3 基础设施的软件工程师。",
+    heroKicker: "问题解决者 · 务实的实干乐观主义者",
+    heroTitle: "横跨 AI、Web3 与现实世界，构建产品与系统。",
     heroIntro:
-      "兼具金融与财务管理背景，覆盖从需求分析、系统开发到客户沟通与项目交付的全流程。",
+      "兼具计算机、金融与财务管理背景，覆盖从问题定义、系统构建到客户沟通与项目交付的全流程。",
     availability: "开放远程与国际化的产品、技术岗位，以及合适的合作机会",
     primaryCta: "查看代表项目",
     signalsLabel: "代表成果",
