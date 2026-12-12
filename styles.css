@@ -1512,8 +1512,12 @@ h3 {
   object-position: left center;
 }
 
-.project-card[data-project="eip-playground"]:not(.is-active) .project-media img {
-  object-position: 86% center;
+.project-card[data-project="fundesci"]:not(.is-active) .project-media img {
+  object-position: 78% center;
+}
+
+.project-card[data-project="fundesci"].is-active .project-media img {
+  object-position: center;
 }
 
 .project-card[data-project="ai-web3-school"]:not(.is-active) .project-media img {
@@ -1681,6 +1685,10 @@ h3 {
 .project-link:not(.project-link-soon)::after {
   margin-left: 7px;
   content: "↗";
+}
+
+.project-link-with-icon:not(.project-link-soon)::after {
+  margin-left: 0;
 }
 
 .project-link:not(.project-link-soon):hover {

@@ -15,12 +15,14 @@ const profile = {
     x: "https://x.com/SwenChan",
     xiangjiAward:
       "https://x.com/SwenChan/status/2127302414114177381?a=lmG_EmDxRGYl27eezCM&s=20",
+    fundesciWebsite: "https://fundesci.com",
+    fundesciGithub: "https://github.com/Fundesci",
+    fundesciX: "https://x.com/Fundesci",
     dealAgentX: "https://x.com/DealAgentX",
     dealAgentDemo: "https://youtu.be/gT6-i7709qg?si=DhPN-qFMMHsZE-E1",
     dealAgentAward: "https://x.com/SwenChan/status/2046253680199098439?s=20",
     puffPrototype:
       "https://aicamp1-d6g1f3rcgd07aff06-1450652232.tcloudbaseapp.com/puff/",
-    eipPlayground: "https://github.com/EIP-Playground/EIP-Playground",
     aiWeb3School: "https://aiweb3.school",
     aiWeb3SchoolX: "https://x.com/aiweb3school",
   },
@@ -85,7 +87,7 @@ const copy = {
     workEyebrow: "Selected work",
     workTitle: "Products and programs I have helped move from idea to reality.",
     workIntro:
-      "A focused selection across ecosystem platforms, embedded products, AI-native commerce, developer tools, and education.",
+      "A focused selection across ecosystem platforms, DeSci, embedded products, AI-native commerce, and education.",
     projectNavigationLabel: "Choose a project",
     projects: [
       {
@@ -103,8 +105,26 @@ const copy = {
         },
         actions: [
           { label: "Award record", href: profile.links.xiangjiAward, icon: "x" },
-          { label: "Live site", soon: "Coming soon" },
-          { label: "GitHub", soon: "Coming soon" },
+          { label: "Live site", icon: "website", soon: "Coming soon" },
+          { label: "GitHub", icon: "github", soon: "Coming soon" },
+        ],
+      },
+      {
+        slug: "fundesci",
+        title: "FunDeSci",
+        role: "Tech Lead · Sep 2026 - Present",
+        description:
+          "A decentralized science (DeSci) fundraising and community platform backed by DeSci Asia, connecting scientific research projects with global supporters.",
+        detail:
+          "React / Node.js (Express) · MongoDB · ENS wallet UX & safe profile-prefill flows · donation approval signer fixes",
+        media: {
+          poster: siteAssetUrl("assets/projects/fundesci.jpg?v=20261212"),
+          alt: "FunDeSci decentralized science fundraising platform homepage",
+        },
+        actions: [
+          { label: "Website", href: profile.links.fundesciWebsite, icon: "website" },
+          { label: "GitHub", href: profile.links.fundesciGithub, icon: "github" },
+          { label: "Project on X", href: profile.links.fundesciX, icon: "x" },
         ],
       },
       {
@@ -122,7 +142,7 @@ const copy = {
           alt: "Puff multisensory desktop companion in use",
         },
         actions: [
-          { label: "Interactive prototype", href: profile.links.puffPrototype },
+          { label: "Interactive prototype", href: profile.links.puffPrototype, icon: "website" },
         ],
       },
       {
@@ -137,8 +157,8 @@ const copy = {
           alt: "AI Web3 School official digital-cube hero artwork",
         },
         actions: [
-          { label: "Website", href: profile.links.aiWeb3School },
-          { label: "Project on X", href: profile.links.aiWeb3SchoolX },
+          { label: "Website", href: profile.links.aiWeb3School, icon: "website" },
+          { label: "Project on X", href: profile.links.aiWeb3SchoolX, icon: "x" },
         ],
       },
       {
@@ -154,24 +174,9 @@ const copy = {
           alt: "Deal Agent conversational hotel booking demo",
         },
         actions: [
-          { label: "Project on X", href: profile.links.dealAgentX },
-          { label: "Demo video", href: profile.links.dealAgentDemo },
-          { label: "Award record", href: profile.links.dealAgentAward },
-        ],
-      },
-      {
-        slug: "eip-playground",
-        title: "EIP Playground",
-        role: "Founder · Backend & AI Agent Development · Feb - Apr 2026",
-        description:
-          "An interactive developer tool for exploring Ethereum Improvement Proposals.",
-        detail: "2nd Place at the Spark AI Hackathon.",
-        media: {
-          poster: siteAssetUrl("assets/projects/eip-playground.jpg?v=20260912b"),
-          alt: "EIP Playground pixel-art learning environment and panda tutor",
-        },
-        actions: [
-          { label: "GitHub", href: profile.links.eipPlayground },
+          { label: "Project on X", href: profile.links.dealAgentX, icon: "x" },
+          { label: "Demo video", href: profile.links.dealAgentDemo, icon: "video" },
+          { label: "Award record", href: profile.links.dealAgentAward, icon: "x" },
         ],
       },
     ],
@@ -313,7 +318,7 @@ const copy = {
     workEyebrow: "代表项目",
     workTitle: "把产品和项目从想法推进到真实结果。",
     workIntro:
-      "聚焦展示生态平台、嵌入式产品、AI 原生商业、开发者工具与教育方面的实践。",
+      "聚焦展示生态平台、DeSci、嵌入式产品、AI 原生商业与教育方面的实践。",
     projectNavigationLabel: "选择项目",
     projects: [
       {
@@ -331,8 +336,26 @@ const copy = {
         },
         actions: [
           { label: "获奖记录", href: profile.links.xiangjiAward, icon: "x" },
-          { label: "线上站点", soon: "Coming soon" },
-          { label: "GitHub", soon: "Coming soon" },
+          { label: "线上站点", icon: "website", soon: "Coming soon" },
+          { label: "GitHub", icon: "github", soon: "Coming soon" },
+        ],
+      },
+      {
+        slug: "fundesci",
+        title: "FunDeSci",
+        role: "Tech Lead · 2026.09 - 至今",
+        description:
+          "由 DeSci Asia 支持的去中心化科学（DeSci）筹资与社区平台，连接科研项目与全球支持者。",
+        detail:
+          "React / Node.js（Express）· MongoDB · ENS 钱包展示与安全资料预填 · 捐赠授权签名一致性修复",
+        media: {
+          poster: siteAssetUrl("assets/projects/fundesci.jpg?v=20261212"),
+          alt: "FunDeSci 去中心化科学筹资平台首页界面",
+        },
+        actions: [
+          { label: "官网", href: profile.links.fundesciWebsite, icon: "website" },
+          { label: "GitHub", href: profile.links.fundesciGithub, icon: "github" },
+          { label: "项目 X", href: profile.links.fundesciX, icon: "x" },
         ],
       },
       {
@@ -349,7 +372,7 @@ const copy = {
           alt: "Puff 多感官桌面陪伴设备使用场景",
         },
         actions: [
-          { label: "交互原型", href: profile.links.puffPrototype },
+          { label: "交互原型", href: profile.links.puffPrototype, icon: "website" },
         ],
       },
       {
@@ -364,8 +387,8 @@ const copy = {
           alt: "AI Web3 School 官方数字立方体主视觉",
         },
         actions: [
-          { label: "官网", href: profile.links.aiWeb3School },
-          { label: "项目 X", href: profile.links.aiWeb3SchoolX },
+          { label: "官网", href: profile.links.aiWeb3School, icon: "website" },
+          { label: "项目 X", href: profile.links.aiWeb3SchoolX, icon: "x" },
         ],
       },
       {
@@ -381,22 +404,10 @@ const copy = {
           alt: "Deal Agent 酒店预订对话式产品演示",
         },
         actions: [
-          { label: "项目 X", href: profile.links.dealAgentX },
-          { label: "演示视频", href: profile.links.dealAgentDemo },
-          { label: "获奖记录", href: profile.links.dealAgentAward },
+          { label: "项目 X", href: profile.links.dealAgentX, icon: "x" },
+          { label: "演示视频", href: profile.links.dealAgentDemo, icon: "video" },
+          { label: "获奖记录", href: profile.links.dealAgentAward, icon: "x" },
         ],
-      },
-      {
-        slug: "eip-playground",
-        title: "EIP Playground",
-        role: "Founder · 后端与 AI Agent 开发 · 2026.02 - 2026.04",
-        description: "一个用于探索 Ethereum Improvement Proposals 的交互式开发者工具。",
-        detail: "Spark AI Hackathon 第二名。",
-        media: {
-          poster: siteAssetUrl("assets/projects/eip-playground.jpg?v=20260912b"),
-          alt: "EIP Playground 像素风学习环境与熊猫导师",
-        },
-        actions: [{ label: "GitHub", href: profile.links.eipPlayground }],
       },
     ],
     experienceEyebrow: "经历",
@@ -519,6 +530,16 @@ const ICONS = {
   email: `
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11Zm2 .2v.3l7 5.1 7-5.1v-.3a.5.5 0 0 0-.5-.5h-13a.5.5 0 0 0-.5.5Zm14 2.8-6.4 4.6a1 1 0 0 1-1.2 0L5 9.5v8a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5v-8Z" fill="currentColor"/>
+    </svg>`,
+  website: `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M3.6 9h16.8M3.6 15h16.8"/>
+      <path d="M12 3a13.5 13.5 0 0 0 0 18 13.5 13.5 0 0 0 0-18Z"/>
+    </svg>`,
+  video: `
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19Zm-2 13.1V8.4l6 3.6-6 3.6Z" fill="currentColor"/>
     </svg>`,
 };
 
@@ -823,7 +844,15 @@ function createProjectAction({ label, href, icon, soon }) {
     badge.dataset.tooltip = soon;
     badge.setAttribute("title", soon);
     badge.setAttribute("aria-label", `${label} — ${soon}`);
-    badge.textContent = label;
+    if (icon && ICONS[icon]) {
+      badge.classList.add("project-link-with-icon");
+      badge.insertAdjacentHTML("afterbegin", ICONS[icon]);
+      const textNode = document.createElement("span");
+      textNode.textContent = label;
+      badge.append(textNode);
+    } else {
+      badge.textContent = label;
+    }
     return badge;
   }
 

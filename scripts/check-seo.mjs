@@ -8,7 +8,7 @@ const rootUrl = "https://swen-chan.github.io/PersonalPage/";
 const zhUrl = rootUrl + "zh/";
 const personId = rootUrl + "#swen-chan";
 const socialImageUrl = rootUrl + "assets/social/swen-chan-og.png";
-const canonicalEipUrl = "https://github.com/EIP-Playground/EIP-Playground";
+const fundesciGithubUrl = "https://github.com/Fundesci";
 const xiangjiAwardUrl =
   "https://x.com/SwenChan/status/2127302414114177381?a=lmG_EmDxRGYl27eezCM&s=20";
 const recentTechnicalOrg = "FunDeSci / DeSci Asia";
@@ -191,10 +191,10 @@ for (const page of pages) {
   assert.equal(person.url, rootUrl);
   assert.equal(person.name, "Swen Chan");
 
-  const eipLink = getTags(html, "a").find(
-    (tag) => getAttribute(tag, "href") === canonicalEipUrl,
+  const fundesciLink = getTags(html, "a").find(
+    (tag) => getAttribute(tag, "href") === fundesciGithubUrl,
   );
-  assert.ok(eipLink, page.file + " must link to the organization EIP repository");
+  assert.ok(fundesciLink, page.file + " must link to the FunDeSci GitHub organization");
   const xiangjiAwardLink = getTags(html, "a").find(
     (tag) =>
       (getAttribute(tag, "href") ?? "").replaceAll("&amp;", "&") === xiangjiAwardUrl,
@@ -203,6 +203,10 @@ for (const page of pages) {
   assert.ok(
     html.includes('data-project="xiangji"'),
     page.file + " must include the Xiangji project card",
+  );
+  assert.ok(
+    html.includes('data-project="fundesci"'),
+    page.file + " must include the FunDeSci project card",
   );
   assert.equal(
     [...html.matchAll(/class=["']signal-item["']/g)].length,
@@ -271,8 +275,8 @@ assert.match(
   robots,
   new RegExp("^Sitemap:\\s*" + escapeRegExp(rootUrl) + "sitemap\\.xml\\s*$", "m"),
 );
-const appEipMatch = app.match(/eipPlayground:\s*["']([^"']+)["']/);
-assert.equal(appEipMatch?.[1], canonicalEipUrl);
+const appFundesciMatch = app.match(/fundesciGithub:\s*["']([^"']+)["']/);
+assert.equal(appFundesciMatch?.[1], fundesciGithubUrl);
 const appXiangjiMatch = app.match(/xiangjiAward:\s*["']([^"']+)["']/);
 assert.equal(appXiangjiMatch?.[1], xiangjiAwardUrl);
 assert.match(app, /let activeProjectSlug = ["']xiangji["'];/);
