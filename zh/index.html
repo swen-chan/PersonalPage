@@ -54,14 +54,16 @@
     />
 
     <title>Swen Chan | AI 产品与技术建设者</title>
-    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../favicon.png?v=20261212i" type="image/png" sizes="192x192" />
+    <link rel="icon" href="../favicon.svg?v=20261212i" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=20261212i" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../styles.css?v=20261212h" />
+    <link rel="stylesheet" href="../styles.css?v=20261212i" />
 
     <script type="application/ld+json">
       {
@@ -194,51 +196,87 @@
             </div>
           </div>
 
-              <div class="hero-visual" aria-hidden="true">
-                <svg class="hero-constellation" viewBox="0 0 380 340" fill="none" focusable="false">
+              <div class="hero-visual" id="heroConstellationStage">
+                <svg class="hero-constellation" viewBox="0 0 440 440" fill="none" aria-hidden="true" focusable="false">
                   <defs>
                     <radialGradient id="heroCoreGlow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#65c7b8" stop-opacity="0.34" />
-                      <stop offset="55%" stop-color="#0f766e" stop-opacity="0.1" />
+                      <stop offset="0%" stop-color="#65c7b8" stop-opacity="0.42" />
+                      <stop offset="50%" stop-color="#0f766e" stop-opacity="0.14" />
                       <stop offset="100%" stop-color="#0f766e" stop-opacity="0" />
                     </radialGradient>
                   </defs>
-                  <line class="constellation-axis" x1="190" y1="22" x2="190" y2="318" />
-                  <line class="constellation-axis" x1="36" y1="170" x2="344" y2="170" />
-                  <circle class="constellation-ring constellation-ring-outer" cx="190" cy="170" r="134" />
-                  <circle class="constellation-ring constellation-ring-mid" cx="190" cy="170" r="90" />
-                  <circle class="constellation-ring constellation-ring-inner" cx="190" cy="170" r="46" />
-                  <path class="constellation-arc" d="M104 92 Q190 144 282 104" />
-                  <path class="constellation-arc constellation-arc-warm" d="M100 242 Q190 194 278 246" />
-                  <path class="constellation-arc" d="M104 92 Q152 170 100 242" />
-                  <path class="constellation-arc constellation-arc-warm" d="M282 104 Q236 170 278 246" />
-                  <circle class="constellation-glow" cx="190" cy="170" r="44" fill="url(#heroCoreGlow)" />
-                  <circle class="constellation-core" cx="190" cy="170" r="4.5" />
-                  <g class="constellation-node">
-                    <circle class="node-halo node-halo-teal" cx="104" cy="92" r="11" />
-                    <circle class="node-dot node-dot-teal" cx="104" cy="92" r="4" />
-                    <rect class="node-pill" x="48" y="54" width="44" height="22" rx="11" />
-                    <text class="node-text" x="70" y="69" text-anchor="middle">AI</text>
+                  <circle class="constellation-pulse constellation-pulse-a" cx="220" cy="220" r="64" />
+                  <circle class="constellation-pulse constellation-pulse-b" cx="220" cy="220" r="64" />
+                  <g class="constellation-axes">
+                    <line class="constellation-axis" x1="220" y1="16" x2="220" y2="424" />
+                    <line class="constellation-axis" x1="16" y1="220" x2="424" y2="220" />
+                    <line class="constellation-axis constellation-axis-diag" x1="74" y1="74" x2="366" y2="366" />
+                    <line class="constellation-axis constellation-axis-diag" x1="366" y1="74" x2="74" y2="366" />
                   </g>
-                  <g class="constellation-node">
-                    <circle class="node-halo node-halo-warm" cx="282" cy="104" r="11" />
-                    <circle class="node-dot node-dot-warm" cx="282" cy="104" r="4" />
-                    <rect class="node-pill" x="288" y="64" width="60" height="22" rx="11" />
-                    <text class="node-text" x="318" y="79" text-anchor="middle">WEB3</text>
+                  <g class="constellation-orbit-group constellation-orbit-outer">
+                    <circle class="constellation-ring constellation-ring-outer" cx="220" cy="220" r="196" />
+                    <circle class="constellation-tick" cx="220" cy="24" r="2.2" />
+                    <circle class="constellation-tick" cx="416" cy="220" r="2.2" />
+                    <circle class="constellation-tick" cx="220" cy="416" r="2.2" />
+                    <circle class="constellation-tick" cx="24" cy="220" r="2.2" />
                   </g>
-                  <g class="constellation-node">
-                    <circle class="node-halo node-halo-teal" cx="278" cy="246" r="11" />
-                    <circle class="node-dot node-dot-teal" cx="278" cy="246" r="4" />
-                    <rect class="node-pill" x="274" y="264" width="84" height="22" rx="11" />
-                    <text class="node-text" x="316" y="279" text-anchor="middle">EMBEDDED</text>
+                  <g class="constellation-ellipse-wrap constellation-ellipse-a">
+                    <ellipse class="constellation-ellipse constellation-ellipse-teal" cx="220" cy="220" rx="184" ry="104" transform="rotate(-26 220 220)" />
                   </g>
-                  <g class="constellation-node">
-                    <circle class="node-halo node-halo-cream" cx="100" cy="242" r="11" />
-                    <circle class="node-dot node-dot-cream" cx="100" cy="242" r="4" />
-                    <rect class="node-pill" x="26" y="260" width="76" height="22" rx="11" />
-                    <text class="node-text" x="64" y="275" text-anchor="middle">FINANCE</text>
+                  <g class="constellation-ellipse-wrap constellation-ellipse-b">
+                    <ellipse class="constellation-ellipse constellation-ellipse-warm" cx="220" cy="220" rx="184" ry="104" transform="rotate(28 220 220)" />
+                  </g>
+                  <circle class="constellation-ring constellation-ring-track" cx="220" cy="220" r="150" />
+                  <circle class="constellation-ring constellation-ring-mid" cx="220" cy="220" r="102" />
+                  <circle class="constellation-ring constellation-ring-inner" cx="220" cy="220" r="56" />
+                  <g class="constellation-links">
+                    <path class="constellation-arc" data-link="ai-web3" d="M114 114 Q220 174 326 114" />
+                    <path class="constellation-arc constellation-arc-warm" data-link="web3-embedded" d="M326 114 Q266 220 326 326" />
+                    <path class="constellation-arc constellation-arc-warm" data-link="embedded-finance" d="M326 326 Q220 266 114 326" />
+                    <path class="constellation-arc" data-link="finance-ai" d="M114 326 Q174 220 114 114" />
+                    <path class="constellation-arc constellation-arc-cross" data-link="ai-embedded" d="M114 114 Q220 220 326 326" />
+                    <path class="constellation-arc constellation-arc-cross" data-link="web3-finance" d="M326 114 Q220 220 114 326" />
+                  </g>
+                  <circle class="constellation-glow" cx="220" cy="220" r="54" fill="url(#heroCoreGlow)" />
+                  <circle class="constellation-core-ring" cx="220" cy="220" r="12" />
+                  <circle class="constellation-core" cx="220" cy="220" r="4.8" />
+                  <g class="constellation-dots">
+                    <g class="constellation-dot-group" data-dot="ai" transform="translate(114 114)">
+                      <circle class="node-halo node-halo-teal" cx="0" cy="0" r="14" />
+                      <circle class="node-dot node-dot-teal" cx="0" cy="0" r="4.5" />
+                    </g>
+                    <g class="constellation-dot-group" data-dot="web3" transform="translate(326 114)">
+                      <circle class="node-halo node-halo-warm" cx="0" cy="0" r="14" />
+                      <circle class="node-dot node-dot-warm" cx="0" cy="0" r="4.5" />
+                    </g>
+                    <g class="constellation-dot-group" data-dot="embedded" transform="translate(326 326)">
+                      <circle class="node-halo node-halo-teal" cx="0" cy="0" r="14" />
+                      <circle class="node-dot node-dot-teal" cx="0" cy="0" r="4.5" />
+                    </g>
+                    <g class="constellation-dot-group" data-dot="finance" transform="translate(114 326)">
+                      <circle class="node-halo node-halo-cream" cx="0" cy="0" r="14" />
+                      <circle class="node-dot node-dot-cream" cx="0" cy="0" r="4.5" />
+                    </g>
                   </g>
                 </svg>
+                <div class="constellation-nodes" role="group" aria-label="按领域查看经历">
+                  <button class="constellation-btn constellation-btn-teal" type="button" data-domain="ai" style="left: 25.9%; top: 25.9%">
+                    <span class="constellation-btn-dot" aria-hidden="true"></span>
+                    <span class="constellation-btn-label">AI</span>
+                  </button>
+                  <button class="constellation-btn constellation-btn-warm" type="button" data-domain="web3" style="left: 74.1%; top: 25.9%">
+                    <span class="constellation-btn-dot" aria-hidden="true"></span>
+                    <span class="constellation-btn-label">WEB3</span>
+                  </button>
+                  <button class="constellation-btn constellation-btn-teal" type="button" data-domain="embedded" style="left: 74.1%; top: 74.1%">
+                    <span class="constellation-btn-dot" aria-hidden="true"></span>
+                    <span class="constellation-btn-label">EMBEDDED</span>
+                  </button>
+                  <button class="constellation-btn constellation-btn-cream" type="button" data-domain="finance" style="left: 25.9%; top: 74.1%">
+                    <span class="constellation-btn-dot" aria-hidden="true"></span>
+                    <span class="constellation-btn-label">FINANCE</span>
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -286,7 +324,10 @@
           <div class="screen-frame">
             <div class="section-heading section-heading-split">
               <div><p class="eyebrow" id="experienceEyebrow">经历</p><h2 id="experienceTitle">技术交付、产品、生态与评估实践。</h2></div>
-              <p class="section-intro" id="experienceIntro">这些经历体现了我如何在用户语境、一线工程与项目交付之间切换。</p>
+              <div class="experience-heading-side">
+                <p class="section-intro" id="experienceIntro">这些经历体现了我如何在用户语境、一线工程与项目交付之间切换。</p>
+                <div class="experience-domain-bar" id="experienceDomainBar" hidden></div>
+              </div>
             </div>
             <div class="timeline timeline-bento" id="experienceList">
               <article class="timeline-item timeline-item-featured"><div class="timeline-head"><p class="timeline-org">乡集 (Xiangji) · 乡建 DAO 生态</p><p class="timeline-date">2026.11 - 至今</p></div><h3>Founder · 第二届乡建黑客松一等奖</h3><p class="timeline-desc">将《乡集》从第二届乡建黑客松一等奖原型推进为覆盖全国 30 个乡建 DAO 官方节点的生态应用。主导 TypeScript / Hono + Drizzle（PostgreSQL）后端、零打包依赖 Leaflet 地图前端与阿里云 OSS 媒体链路开发，交付双 OAuth 2.0（PKCE）数字身份绑定与主理人自动认领、社区广场深链分享及试点节点收集包一键导入工具。</p></article>
@@ -312,6 +353,6 @@
       </main>
     </div>
 
-    <script src="../app.js?v=20261212h"></script>
+    <script src="../app.js?v=20261212i"></script>
   </body>
 </html>

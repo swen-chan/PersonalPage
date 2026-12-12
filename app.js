@@ -182,11 +182,26 @@ const copy = {
     experienceNavLabel: "Scroll experience cards",
     experiencePrevLabel: "Previous experience",
     experienceNextLabel: "More experience",
+    constellationGroupLabel: "Explore experience by domain",
+    domainLabels: {
+      all: "All",
+      ai: "AI",
+      web3: "Web3",
+      finance: "Finance",
+      embedded: "Embedded → Puff",
+    },
+    constellationTooltips: {
+      ai: "View AI experience",
+      web3: "View Web3 & DAO experience",
+      embedded: "View Embedded Systems work (Puff)",
+      finance: "View Finance & Macro experience",
+    },
     experience: [
       {
         date: "Nov 2026 - Present",
         organization: "Xiangji (乡集) · Rural Construction DAO Ecosystem",
         role: "Founder · 1st Place, 2nd Rural Hackathon",
+        domains: ["web3"],
         description:
           "Evolved Xiangji from a 1st-place prototype at the 2nd Rural Hackathon into an ecosystem application across 30 official Rural Construction DAO nodes. Built the TypeScript / Hono and Drizzle (PostgreSQL) backend, zero-bundle Leaflet map frontend, and Aliyun OSS media pipeline, shipping dual OAuth 2.0 (PKCE) identity binding with automatic merchant claiming, community deep-link sharing, and a CLI batch importer for pilot-node onboarding.",
       },
@@ -194,6 +209,7 @@ const copy = {
         date: "Sep 2026 - Present",
         organization: "FunDeSci / DeSci Asia",
         role: "Technical Lead (Volunteer) · Core contributor since Jul 2026",
+        domains: ["web3"],
         description:
           "Maintain the React / Node.js (Express) platform, triage user issues, refine frontend UX, and support MongoDB-backed operations. Shipped tested ENS wallet-display and safe profile-prefill flows in merged PRs #2-4, and fixed a wallet-signer mismatch in donation approval checks.",
       },
@@ -201,6 +217,7 @@ const copy = {
         date: "Jun - Aug 2026",
         organization: "Virtuals / EconomyOS",
         role: "Business Development, China",
+        domains: ["ai", "web3"],
         description:
           "Developed the China developer ecosystem and startup partnerships, then translated founder and developer feedback into product and ecosystem recommendations.",
       },
@@ -208,6 +225,7 @@ const copy = {
         date: "Jul 2026",
         organization: "Youth AI Creation Program",
         role: "Program Lead & Lead Instructor",
+        domains: ["ai"],
         description:
           "Designed and delivered project-based AI programs that guided learners from idea to prototype and final presentation.",
       },
@@ -215,6 +233,7 @@ const copy = {
         date: "7 Years",
         organization: "Independent Finance & Macro Media",
         role: "Founder · Independent Finance & Macro Analyst",
+        domains: ["finance"],
         description:
           "Operated an independent finance and macro-economics publication and paid member communities (WeChat Official Account, ZSXQ, and private groups) for 7 years, owning research writing, community operations, client relations, and commercial partnerships.",
       },
@@ -222,6 +241,7 @@ const copy = {
         date: "3 Years",
         organization: "Tertiary Grade-A Hospital",
         role: "Finance Lead",
+        domains: ["finance"],
         description:
           "Managed end-to-end annual budgeting, final accounts, financial data analysis, and executive reporting for an annual budget exceeding RMB 600M. Contributed to major institutional evaluations and led the team on a RMB 140M contract procurement project.",
       },
@@ -386,11 +406,26 @@ const copy = {
     experienceNavLabel: "左右滑动查看经历",
     experiencePrevLabel: "查看前序经历",
     experienceNextLabel: "查看更多经历",
+    constellationGroupLabel: "按领域查看经历",
+    domainLabels: {
+      all: "全部",
+      ai: "AI",
+      web3: "Web3",
+      finance: "金融财务",
+      embedded: "嵌入式 → Puff",
+    },
+    constellationTooltips: {
+      ai: "查看 AI 相关经历",
+      web3: "查看 Web3 与 DAO 相关经历",
+      embedded: "查看嵌入式硬件项目（Puff）",
+      finance: "查看金融与财务管理经历",
+    },
     experience: [
       {
         date: "2026.11 - 至今",
         organization: "乡集 (Xiangji) · 乡建 DAO 生态",
         role: "Founder · 第二届乡建黑客松一等奖",
+        domains: ["web3"],
         description:
           "将《乡集》从第二届乡建黑客松一等奖原型推进为覆盖全国 30 个乡建 DAO 官方节点的生态应用。主导 TypeScript / Hono + Drizzle（PostgreSQL）后端、零打包依赖 Leaflet 地图前端与阿里云 OSS 媒体链路开发，交付双 OAuth 2.0（PKCE）数字身份绑定与主理人自动认领、社区广场深链分享及试点节点收集包一键导入工具。",
       },
@@ -398,6 +433,7 @@ const copy = {
         date: "2026.09 - 至今",
         organization: "FunDeSci / DeSci Asia",
         role: "技术负责人（志愿者）· 2026.07 起任核心贡献者",
+        domains: ["web3"],
         description:
           "维护 React / Node.js（Express）平台，处理用户问题、优化前端体验，并支持基于 MongoDB 的业务操作。通过测试交付 ENS 钱包展示与安全的资料预填流程（合并 PR #2-4），并修复捐赠授权检查中的钱包签名者不一致问题。",
       },
@@ -405,6 +441,7 @@ const copy = {
         date: "2026.06 - 2026.08",
         organization: "Virtuals / EconomyOS",
         role: "中国区商务拓展",
+        domains: ["ai", "web3"],
         description:
           "拓展中国开发者生态与创业公司合作，并将创始人和开发者反馈转化为产品及生态建议。",
       },
@@ -412,6 +449,7 @@ const copy = {
         date: "2026.07",
         organization: "青少年 AI 创作项目",
         role: "项目负责人及主讲",
+        domains: ["ai"],
         description:
           "设计并交付项目制 AI 课程，引导学员从想法推进到原型和最终展示。",
       },
@@ -419,6 +457,7 @@ const copy = {
         date: "7 年",
         organization: "独立财经与宏观内容平台",
         role: "主理人 · 独立金融经济分析与付费社群运营",
+        domains: ["finance"],
         description:
           "持续运营独立金融与宏观经济分析公众号及付费会员社群（知识星球、私域微信群）7 年，负责深度研究内容产出、会员留存运营、读者与客户沟通及商业合作拓展。",
       },
@@ -426,6 +465,7 @@ const copy = {
         date: "3 年",
         organization: "三甲医院",
         role: "财务负责人",
+        domains: ["finance"],
         description:
           "负责年预算额超 6 亿人民币的预决算全过程管理、财务数据分析与报告撰写；参与多个大型项目考察，并带队负责一项 1.4 亿人民币的合同考察项目。",
       },
@@ -508,7 +548,9 @@ const elements = {
   experienceEyebrow: byId("experienceEyebrow"),
   experienceTitle: byId("experienceTitle"),
   experienceIntro: byId("experienceIntro"),
+  experienceDomainBar: byId("experienceDomainBar"),
   experienceList: byId("experienceList"),
+  heroConstellationStage: byId("heroConstellationStage"),
   contactEyebrow: byId("contactEyebrow"),
   contactTitle: byId("contactTitle"),
   contactIntro: byId("contactIntro"),
@@ -1107,12 +1149,97 @@ function renderProjects(items, navigationLabel) {
   setupProjectStage();
 }
 
+let activeExperienceDomain = null;
+let currentLanguage = "en";
+
+function renderExperienceDomainBar(content) {
+  const bar = elements.experienceDomainBar;
+  if (!bar) return;
+  bar.replaceChildren();
+
+  if (!activeExperienceDomain) {
+    bar.hidden = true;
+    return;
+  }
+
+  bar.hidden = false;
+  const order = ["all", "ai", "web3", "finance", "embedded"];
+  order.forEach((key) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "domain-chip";
+    if (key === activeExperienceDomain) {
+      button.classList.add("is-active");
+      button.setAttribute("aria-pressed", "true");
+    } else {
+      button.setAttribute("aria-pressed", "false");
+    }
+    button.textContent = content.domainLabels?.[key] ?? key.toUpperCase();
+    button.addEventListener("click", () => {
+      if (key === "all") {
+        applyExperienceDomain(null);
+      } else if (key === "embedded") {
+        navigateToDomain("embedded");
+      } else {
+        applyExperienceDomain(key, { scrollToMatch: true });
+      }
+    });
+    bar.append(button);
+  });
+}
+
+function applyExperienceDomain(domain, { scrollToMatch = false } = {}) {
+  activeExperienceDomain = domain;
+  const items = [...elements.experienceList.querySelectorAll(".timeline-item")];
+  let firstMatch = null;
+
+  items.forEach((item) => {
+    const domains = (item.dataset.domains || "").split(",").filter(Boolean);
+    const isMatch = !domain || domains.includes(domain);
+    item.classList.toggle("is-domain-match", Boolean(domain) && isMatch);
+    item.classList.toggle("is-domain-dim", Boolean(domain) && !isMatch);
+    if (isMatch && !firstMatch) firstMatch = item;
+  });
+
+  renderExperienceDomainBar(copy[currentLanguage]);
+
+  if (scrollToMatch && firstMatch && elements.experienceList.scrollWidth > elements.experienceList.clientWidth + 6) {
+    elements.experienceList.scrollTo({
+      left: firstMatch.offsetLeft,
+      behavior: reducedMotionQuery.matches ? "auto" : "smooth",
+    });
+  }
+}
+
+function navigateToDomain(domain) {
+  const behavior = reducedMotionQuery.matches ? "auto" : "smooth";
+
+  if (domain === "embedded") {
+    applyExperienceDomain(null);
+    const workSection = byId("work");
+    const puffCard = elements.projectGrid?.querySelector('.project-card[data-project="puff"]');
+    if (puffCard) {
+      setActiveProject(puffCard, { userInitiated: true });
+      puffCard.classList.remove("is-domain-pulse");
+      void puffCard.offsetWidth;
+      puffCard.classList.add("is-domain-pulse");
+      window.setTimeout(() => puffCard.classList.remove("is-domain-pulse"), 1800);
+    }
+    workSection?.scrollIntoView({ behavior, block: "start" });
+    return;
+  }
+
+  applyExperienceDomain(domain, { scrollToMatch: true });
+  byId("experience")?.scrollIntoView({ behavior, block: "start" });
+}
+
 function renderExperience(items, content) {
   elements.experienceList.replaceChildren();
   items.forEach((item, index) => {
     const row = document.createElement("article");
     row.className =
       index < 2 ? "timeline-item timeline-item-featured" : "timeline-item";
+    row.dataset.domains = (item.domains || []).join(",");
     const head = document.createElement("div");
     head.className = "timeline-head";
     const organization = document.createElement("p");
@@ -1131,6 +1258,8 @@ function renderExperience(items, content) {
     row.append(head, title, description);
     elements.experienceList.append(row);
   });
+
+  applyExperienceDomain(activeExperienceDomain);
 
   experienceResizeCleanup?.();
   if (elements.experienceList.parentElement) {
@@ -1161,9 +1290,23 @@ function updateMetadata(content) {
 }
 
 function renderLanguage(lang) {
+  currentLanguage = lang;
   const content = copy[lang];
   document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
   updateMetadata(content);
+
+  if (elements.heroConstellationStage) {
+    const nodesGroup = elements.heroConstellationStage.querySelector(".constellation-nodes");
+    nodesGroup?.setAttribute("aria-label", content.constellationGroupLabel);
+    elements.heroConstellationStage.querySelectorAll(".constellation-btn").forEach((btn) => {
+      const domain = btn.dataset.domain;
+      const tip = content.constellationTooltips?.[domain];
+      if (tip) {
+        btn.setAttribute("aria-label", tip);
+        btn.setAttribute("title", tip);
+      }
+    });
+  }
 
   elements.brandName.textContent = profile.name;
   elements.siteNav.setAttribute("aria-label", content.navigationLabel);
@@ -1326,3 +1469,230 @@ function setupSnapDeck() {
 }
 
 setupSnapDeck();
+
+function setupHeroConstellation() {
+  const stage = elements.heroConstellationStage;
+  if (!stage) return;
+
+  const buttons = [...stage.querySelectorAll(".constellation-btn[data-domain]")];
+  const dots = new Map(
+    [...stage.querySelectorAll(".constellation-dot-group[data-dot]")].map((el) => [
+      el.dataset.dot,
+      el,
+    ]),
+  );
+  const links = [...stage.querySelectorAll(".constellation-arc[data-link]")].map((el) => ({
+    el,
+    pair: el.dataset.link.split("-"),
+    isCross: el.classList.contains("constellation-arc-cross"),
+  }));
+
+  if (!buttons.length) return;
+
+  const center = 220;
+  const size = 440;
+  const nodeConfigs = [
+    {
+      key: "ai",
+      baseAngle: -Math.PI * 0.75,
+      baseRadius: 150,
+      radialAmp: 14,
+      radialFreq: 0.56,
+      swayAmp: 0.11,
+      swayFreq: 0.42,
+      phase: 0.2,
+    },
+    {
+      key: "web3",
+      baseAngle: -Math.PI * 0.25,
+      baseRadius: 152,
+      radialAmp: 15,
+      radialFreq: 0.48,
+      swayAmp: 0.11,
+      swayFreq: 0.37,
+      phase: 1.7,
+    },
+    {
+      key: "embedded",
+      baseAngle: Math.PI * 0.25,
+      baseRadius: 150,
+      radialAmp: 14,
+      radialFreq: 0.52,
+      swayAmp: 0.11,
+      swayFreq: 0.45,
+      phase: 3.1,
+    },
+    {
+      key: "finance",
+      baseAngle: Math.PI * 0.75,
+      baseRadius: 148,
+      radialAmp: 13,
+      radialFreq: 0.44,
+      swayAmp: 0.11,
+      swayFreq: 0.39,
+      phase: 4.5,
+    },
+  ];
+
+  const buttonMap = new Map(buttons.map((btn) => [btn.dataset.domain, btn]));
+  let simTime = 0;
+  let lastTimestamp = null;
+  let currentSpeed = 1;
+  let targetSpeed = 1;
+  let rafId = null;
+  let isStageVisible = true;
+  let hoveredDomain = null;
+
+  const setHoveredDomain = (domain) => {
+    hoveredDomain = domain;
+    targetSpeed = domain ? 0 : 1;
+    stage.classList.toggle("is-orbit-paused", Boolean(domain));
+    links.forEach(({ el, pair }) => {
+      const connected = Boolean(domain) && pair.includes(domain);
+      el.classList.toggle("is-highlighted", connected);
+      el.classList.toggle("is-dimmed", Boolean(domain) && !connected);
+    });
+  };
+
+  buttons.forEach((btn) => {
+    const domain = btn.dataset.domain;
+    btn.addEventListener("pointerenter", () => setHoveredDomain(domain));
+    btn.addEventListener("pointerleave", () => {
+      if (hoveredDomain === domain) setHoveredDomain(null);
+    });
+    btn.addEventListener("focus", () => setHoveredDomain(domain));
+    btn.addEventListener("blur", () => {
+      if (hoveredDomain === domain) setHoveredDomain(null);
+    });
+    btn.addEventListener("click", () => {
+      setHoveredDomain(null);
+      navigateToDomain(domain);
+    });
+  });
+
+  const renderPositions = (t) => {
+    const coords = new Map();
+    const orbitAngle = t * 0.17;
+
+    nodeConfigs.forEach((cfg) => {
+      const angle =
+        cfg.baseAngle +
+        orbitAngle +
+        Math.sin(t * cfg.swayFreq + cfg.phase) * cfg.swayAmp;
+      const radius =
+        cfg.baseRadius + Math.sin(t * cfg.radialFreq + cfg.phase) * cfg.radialAmp;
+      const x = center + Math.cos(angle) * radius;
+      const y = center + Math.sin(angle) * radius;
+      coords.set(cfg.key, { x, y });
+
+      const dotGroup = dots.get(cfg.key);
+      if (dotGroup) {
+        dotGroup.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
+      }
+
+      const btn = buttonMap.get(cfg.key);
+      if (btn) {
+        btn.style.left = `${((x / size) * 100).toFixed(3)}%`;
+        btn.style.top = `${((y / size) * 100).toFixed(3)}%`;
+      }
+    });
+
+    links.forEach(({ el, pair, isCross }, idx) => {
+      const a = coords.get(pair[0]);
+      const b = coords.get(pair[1]);
+      if (!a || !b) return;
+      const mx = (a.x + b.x) / 2;
+      const my = (a.y + b.y) / 2;
+      let cx;
+      let cy;
+      if (isCross) {
+        const wave = Math.sin(t * 0.7 + idx * 1.9) * 26;
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const len = Math.hypot(dx, dy) || 1;
+        cx = center + (-dy / len) * wave;
+        cy = center + (dx / len) * wave;
+      } else {
+        cx = mx * 0.66 + center * 0.34;
+        cy = my * 0.66 + center * 0.34;
+      }
+      el.setAttribute(
+        "d",
+        `M${a.x.toFixed(1)} ${a.y.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`,
+      );
+    });
+  };
+
+  const stopLoop = () => {
+    if (rafId !== null) {
+      window.cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    lastTimestamp = null;
+  };
+
+  const tick = (timestamp) => {
+    if (lastTimestamp === null) lastTimestamp = timestamp;
+    const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
+    lastTimestamp = timestamp;
+
+    currentSpeed += (targetSpeed - currentSpeed) * Math.min(1, dt * 7);
+    simTime += dt * currentSpeed;
+    renderPositions(simTime);
+
+    if (
+      isStageVisible &&
+      document.visibilityState === "visible" &&
+      !reducedMotionQuery.matches
+    ) {
+      rafId = window.requestAnimationFrame(tick);
+    } else {
+      rafId = null;
+      lastTimestamp = null;
+    }
+  };
+
+  const startLoop = () => {
+    if (
+      rafId !== null ||
+      reducedMotionQuery.matches ||
+      !isStageVisible ||
+      document.visibilityState !== "visible"
+    ) {
+      return;
+    }
+    lastTimestamp = null;
+    rafId = window.requestAnimationFrame(tick);
+  };
+
+  renderPositions(0);
+  startLoop();
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isStageVisible = entry.isIntersecting;
+        if (isStageVisible) startLoop();
+        else stopLoop();
+      },
+      { threshold: 0.05 },
+    );
+    observer.observe(stage);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") startLoop();
+    else stopLoop();
+  });
+
+  reducedMotionQuery.addEventListener?.("change", () => {
+    if (reducedMotionQuery.matches) {
+      stopLoop();
+      renderPositions(0);
+    } else {
+      startLoop();
+    }
+  });
+}
+
+setupHeroConstellation();
