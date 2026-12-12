@@ -31,9 +31,9 @@ const inquiryMailto =
 
 const copy = {
   en: {
-    pageTitle: "Swen Chan | AI Product & Technology Builder",
+    pageTitle: "Swen Chan | Software Engineer · AI & Web3 Infrastructure",
     metaDescription:
-      "Swen Chan is a founder and hands-on product and technology builder working across full-stack Web3 platforms, AI workflows, and embedded systems.",
+      "Swen Chan is a software engineer with a finance and economics background, building AI applications and Web3 infrastructure from requirements analysis to client delivery.",
     navigationLabel: "Primary navigation",
     languageLabel: "Language switch",
     railLabel: "Page sections",
@@ -49,10 +49,10 @@ const copy = {
       experience: "Experience",
       contact: "Contact",
     },
-    heroKicker: "Founder & Product / Technology Builder",
-    heroTitle: "Building products across AI, full-stack Web3, and embedded systems.",
+    heroKicker: "Software Engineer · Finance & Economics Background",
+    heroTitle: "Software engineer building AI applications and Web3 infrastructure.",
     heroIntro:
-      "I work from user discovery and product definition through full-stack delivery, AI workflows, and hardware-software integration.",
+      "Backed by finance and financial management experience, covering the full lifecycle from requirements analysis and system development to client communication and delivery.",
     availability:
       "Open to remote and international product and technology roles, and selected collaborations",
     primaryCta: "View selected work",
@@ -275,9 +275,9 @@ const copy = {
     ],
   },
   zh: {
-    pageTitle: "Swen Chan | AI 产品与技术建设者",
+    pageTitle: "Swen Chan | 软件工程师 · AI 应用与 Web3 基础设施",
     metaDescription:
-      "Swen Chan 是创业者与一线产品技术建设者，实践方向横跨全栈 Web3 平台、AI 工作流与嵌入式系统。",
+      "Swen Chan 是具有金融与经济学背景的软件工程师，专注于 AI 应用与 Web3 基础设施，覆盖从需求分析、系统开发到客户沟通与项目交付的全流程。",
     navigationLabel: "主导航",
     languageLabel: "语言切换",
     railLabel: "页面分区导航",
@@ -293,10 +293,10 @@ const copy = {
       experience: "经历",
       contact: "联系",
     },
-    heroKicker: "创业者与产品 / 技术建设者",
-    heroTitle: "构建横跨 AI、全栈 Web3 与嵌入式系统的产品。",
+    heroKicker: "软件工程师 · 金融与经济学背景",
+    heroTitle: "专注 AI 应用与 Web3 基础设施的软件工程师。",
     heroIntro:
-      "从用户探索和产品定义，一直推进到全栈交付、AI 工作流与软硬件整合。",
+      "兼具金融与财务管理背景，覆盖从需求分析、系统开发到客户沟通与项目交付的全流程。",
     availability: "开放远程与国际化的产品、技术岗位，以及合适的合作机会",
     primaryCta: "查看代表项目",
     signalsLabel: "代表成果",
