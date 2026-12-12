@@ -241,11 +241,17 @@ const copy = {
       { label: "Email", href: inquiryMailto, icon: "email" },
     ],
     contactActions: [
+      {
+        label: "Email",
+        sublabel: profile.email,
+        href: inquiryMailto,
+        icon: "email",
+        primary: true,
+      },
       { label: "LinkedIn", href: profile.links.linkedin, icon: "linkedin" },
       { label: "GitHub", href: profile.links.github, icon: "github" },
       { label: "Telegram", href: profile.links.telegram, icon: "telegram" },
       { label: "X", href: profile.links.x, icon: "x" },
-      { label: "Email", href: inquiryMailto, icon: "email" },
     ],
   },
   zh: {
@@ -438,11 +444,17 @@ const copy = {
       { label: "邮箱", href: inquiryMailto, icon: "email" },
     ],
     contactActions: [
+      {
+        label: "邮箱",
+        sublabel: profile.email,
+        href: inquiryMailto,
+        icon: "email",
+        primary: true,
+      },
       { label: "LinkedIn", href: profile.links.linkedin, icon: "linkedin" },
       { label: "GitHub", href: profile.links.github, icon: "github" },
       { label: "Telegram", href: profile.links.telegram, icon: "telegram" },
       { label: "X", href: profile.links.x, icon: "x" },
-      { label: "邮箱", href: inquiryMailto, icon: "email" },
     ],
   },
 };
@@ -509,22 +521,45 @@ const elements = {
 
 const languageLinks = document.querySelectorAll("[data-lang-toggle]");
 
-function createIconLink({ label, href, icon }, className, { showLabel = false } = {}) {
+function createIconLink(
+  { label, sublabel, href, icon, primary = false },
+  className,
+  { showLabel = false } = {},
+) {
   const link = document.createElement("a");
-  link.className = className;
+  link.className = primary ? `${className} contact-link-primary` : className;
   link.href = href;
   if (href.startsWith("http")) {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
   }
-  link.setAttribute("aria-label", label);
-  link.setAttribute("title", label);
+  link.setAttribute("aria-label", sublabel ? `${label}: ${sublabel}` : label);
+  link.setAttribute("title", sublabel ? `${label} (${sublabel})` : label);
   link.insertAdjacentHTML("afterbegin", ICONS[icon] ?? "");
 
-  const labelNode = document.createElement("span");
-  if (!showLabel) labelNode.className = "sr-only";
-  labelNode.textContent = label;
-  link.append(labelNode);
+  if (showLabel) {
+    const textWrap = document.createElement("span");
+    textWrap.className = "contact-link-text";
+    const labelNode = document.createElement("span");
+    labelNode.textContent = label;
+    textWrap.append(labelNode);
+    if (sublabel) {
+      const subNode = document.createElement("span");
+      subNode.className = "contact-link-sub";
+      subNode.textContent = sublabel;
+      textWrap.append(subNode);
+    }
+    const arrow = document.createElement("span");
+    arrow.className = "contact-link-arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "↗";
+    link.append(textWrap, arrow);
+  } else {
+    const labelNode = document.createElement("span");
+    labelNode.className = "sr-only";
+    labelNode.textContent = label;
+    link.append(labelNode);
+  }
   return link;
 }
 

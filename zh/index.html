@@ -61,7 +61,7 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../styles.css?v=20261212g" />
+    <link rel="stylesheet" href="../styles.css?v=20261212h" />
 
     <script type="application/ld+json">
       {
@@ -193,6 +193,53 @@
               </ul>
             </div>
           </div>
+
+              <div class="hero-visual" aria-hidden="true">
+                <svg class="hero-constellation" viewBox="0 0 380 340" fill="none" focusable="false">
+                  <defs>
+                    <radialGradient id="heroCoreGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#65c7b8" stop-opacity="0.34" />
+                      <stop offset="55%" stop-color="#0f766e" stop-opacity="0.1" />
+                      <stop offset="100%" stop-color="#0f766e" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <line class="constellation-axis" x1="190" y1="22" x2="190" y2="318" />
+                  <line class="constellation-axis" x1="36" y1="170" x2="344" y2="170" />
+                  <circle class="constellation-ring constellation-ring-outer" cx="190" cy="170" r="134" />
+                  <circle class="constellation-ring constellation-ring-mid" cx="190" cy="170" r="90" />
+                  <circle class="constellation-ring constellation-ring-inner" cx="190" cy="170" r="46" />
+                  <path class="constellation-arc" d="M104 92 Q190 144 282 104" />
+                  <path class="constellation-arc constellation-arc-warm" d="M100 242 Q190 194 278 246" />
+                  <path class="constellation-arc" d="M104 92 Q152 170 100 242" />
+                  <path class="constellation-arc constellation-arc-warm" d="M282 104 Q236 170 278 246" />
+                  <circle class="constellation-glow" cx="190" cy="170" r="44" fill="url(#heroCoreGlow)" />
+                  <circle class="constellation-core" cx="190" cy="170" r="4.5" />
+                  <g class="constellation-node">
+                    <circle class="node-halo node-halo-teal" cx="104" cy="92" r="11" />
+                    <circle class="node-dot node-dot-teal" cx="104" cy="92" r="4" />
+                    <rect class="node-pill" x="48" y="54" width="44" height="22" rx="11" />
+                    <text class="node-text" x="70" y="69" text-anchor="middle">AI</text>
+                  </g>
+                  <g class="constellation-node">
+                    <circle class="node-halo node-halo-warm" cx="282" cy="104" r="11" />
+                    <circle class="node-dot node-dot-warm" cx="282" cy="104" r="4" />
+                    <rect class="node-pill" x="288" y="64" width="60" height="22" rx="11" />
+                    <text class="node-text" x="318" y="79" text-anchor="middle">WEB3</text>
+                  </g>
+                  <g class="constellation-node">
+                    <circle class="node-halo node-halo-teal" cx="278" cy="246" r="11" />
+                    <circle class="node-dot node-dot-teal" cx="278" cy="246" r="4" />
+                    <rect class="node-pill" x="274" y="264" width="84" height="22" rx="11" />
+                    <text class="node-text" x="316" y="279" text-anchor="middle">EMBEDDED</text>
+                  </g>
+                  <g class="constellation-node">
+                    <circle class="node-halo node-halo-cream" cx="100" cy="242" r="11" />
+                    <circle class="node-dot node-dot-cream" cx="100" cy="242" r="4" />
+                    <rect class="node-pill" x="26" y="260" width="76" height="22" rx="11" />
+                    <text class="node-text" x="64" y="275" text-anchor="middle">FINANCE</text>
+                  </g>
+                </svg>
+              </div>
             </div>
 
           <div class="signal-strip" id="signalStrip" role="region" aria-label="代表成果">
@@ -256,7 +303,7 @@
           <div class="screen-frame screen-frame-contact">
             <article class="contact-card panel">
               <div><p class="eyebrow" id="contactEyebrow">联系</p><h2 id="contactTitle">如果我的经历与你正在做的事情契合，欢迎发一段简洁的信息。</h2><p class="section-intro" id="contactIntro">我开放远程与国际化的产品、技术岗位、合适的合作机会，以及相关的生态工作。</p></div>
-              <div class="contact-side"><div class="contact-actions" id="contactActions"><a href="https://www.linkedin.com/in/swenchan" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/swen-chan" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://t.me/redemptionandy" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://x.com/SwenChan" target="_blank" rel="noopener noreferrer">X</a><a href="mailto:swenchan96@gmail.com">邮箱</a></div><p class="contact-note" id="contactNote">如有需要，可以单独索取最新版简历。</p></div>
+              <div class="contact-side"><div class="contact-actions" id="contactActions"><a class="contact-link contact-link-primary" href="mailto:swenchan96@gmail.com">邮箱 · swenchan96@gmail.com</a><a class="contact-link" href="https://www.linkedin.com/in/swenchan" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="contact-link" href="https://github.com/swen-chan" target="_blank" rel="noopener noreferrer">GitHub</a><a class="contact-link" href="https://t.me/redemptionandy" target="_blank" rel="noopener noreferrer">Telegram</a><a class="contact-link" href="https://x.com/SwenChan" target="_blank" rel="noopener noreferrer">X</a></div><p class="contact-note" id="contactNote">如有需要，可以单独索取最新版简历。</p></div>
             </article>
 
             <footer class="site-footer"><span id="footerName">Swen Chan</span><span id="footerAvailability">远程与国际机会</span></footer>
@@ -265,6 +312,6 @@
       </main>
     </div>
 
-    <script src="../app.js?v=20261212g"></script>
+    <script src="../app.js?v=20261212h"></script>
   </body>
 </html>
