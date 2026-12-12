@@ -61,7 +61,7 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=20261212f" />
+    <link rel="stylesheet" href="styles.css?v=20261212g" />
 
     <script type="application/ld+json">
       {
@@ -146,6 +146,12 @@
           <a href="#experience" id="navExperience">Experience</a>
           <a href="#contact" id="navContact">Contact</a>
         </nav>
+        <nav class="mobile-screen-dots" id="mobileScreenDots" aria-label="Page sections">
+          <a class="mobile-dot is-active" href="#overview" data-rail-target="overview" aria-label="01 · Overview" aria-current="true"></a>
+          <a class="mobile-dot" href="#work" data-rail-target="work" aria-label="02 · Work"></a>
+          <a class="mobile-dot" href="#experience" data-rail-target="experience" aria-label="03 · Experience"></a>
+          <a class="mobile-dot" href="#contact" data-rail-target="contact" aria-label="04 · Contact"></a>
+        </nav>
         <div class="topbar-actions">
           <div class="lang-switch" aria-label="Language switch">
             <a class="lang-button is-active" href="./" hreflang="en" lang="en" data-lang-toggle="en" aria-current="page">EN</a>
@@ -177,7 +183,6 @@
                 <div class="hero-actions">
                   <div class="cta-row">
                     <a class="button" id="primaryCta" href="#work">View selected work</a>
-                    <a class="button button-ghost" id="secondaryCta" href="#contact">Contact me</a>
                   </div>
                   <ul class="link-pills" id="quickLinks" aria-label="Profile links">
                     <li><a class="text-pill" href="https://www.linkedin.com/in/swenchan" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
@@ -188,17 +193,6 @@
                   </ul>
                 </div>
               </div>
-
-              <aside class="hero-card" aria-labelledby="heroCardTitle">
-                <p class="eyebrow eyebrow-soft" id="heroCardLabel">Current focus</p>
-                <h2 id="heroCardTitle">Current technical work, from platform maintenance to embedded systems.</h2>
-                <ul class="hero-card-list" id="heroCardList">
-                  <li>Building Xiangji's node-merchant map and dual-OAuth platform across 30 Rural Construction DAO nodes.</li>
-                  <li>Maintaining FunDeSci's React / Node.js platform and shipping tested wallet UX fixes.</li>
-                  <li>Leading software and embedded systems development for Puff.</li>
-                  <li>Building Deal Agent for hospitality commerce and operations.</li>
-                </ul>
-              </aside>
             </div>
 
             <div class="signal-strip" id="signalStrip" role="region" aria-label="Selected outcomes">
@@ -249,10 +243,11 @@
             </div>
             <div class="timeline timeline-bento" id="experienceList">
               <article class="timeline-item timeline-item-featured"><div class="timeline-head"><p class="timeline-org">Xiangji (乡集) · Rural Construction DAO Ecosystem</p><p class="timeline-date">Nov 2026 - Present</p></div><h3>Founder · 1st Place, 2nd Rural Hackathon</h3><p class="timeline-desc">Evolved Xiangji from a 1st-place prototype at the 2nd Rural Hackathon into an ecosystem application across 30 official Rural Construction DAO nodes. Built the TypeScript / Hono and Drizzle (PostgreSQL) backend, zero-bundle Leaflet map frontend, and Aliyun OSS media pipeline, shipping dual OAuth 2.0 (PKCE) identity binding with automatic merchant claiming, community deep-link sharing, and a CLI batch importer for pilot-node onboarding.</p></article>
-              <article class="timeline-item timeline-item-featured"><div class="timeline-head"><p class="timeline-org">FunDeSci / DeSci Asia</p><p class="timeline-date">Sep 2026 - Present</p></div><h3>Technical Lead (Volunteer) · Code contributor since Jul 2026</h3><p class="timeline-desc">Maintain the React / Node.js (Express) platform, triage user issues, refine frontend UX, and support MongoDB-backed operations. Shipped tested ENS wallet-display and safe profile-prefill flows in merged PRs #2-4, and fixed a wallet-signer mismatch in donation approval checks.</p></article>
+              <article class="timeline-item timeline-item-featured"><div class="timeline-head"><p class="timeline-org">FunDeSci / DeSci Asia</p><p class="timeline-date">Sep 2026 - Present</p></div><h3>Technical Lead (Volunteer) · Core contributor since Jul 2026</h3><p class="timeline-desc">Maintain the React / Node.js (Express) platform, triage user issues, refine frontend UX, and support MongoDB-backed operations. Shipped tested ENS wallet-display and safe profile-prefill flows in merged PRs #2-4, and fixed a wallet-signer mismatch in donation approval checks.</p></article>
               <article class="timeline-item"><div class="timeline-head"><p class="timeline-org">Virtuals / EconomyOS</p><p class="timeline-date">Jun - Aug 2026</p></div><h3>Business Development, China</h3><p class="timeline-desc">Developed the China developer ecosystem and startup partnerships, then translated founder and developer feedback into product and ecosystem recommendations.</p></article>
               <article class="timeline-item"><div class="timeline-head"><p class="timeline-org">Youth AI Creation Program</p><p class="timeline-date">Jul 2026</p></div><h3>Program Lead &amp; Lead Instructor</h3><p class="timeline-desc">Designed and delivered project-based AI programs that guided learners from idea to prototype and final presentation.</p></article>
-              <article class="timeline-item"><div class="timeline-head"><p class="timeline-org">Automated Scoring Evaluation for Virtual Physics Experiments</p><p class="timeline-date">Apr - Aug 2026</p></div><h3>Python Analysis &amp; Model Evaluation</h3><p class="timeline-desc">Led the Python-based analysis and model evaluation module, including automated scoring analysis, human-rating comparison, and reliability assessment.</p></article>
+              <article class="timeline-item"><div class="timeline-head"><p class="timeline-org">Independent Finance &amp; Macro Media</p><p class="timeline-date">7 Years</p></div><h3>Founder · Independent Finance &amp; Macro Analyst</h3><p class="timeline-desc">Operated an independent finance and macro-economics publication and paid member communities (WeChat Official Account, ZSXQ, and private groups) for 7 years, owning research writing, community operations, client relations, and commercial partnerships.</p></article>
+              <article class="timeline-item"><div class="timeline-head"><p class="timeline-org">Tertiary Grade-A Hospital</p><p class="timeline-date">3 Years</p></div><h3>Finance Lead</h3><p class="timeline-desc">Managed end-to-end annual budgeting, final accounts, financial data analysis, and executive reporting for an annual budget exceeding RMB 600M. Contributed to major institutional evaluations and led the team on a RMB 140M contract procurement project.</p></article>
             </div>
           </div>
         </section>
@@ -270,6 +265,6 @@
       </main>
     </div>
 
-    <script src="app.js?v=20261212e"></script>
+    <script src="app.js?v=20261212g"></script>
   </body>
 </html>

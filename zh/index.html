@@ -61,7 +61,7 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../styles.css?v=20261212f" />
+    <link rel="stylesheet" href="../styles.css?v=20261212g" />
 
     <script type="application/ld+json">
       {
@@ -146,6 +146,12 @@
           <a href="#experience" id="navExperience">经历</a>
           <a href="#contact" id="navContact">联系</a>
         </nav>
+        <nav class="mobile-screen-dots" id="mobileScreenDots" aria-label="页面分区导航">
+          <a class="mobile-dot is-active" href="#overview" data-rail-target="overview" aria-label="01 · 概览" aria-current="true"></a>
+          <a class="mobile-dot" href="#work" data-rail-target="work" aria-label="02 · 项目"></a>
+          <a class="mobile-dot" href="#experience" data-rail-target="experience" aria-label="03 · 经历"></a>
+          <a class="mobile-dot" href="#contact" data-rail-target="contact" aria-label="04 · 联系"></a>
+        </nav>
         <div class="topbar-actions">
           <div class="lang-switch" aria-label="语言切换">
             <a class="lang-button" href="../" hreflang="en" lang="en" data-lang-toggle="en">EN</a>
@@ -177,7 +183,6 @@
             <div class="hero-actions">
               <div class="cta-row">
                 <a class="button" id="primaryCta" href="#work">查看代表项目</a>
-                <a class="button button-ghost" id="secondaryCta" href="#contact">联系我</a>
               </div>
               <ul class="link-pills" id="quickLinks" aria-label="个人链接">
                 <li><a class="text-pill" href="https://www.linkedin.com/in/swenchan" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
@@ -188,18 +193,7 @@
               </ul>
             </div>
           </div>
-
-          <aside class="hero-card" aria-labelledby="heroCardTitle">
-            <p class="eyebrow eyebrow-soft" id="heroCardLabel">当前重点</p>
-            <h2 id="heroCardTitle">当前技术工作，从平台维护到嵌入式系统。</h2>
-            <ul class="hero-card-list" id="heroCardList">
-              <li>推进覆盖全国 30 个乡建 DAO 节点的《乡集》地图展览与双 OAuth 身份平台。</li>
-              <li>维护 FunDeSci 的 React / Node.js 平台，并交付经过测试的钱包体验修复。</li>
-              <li>负责 Puff 的软件与嵌入式系统开发。</li>
-              <li>推进面向酒店商业与运营场景的 Deal Agent。</li>
-              </ul>
-            </aside>
-          </div>
+            </div>
 
           <div class="signal-strip" id="signalStrip" role="region" aria-label="代表成果">
             <div class="signal-track" tabindex="0" role="region" aria-label="代表成果">
@@ -249,10 +243,11 @@
             </div>
             <div class="timeline timeline-bento" id="experienceList">
               <article class="timeline-item timeline-item-featured"><div class="timeline-head"><p class="timeline-org">乡集 (Xiangji) · 乡建 DAO 生态</p><p class="timeline-date">2026.11 - 至今</p></div><h3>Founder · 第二届乡建黑客松一等奖</h3><p class="timeline-desc">将《乡集》从第二届乡建黑客松一等奖原型推进为覆盖全国 30 个乡建 DAO 官方节点的生态应用。主导 TypeScript / Hono + Drizzle（PostgreSQL）后端、零打包依赖 Leaflet 地图前端与阿里云 OSS 媒体链路开发，交付双 OAuth 2.0（PKCE）数字身份绑定与主理人自动认领、社区广场深链分享及试点节点收集包一键导入工具。</p></article>
-              <article class="timeline-item timeline-item-featured"><div class="timeline-head"><p class="timeline-org">FunDeSci / DeSci Asia</p><p class="timeline-date">2026.09 - 至今</p></div><h3>技术负责人（志愿者）· 2026.07 起参与代码贡献</h3><p class="timeline-desc">维护 React / Node.js（Express）平台，处理用户问题、优化前端体验，并支持基于 MongoDB 的业务操作。通过测试交付 ENS 钱包展示与安全的资料预填流程（合并 PR #2-4），并修复捐赠授权检查中的钱包签名者不一致问题。</p></article>
+              <article class="timeline-item timeline-item-featured"><div class="timeline-head"><p class="timeline-org">FunDeSci / DeSci Asia</p><p class="timeline-date">2026.09 - 至今</p></div><h3>技术负责人（志愿者）· 2026.07 起任核心贡献者</h3><p class="timeline-desc">维护 React / Node.js（Express）平台，处理用户问题、优化前端体验，并支持基于 MongoDB 的业务操作。通过测试交付 ENS 钱包展示与安全的资料预填流程（合并 PR #2-4），并修复捐赠授权检查中的钱包签名者不一致问题。</p></article>
               <article class="timeline-item"><div class="timeline-head"><p class="timeline-org">Virtuals / EconomyOS</p><p class="timeline-date">2026.06 - 2026.08</p></div><h3>中国区商务拓展</h3><p class="timeline-desc">拓展中国开发者生态与创业公司合作，并将创始人和开发者反馈转化为产品及生态建议。</p></article>
               <article class="timeline-item"><div class="timeline-head"><p class="timeline-org">青少年 AI 创作项目</p><p class="timeline-date">2026.07</p></div><h3>项目负责人及主讲</h3><p class="timeline-desc">设计并交付项目制 AI 课程，引导学员从想法推进到原型和最终展示。</p></article>
-              <article class="timeline-item"><div class="timeline-head"><p class="timeline-org">虚拟物理实验自动评分评估</p><p class="timeline-date">2026.04 - 2026.08</p></div><h3>Python 数据分析与模型评估</h3><p class="timeline-desc">负责 Python 数据分析与模型评估模块，包括自动评分分析、与人工评分对比及可靠性评估。</p></article>
+              <article class="timeline-item"><div class="timeline-head"><p class="timeline-org">独立财经与宏观内容平台</p><p class="timeline-date">7 年</p></div><h3>主理人 · 独立金融经济分析与付费社群运营</h3><p class="timeline-desc">持续运营独立金融与宏观经济分析公众号及付费会员社群（知识星球、私域微信群）7 年，负责深度研究内容产出、会员留存运营、读者与客户沟通及商业合作拓展。</p></article>
+              <article class="timeline-item"><div class="timeline-head"><p class="timeline-org">三甲医院</p><p class="timeline-date">3 年</p></div><h3>财务负责人</h3><p class="timeline-desc">负责年预算额超 6 亿人民币的预决算全过程管理、财务数据分析与报告撰写；参与多个大型项目考察，并带队负责一项 1.4 亿人民币的合同考察项目。</p></article>
             </div>
           </div>
         </section>
@@ -270,6 +265,6 @@
       </main>
     </div>
 
-    <script src="../app.js?v=20261212e"></script>
+    <script src="../app.js?v=20261212g"></script>
   </body>
 </html>

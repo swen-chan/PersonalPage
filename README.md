@@ -10,9 +10,9 @@ The page is designed for three audiences:
 
 ## Content Structure
 
-- Hero: positioning, remote and international availability, current focus, and contact links
+- Hero: positioning, remote and international availability, and contact links
 - Selected Work: Xiangji, Puff, AI × Web3 School, Deal Agent, and EIP Playground
-- Experience: Xiangji founder & full-stack product delivery, FunDeSci technical leadership, plus selected ecosystem, education, and evaluation work
+- Experience: Xiangji founder & full-stack delivery, FunDeSci technical leadership, ecosystem & education, independent finance & macro media (7 years), and hospital finance leadership (3 years)
 - Contact
 
 The source resume is not copied into this repository because it contains private contact information.

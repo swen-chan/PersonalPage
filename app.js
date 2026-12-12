@@ -56,15 +56,6 @@ const copy = {
     availability:
       "Open to remote and international product and technology roles, and selected collaborations",
     primaryCta: "View selected work",
-    secondaryCta: "Contact me",
-    heroCardLabel: "Current focus",
-    heroCardTitle: "Current technical work, from platform maintenance to embedded systems.",
-    heroCardList: [
-      "Building Xiangji's node-merchant map and dual-OAuth platform across 30 Rural Construction DAO nodes.",
-      "Maintaining FunDeSci's React / Node.js platform and shipping tested wallet UX fixes.",
-      "Leading software and embedded systems development for Puff.",
-      "Building Deal Agent for hospitality commerce and operations.",
-    ],
     signalsLabel: "Selected outcomes",
     signalsNavLabel: "Scroll selected outcomes",
     signalsPrevLabel: "Previous outcomes",
@@ -202,7 +193,7 @@ const copy = {
       {
         date: "Sep 2026 - Present",
         organization: "FunDeSci / DeSci Asia",
-        role: "Technical Lead (Volunteer) · Code contributor since Jul 2026",
+        role: "Technical Lead (Volunteer) · Core contributor since Jul 2026",
         description:
           "Maintain the React / Node.js (Express) platform, triage user issues, refine frontend UX, and support MongoDB-backed operations. Shipped tested ENS wallet-display and safe profile-prefill flows in merged PRs #2-4, and fixed a wallet-signer mismatch in donation approval checks.",
       },
@@ -221,11 +212,18 @@ const copy = {
           "Designed and delivered project-based AI programs that guided learners from idea to prototype and final presentation.",
       },
       {
-        date: "Apr - Aug 2026",
-        organization: "Automated Scoring Evaluation for Virtual Physics Experiments",
-        role: "Python Analysis & Model Evaluation",
+        date: "7 Years",
+        organization: "Independent Finance & Macro Media",
+        role: "Founder · Independent Finance & Macro Analyst",
         description:
-          "Led the Python-based analysis and model evaluation module, including automated scoring analysis, human-rating comparison, and reliability assessment.",
+          "Operated an independent finance and macro-economics publication and paid member communities (WeChat Official Account, ZSXQ, and private groups) for 7 years, owning research writing, community operations, client relations, and commercial partnerships.",
+      },
+      {
+        date: "3 Years",
+        organization: "Tertiary Grade-A Hospital",
+        role: "Finance Lead",
+        description:
+          "Managed end-to-end annual budgeting, final accounts, financial data analysis, and executive reporting for an annual budget exceeding RMB 600M. Contributed to major institutional evaluations and led the team on a RMB 140M contract procurement project.",
       },
     ],
     contactEyebrow: "Contact",
@@ -275,15 +273,6 @@ const copy = {
       "从用户探索和产品定义，一直推进到全栈交付、AI 工作流与软硬件整合。",
     availability: "开放远程与国际化的产品、技术岗位，以及合适的合作机会",
     primaryCta: "查看代表项目",
-    secondaryCta: "联系我",
-    heroCardLabel: "当前重点",
-    heroCardTitle: "当前技术工作，从平台维护到嵌入式系统。",
-    heroCardList: [
-      "推进覆盖全国 30 个乡建 DAO 节点的《乡集》地图展览与双 OAuth 身份平台。",
-      "维护 FunDeSci 的 React / Node.js 平台，并交付经过测试的钱包体验修复。",
-      "负责 Puff 的软件与嵌入式系统开发。",
-      "推进面向酒店商业与运营场景的 Deal Agent。",
-    ],
     signalsLabel: "代表成果",
     signalsNavLabel: "左右滑动查看更多代表成果",
     signalsPrevLabel: "查看前序成果",
@@ -402,7 +391,7 @@ const copy = {
       {
         date: "2026.09 - 至今",
         organization: "FunDeSci / DeSci Asia",
-        role: "技术负责人（志愿者）· 2026.07 起参与代码贡献",
+        role: "技术负责人（志愿者）· 2026.07 起任核心贡献者",
         description:
           "维护 React / Node.js（Express）平台，处理用户问题、优化前端体验，并支持基于 MongoDB 的业务操作。通过测试交付 ENS 钱包展示与安全的资料预填流程（合并 PR #2-4），并修复捐赠授权检查中的钱包签名者不一致问题。",
       },
@@ -421,11 +410,18 @@ const copy = {
           "设计并交付项目制 AI 课程，引导学员从想法推进到原型和最终展示。",
       },
       {
-        date: "2026.04 - 2026.08",
-        organization: "虚拟物理实验自动评分评估",
-        role: "Python 数据分析与模型评估",
+        date: "7 年",
+        organization: "独立财经与宏观内容平台",
+        role: "主理人 · 独立金融经济分析与付费社群运营",
         description:
-          "负责 Python 数据分析与模型评估模块，包括自动评分分析、与人工评分对比及可靠性评估。",
+          "持续运营独立金融与宏观经济分析公众号及付费会员社群（知识星球、私域微信群）7 年，负责深度研究内容产出、会员留存运营、读者与客户沟通及商业合作拓展。",
+      },
+      {
+        date: "3 年",
+        organization: "三甲医院",
+        role: "财务负责人",
+        description:
+          "负责年预算额超 6 亿人民币的预决算全过程管理、财务数据分析与报告撰写；参与多个大型项目考察，并带队负责一项 1.4 亿人民币的合同考察项目。",
       },
     ],
     contactEyebrow: "联系",
@@ -481,6 +477,7 @@ const elements = {
   siteNav: document.querySelector(".site-nav"),
   languageSwitch: document.querySelector(".lang-switch"),
   sectionRail: byId("sectionRail"),
+  mobileScreenDots: byId("mobileScreenDots"),
   scrollCueText: byId("scrollCueText"),
   navWork: byId("navWork"),
   navExperience: byId("navExperience"),
@@ -490,10 +487,6 @@ const elements = {
   heroIntro: byId("heroIntro"),
   availabilityBadge: byId("availabilityBadge"),
   primaryCta: byId("primaryCta"),
-  secondaryCta: byId("secondaryCta"),
-  heroCardLabel: byId("heroCardLabel"),
-  heroCardTitle: byId("heroCardTitle"),
-  heroCardList: byId("heroCardList"),
   signalStrip: byId("signalStrip"),
   workEyebrow: byId("workEyebrow"),
   workTitle: byId("workTitle"),
@@ -1140,16 +1133,17 @@ function renderLanguage(lang) {
   elements.brandName.textContent = profile.name;
   elements.siteNav.setAttribute("aria-label", content.navigationLabel);
   elements.languageSwitch.setAttribute("aria-label", content.languageLabel);
-  if (elements.sectionRail) {
-    elements.sectionRail.setAttribute("aria-label", content.railLabel);
-    elements.sectionRail.querySelectorAll("[data-rail-target]").forEach((dot, idx) => {
+  [elements.sectionRail, elements.mobileScreenDots].forEach((navGroup) => {
+    if (!navGroup) return;
+    navGroup.setAttribute("aria-label", content.railLabel);
+    navGroup.querySelectorAll("[data-rail-target]").forEach((dot, idx) => {
       const key = dot.dataset.railTarget;
       const labelText = content.rail[key] ?? key;
       const labelSpan = dot.querySelector(".rail-label");
       if (labelSpan) labelSpan.textContent = labelText;
       dot.setAttribute("aria-label", `${String(idx + 1).padStart(2, "0")} · ${labelText}`);
     });
-  }
+  });
   if (elements.scrollCueText) {
     elements.scrollCueText.textContent = content.scrollCue;
   }
@@ -1162,16 +1156,6 @@ function renderLanguage(lang) {
   elements.availabilityBadge.textContent = content.availability;
   elements.primaryCta.textContent = content.primaryCta;
   elements.primaryCta.href = "#work";
-  elements.secondaryCta.textContent = content.secondaryCta;
-  elements.secondaryCta.href = "#contact";
-  elements.heroCardLabel.textContent = content.heroCardLabel;
-  elements.heroCardTitle.textContent = content.heroCardTitle;
-  elements.heroCardList.replaceChildren();
-  content.heroCardList.forEach((item) => {
-    const row = document.createElement("li");
-    row.textContent = item;
-    elements.heroCardList.append(row);
-  });
 
   elements.workEyebrow.textContent = content.workEyebrow;
   elements.workTitle.textContent = content.workTitle;
