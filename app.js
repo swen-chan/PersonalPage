@@ -23,8 +23,9 @@ const profile = {
     dealAgentAward: "https://x.com/SwenChan/status/2046253680199098439?s=20",
     puffPrototype:
       "https://aicamp1-d6g1f3rcgd07aff06-1450652232.tcloudbaseapp.com/puff/",
-    aiWeb3School: "https://aiweb3.school",
-    aiWeb3SchoolX: "https://x.com/aiweb3school",
+    traderTrainerWebsiteEn: "https://tradertrain.vercel.app/en",
+    traderTrainerWebsiteZh: "https://tradertrain.vercel.app/zh",
+    traderTrainerGithub: "https://github.com/swen-chan/trader-trainer",
   },
 };
 
@@ -87,9 +88,27 @@ const copy = {
     workEyebrow: "Selected work",
     workTitle: "Products and programs I have helped move from idea to reality.",
     workIntro:
-      "A focused selection across ecosystem platforms, DeSci, embedded products, AI-native commerce, and education.",
+      "A focused selection across open-source trading tools, ecosystem platforms, DeSci, embedded products, and AI-native commerce.",
     projectNavigationLabel: "Choose a project",
     projects: [
+      {
+        slug: "trader-trainer",
+        title: "Trader Trainer",
+        role: "Creator · Dec 2026 - Present",
+        description:
+          "A free, open-source BTCUSDT perpetual-futures replay terminal for practicing execution, position sizing, and risk control against real historical volatility—without lookahead or sign-up.",
+        detail:
+          "TypeScript / React · 1m-driven multi-timeframe replay · isolated/cross margin · blind historical scenarios · bilingual terminal",
+        featured: true,
+        media: {
+          poster: siteAssetUrl("assets/projects/trader-trainer.png?v=20261216"),
+          alt: "Trader Trainer zero-lookahead historical market replay terminal",
+        },
+        actions: [
+          { label: "Launch terminal", href: profile.links.traderTrainerWebsiteEn, icon: "website" },
+          { label: "View source", href: profile.links.traderTrainerGithub, icon: "github" },
+        ],
+      },
       {
         slug: "xiangji",
         title: "Xiangji",
@@ -98,7 +117,6 @@ const copy = {
           "A map-based online exhibition and community discovery platform connecting 30 official Rural Construction DAO nodes with local merchants, stories, and storefronts.",
         detail:
           "1st Place at the 2nd Rural Hackathon; features interactive node-merchant mapping, QR onboarding and poster cards, dual OAuth 2.0 identity binding, and community feed sharing.",
-        featured: true,
         media: {
           poster: siteAssetUrl("assets/projects/xiangji.jpg?v=20261212"),
           alt: "Xiangji nationwide node and local merchant exhibition map",
@@ -143,22 +161,6 @@ const copy = {
         },
         actions: [
           { label: "Interactive prototype", href: profile.links.puffPrototype, icon: "website" },
-        ],
-      },
-      {
-        slug: "ai-web3-school",
-        title: "AI × Web3 School",
-        role: "Co-Initiator & Tutor · Mar - Jun 2026",
-        description:
-          "A global developer education initiative connecting curriculum, instructors, ecosystem partners, community operations, and a multi-week hackathon.",
-        detail: "Reached 1,000+ participants.",
-        media: {
-          poster: siteAssetUrl("assets/projects/ai-web3-school.jpg?v=20260912b"),
-          alt: "AI Web3 School official digital-cube hero artwork",
-        },
-        actions: [
-          { label: "Website", href: profile.links.aiWeb3School, icon: "website" },
-          { label: "Project on X", href: profile.links.aiWeb3SchoolX, icon: "x" },
         ],
       },
       {
@@ -318,9 +320,27 @@ const copy = {
     workEyebrow: "代表项目",
     workTitle: "把产品和项目从想法推进到真实结果。",
     workIntro:
-      "聚焦展示生态平台、DeSci、嵌入式产品、AI 原生商业与教育方面的实践。",
+      "聚焦展示开源交易工具、生态平台、DeSci、嵌入式产品与 AI 原生商业方面的实践。",
     projectNavigationLabel: "选择项目",
     projects: [
+      {
+        slug: "trader-trainer",
+        title: "Trader Trainer",
+        role: "创作者 · 2026.12 - 至今",
+        description:
+          "一款免费开源的 BTCUSDT 永续合约历史行情回放终端，让交易者在零前视、无需注册的环境中练习执行、仓位管理与风险控制。",
+        detail:
+          "TypeScript / React · 1 分钟驱动多周期回放 · 逐仓/全仓 · 历史盲练 · 中英双语",
+        featured: true,
+        media: {
+          poster: siteAssetUrl("assets/projects/trader-trainer.png?v=20261216"),
+          alt: "Trader Trainer 零前视历史行情回放与交易训练终端",
+        },
+        actions: [
+          { label: "在线体验", href: profile.links.traderTrainerWebsiteZh, icon: "website" },
+          { label: "查看源码", href: profile.links.traderTrainerGithub, icon: "github" },
+        ],
+      },
       {
         slug: "xiangji",
         title: "乡集",
@@ -329,7 +349,6 @@ const copy = {
           "连接全国 30 个乡建 DAO 官方节点与在地商户的地图式线上展览、风物导览与社区交流平台。",
         detail:
           "第二届乡建黑客松一等奖；涵盖全国节点地图导览、商户扫码入驻与展览名片生成、乡建 DAO & Semi 双 OAuth 2.0 数字身份绑定及社区广场联动。",
-        featured: true,
         media: {
           poster: siteAssetUrl("assets/projects/xiangji.jpg?v=20261212"),
           alt: "乡集全国乡建节点与在地商户线上展览地图界面",
@@ -373,22 +392,6 @@ const copy = {
         },
         actions: [
           { label: "交互原型", href: profile.links.puffPrototype, icon: "website" },
-        ],
-      },
-      {
-        slug: "ai-web3-school",
-        title: "AI × Web3 School",
-        role: "联合发起人 & 助教 · 2026.03 - 2026.06",
-        description:
-          "面向全球开发者的教育项目，连接课程、讲师、生态合作方、社区运营与多周黑客松。",
-        detail: "累计触达 1,000+ 名参与者。",
-        media: {
-          poster: siteAssetUrl("assets/projects/ai-web3-school.jpg?v=20260912b"),
-          alt: "AI Web3 School 官方数字立方体主视觉",
-        },
-        actions: [
-          { label: "官网", href: profile.links.aiWeb3School, icon: "website" },
-          { label: "项目 X", href: profile.links.aiWeb3SchoolX, icon: "x" },
         ],
       },
       {
@@ -871,7 +874,7 @@ function createProjectAction({ label, href, icon, soon }) {
   return link;
 }
 
-let activeProjectSlug = "xiangji";
+let activeProjectSlug = "trader-trainer";
 const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 const projectAutoplayDelay = 3500;

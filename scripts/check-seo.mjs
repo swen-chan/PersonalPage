@@ -9,6 +9,9 @@ const zhUrl = rootUrl + "zh/";
 const personId = rootUrl + "#swen-chan";
 const socialImageUrl = rootUrl + "assets/social/swen-chan-og.png";
 const fundesciGithubUrl = "https://github.com/Fundesci";
+const traderTrainerGithubUrl = "https://github.com/swen-chan/trader-trainer";
+const traderTrainerWebsiteEnUrl = "https://tradertrain.vercel.app/en";
+const traderTrainerWebsiteZhUrl = "https://tradertrain.vercel.app/zh";
 const xiangjiAwardUrl =
   "https://x.com/SwenChan/status/2127302414114177381?a=lmG_EmDxRGYl27eezCM&s=20";
 const recentTechnicalOrg = "FunDeSci / DeSci Asia";
@@ -195,11 +198,25 @@ for (const page of pages) {
     (tag) => getAttribute(tag, "href") === fundesciGithubUrl,
   );
   assert.ok(fundesciLink, page.file + " must link to the FunDeSci GitHub organization");
+  const traderTrainerGithubLink = getTags(html, "a").find(
+    (tag) => getAttribute(tag, "href") === traderTrainerGithubUrl,
+  );
+  assert.ok(traderTrainerGithubLink, page.file + " must link to the Trader Trainer repository");
+  const traderTrainerWebsiteUrl =
+    page.lang === "zh-Hans" ? traderTrainerWebsiteZhUrl : traderTrainerWebsiteEnUrl;
+  const traderTrainerWebsiteLink = getTags(html, "a").find(
+    (tag) => getAttribute(tag, "href") === traderTrainerWebsiteUrl,
+  );
+  assert.ok(traderTrainerWebsiteLink, page.file + " must link to the Trader Trainer terminal");
   const xiangjiAwardLink = getTags(html, "a").find(
     (tag) =>
       (getAttribute(tag, "href") ?? "").replaceAll("&amp;", "&") === xiangjiAwardUrl,
   );
   assert.ok(xiangjiAwardLink, page.file + " must link to the Xiangji award post on X");
+  assert.ok(
+    html.includes('data-project="trader-trainer"'),
+    page.file + " must include the Trader Trainer project card",
+  );
   assert.ok(
     html.includes('data-project="xiangji"'),
     page.file + " must include the Xiangji project card",
@@ -277,9 +294,15 @@ assert.match(
 );
 const appFundesciMatch = app.match(/fundesciGithub:\s*["']([^"']+)["']/);
 assert.equal(appFundesciMatch?.[1], fundesciGithubUrl);
+const appTraderTrainerGithubMatch = app.match(/traderTrainerGithub:\s*["']([^"']+)["']/);
+assert.equal(appTraderTrainerGithubMatch?.[1], traderTrainerGithubUrl);
+const appTraderTrainerWebsiteEnMatch = app.match(/traderTrainerWebsiteEn:\s*["']([^"']+)["']/);
+assert.equal(appTraderTrainerWebsiteEnMatch?.[1], traderTrainerWebsiteEnUrl);
+const appTraderTrainerWebsiteZhMatch = app.match(/traderTrainerWebsiteZh:\s*["']([^"']+)["']/);
+assert.equal(appTraderTrainerWebsiteZhMatch?.[1], traderTrainerWebsiteZhUrl);
 const appXiangjiMatch = app.match(/xiangjiAward:\s*["']([^"']+)["']/);
 assert.equal(appXiangjiMatch?.[1], xiangjiAwardUrl);
-assert.match(app, /let activeProjectSlug = ["']xiangji["'];/);
+assert.match(app, /let activeProjectSlug = ["']trader-trainer["'];/);
 assert.equal(
   app.split(recentTechnicalOrg).length - 1,
   2,
@@ -296,5 +319,5 @@ assert.match(app, /new URL\(["']\.["'], document\.currentScript\?\.src/);
 assert.doesNotMatch(app, /Shenzhen|深圳/, "Bilingual identity copy must stay location-neutral");
 
 console.log(
-  "SEO checks passed: localized canonicals, reciprocal hreflang, recent-role content, social cards, JSON-LD, assets, sitemap, and project links.",
+  "SEO checks passed: localized canonicals, reciprocal hreflang, recent-role content, social cards, JSON-LD, assets, sitemap, and Trader Trainer project links.",
 );
