@@ -198,7 +198,7 @@ const copy = {
       embedded: "Embedded → Puff",
     },
     constellationTooltips: {
-      fullstack: "View full-stack software and AI-enabled product work",
+      fullstack: "View full-stack product and engineering experience",
       web3: "View Web3 & DAO experience",
       embedded: "View Embedded Systems work (Puff)",
       finance: "View Finance & Macro experience",
@@ -208,7 +208,7 @@ const copy = {
         date: "Nov 2026 - Present",
         organization: "Xiangji (乡集) · Rural Construction DAO Ecosystem",
         role: "Founder · 1st Place, 2nd Rural Hackathon",
-        domains: ["web3"],
+        domains: ["fullstack", "web3"],
         description:
           "Evolved Xiangji from a 1st-place prototype at the 2nd Rural Hackathon into an ecosystem application across 30 official Rural Construction DAO nodes. Built the TypeScript / Hono and Drizzle (PostgreSQL) backend, zero-bundle Leaflet map frontend, and Aliyun OSS media pipeline, shipping dual OAuth 2.0 (PKCE) identity binding with automatic merchant claiming, community deep-link sharing, and a CLI batch importer for pilot-node onboarding.",
       },
@@ -216,7 +216,7 @@ const copy = {
         date: "Sep 2026 - Present",
         organization: "FunDeSci / DeSci Asia",
         role: "Technical Lead (Volunteer) · Core contributor since Jul 2026",
-        domains: ["web3"],
+        domains: ["fullstack", "web3"],
         description:
           "Maintain the React / Node.js (Express) platform, triage user issues, refine frontend UX, and support MongoDB-backed operations. Shipped tested ENS wallet-display and safe profile-prefill flows in merged PRs #2-4, and fixed a wallet-signer mismatch in donation approval checks.",
       },
@@ -429,7 +429,7 @@ const copy = {
       embedded: "嵌入式 → Puff",
     },
     constellationTooltips: {
-      fullstack: "查看全栈软件与 AI 产品项目",
+      fullstack: "查看全栈产品与工程经历",
       web3: "查看 Web3 与 DAO 相关经历",
       embedded: "查看嵌入式硬件项目（Puff）",
       finance: "查看金融与财务管理经历",
@@ -439,7 +439,7 @@ const copy = {
         date: "2026.11 - 至今",
         organization: "乡集 (Xiangji) · 乡建 DAO 生态",
         role: "Founder · 第二届乡建黑客松一等奖",
-        domains: ["web3"],
+        domains: ["fullstack", "web3"],
         description:
           "将《乡集》从第二届乡建黑客松一等奖原型推进为覆盖全国 30 个乡建 DAO 官方节点的生态应用。主导 TypeScript / Hono + Drizzle（PostgreSQL）后端、零打包依赖 Leaflet 地图前端与阿里云 OSS 媒体链路开发，交付双 OAuth 2.0（PKCE）数字身份绑定与主理人自动认领、社区广场深链分享及试点节点收集包一键导入工具。",
       },
@@ -447,7 +447,7 @@ const copy = {
         date: "2026.09 - 至今",
         organization: "FunDeSci / DeSci Asia",
         role: "技术负责人（志愿者）· 2026.07 起任核心贡献者",
-        domains: ["web3"],
+        domains: ["fullstack", "web3"],
         description:
           "维护 React / Node.js（Express）平台，处理用户问题、优化前端体验，并支持基于 MongoDB 的业务操作。通过测试交付 ENS 钱包展示与安全的资料预填流程（合并 PR #2-4），并修复捐赠授权检查中的钱包签名者不一致问题。",
       },
@@ -1210,8 +1210,8 @@ function renderExperienceDomainBar(content) {
     button.addEventListener("click", () => {
       if (key === "all") {
         applyExperienceDomain(null);
-      } else if (key === "fullstack" || key === "embedded") {
-        navigateToDomain(key);
+      } else if (key === "embedded") {
+        navigateToDomain("embedded");
       } else {
         applyExperienceDomain(key, { scrollToMatch: true });
       }
@@ -1245,23 +1245,6 @@ function applyExperienceDomain(domain, { scrollToMatch = false } = {}) {
 
 function navigateToDomain(domain) {
   const behavior = reducedMotionQuery.matches ? "auto" : "smooth";
-
-  if (domain === "fullstack") {
-    applyExperienceDomain(null);
-    const workSection = byId("work");
-    const fundesciCard = elements.projectGrid?.querySelector(
-      '.project-card[data-project="fundesci"]',
-    );
-    if (fundesciCard) {
-      setActiveProject(fundesciCard, { userInitiated: true });
-      fundesciCard.classList.remove("is-domain-pulse");
-      void fundesciCard.offsetWidth;
-      fundesciCard.classList.add("is-domain-pulse");
-      window.setTimeout(() => fundesciCard.classList.remove("is-domain-pulse"), 1800);
-    }
-    workSection?.scrollIntoView({ behavior, block: "start" });
-    return;
-  }
 
   if (domain === "embedded") {
     applyExperienceDomain(null);

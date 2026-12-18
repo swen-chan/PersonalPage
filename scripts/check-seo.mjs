@@ -324,7 +324,16 @@ const appXiangjiMatch = app.match(/xiangjiAward:\s*["']([^"']+)["']/);
 assert.equal(appXiangjiMatch?.[1], xiangjiAwardUrl);
 assert.match(app, /let activeProjectSlug = ["']trader-trainer["'];/);
 assert.match(app, /key:\s*["']fullstack["']/);
-assert.match(app, /data-project=["']fundesci["']/);
+assert.equal(
+  [...app.matchAll(/domains:\s*\[["']fullstack["'],\s*["']web3["']\]/g)].length,
+  4,
+  "Xiangji and FunDeSci must be classified as Full Stack and Web3 in both languages",
+);
+assert.doesNotMatch(app, /if \(domain === ["']fullstack["']\)/);
+assert.match(
+  app,
+  /applyExperienceDomain\(domain, \{ scrollToMatch: true \}\);\s*byId\(["']experience["']\)\?\.scrollIntoView/,
+);
 assert.match(app, /multi-asset historical market replay and trading simulator/);
 assert.match(app, /多品种真实历史行情回放与交易模拟器/);
 assert.match(app, /Co-Initiator & Tutor/);
