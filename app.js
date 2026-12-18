@@ -69,8 +69,8 @@ const copy = {
         label: "Sequoia China AGI Builders, from nearly 2,000 applicants",
       },
       {
-        value: "1,000+",
-        label: "AI × Web3 School participants",
+        value: "1,000+ learners",
+        label: "AI × Web3 School · Co-Initiator & Tutor",
       },
       {
         value: "1st Place",
@@ -96,13 +96,13 @@ const copy = {
         title: "Trader Trainer",
         role: "Creator · Dec 2026 - Present",
         description:
-          "A free, open-source BTCUSDT perpetual-futures replay terminal for practicing execution, position sizing, and risk control against real historical volatility—without lookahead or sign-up.",
+          "A free, open-source multi-asset historical market replay and trading simulator covering Bitcoin, spot gold, Nasdaq 100, S&P 500, and China A50—with more markets to come.",
         detail:
-          "TypeScript / React · 1m-driven multi-timeframe replay · isolated/cross margin · blind historical scenarios · bilingual terminal",
+          "Zero-lookahead 1m engine · 24 historical campaigns · realistic isolated/cross-margin execution · bilingual terminal · no sign-up",
         featured: true,
         media: {
           poster: siteAssetUrl("assets/projects/trader-trainer.png?v=20261216"),
-          alt: "Trader Trainer zero-lookahead historical market replay terminal",
+          alt: "Trader Trainer multi-asset zero-lookahead historical market replay terminal",
         },
         actions: [
           { label: "Launch terminal", href: profile.links.traderTrainerWebsiteEn, icon: "website" },
@@ -189,16 +189,16 @@ const copy = {
     experienceNavLabel: "Scroll experience cards",
     experiencePrevLabel: "Previous experience",
     experienceNextLabel: "More experience",
-    constellationGroupLabel: "Explore experience by domain",
+    constellationGroupLabel: "Explore work and experience by domain",
     domainLabels: {
       all: "All",
-      ai: "AI",
+      fullstack: "Full Stack",
       web3: "Web3",
       finance: "Finance",
       embedded: "Embedded → Puff",
     },
     constellationTooltips: {
-      ai: "View AI experience",
+      fullstack: "View full-stack software and AI-enabled product work",
       web3: "View Web3 & DAO experience",
       embedded: "View Embedded Systems work (Puff)",
       finance: "View Finance & Macro experience",
@@ -312,7 +312,7 @@ const copy = {
     signalsNextLabel: "查看更多成果",
     signals: [
       { value: "入选 15 人", label: "红杉中国 AGI Builders，近 2,000 人申请" },
-      { value: "1,000+", label: "AI × Web3 School 参与者" },
+      { value: "1,000+ 学员", label: "AI × Web3 School · 联合发起人及导师" },
       { value: "第一名", label: "The Scaling Summit AI Agent Demo Day" },
       { value: "一等奖", label: "第二届乡建黑客松" },
       { value: "第二名", label: "Spark AI Hackathon" },
@@ -328,13 +328,13 @@ const copy = {
         title: "Trader Trainer",
         role: "创作者 · 2026.12 - 至今",
         description:
-          "一款免费开源的 BTCUSDT 永续合约历史行情回放终端，让交易者在零前视、无需注册的环境中练习执行、仓位管理与风险控制。",
+          "免费开源的多品种真实历史行情回放与交易模拟器，现已覆盖比特币、现货黄金、纳斯达克 100、标普 500 与富时中国 A50，更多品类持续扩展中。",
         detail:
-          "TypeScript / React · 1 分钟驱动多周期回放 · 逐仓/全仓 · 历史盲练 · 中英双语",
+          "零未来函数 1 分钟引擎 · 24 场历史战役 · 逐仓/全仓实盘式撮合 · 中英双语 · 免注册",
         featured: true,
         media: {
           poster: siteAssetUrl("assets/projects/trader-trainer.png?v=20261216"),
-          alt: "Trader Trainer 零前视历史行情回放与交易训练终端",
+          alt: "Trader Trainer 多品种零未来函数历史行情回放与交易训练终端",
         },
         actions: [
           { label: "在线体验", href: profile.links.traderTrainerWebsiteZh, icon: "website" },
@@ -420,16 +420,16 @@ const copy = {
     experienceNavLabel: "左右滑动查看经历",
     experiencePrevLabel: "查看前序经历",
     experienceNextLabel: "查看更多经历",
-    constellationGroupLabel: "按领域查看经历",
+    constellationGroupLabel: "按领域查看项目与经历",
     domainLabels: {
       all: "全部",
-      ai: "AI",
+      fullstack: "全栈开发",
       web3: "Web3",
       finance: "金融财务",
       embedded: "嵌入式 → Puff",
     },
     constellationTooltips: {
-      ai: "查看 AI 相关经历",
+      fullstack: "查看全栈软件与 AI 产品项目",
       web3: "查看 Web3 与 DAO 相关经历",
       embedded: "查看嵌入式硬件项目（Puff）",
       finance: "查看金融与财务管理经历",
@@ -1195,7 +1195,7 @@ function renderExperienceDomainBar(content) {
   }
 
   bar.hidden = false;
-  const order = ["all", "ai", "web3", "finance", "embedded"];
+  const order = ["all", "fullstack", "web3", "finance", "embedded"];
   order.forEach((key) => {
     const button = document.createElement("button");
     button.type = "button";
@@ -1210,8 +1210,8 @@ function renderExperienceDomainBar(content) {
     button.addEventListener("click", () => {
       if (key === "all") {
         applyExperienceDomain(null);
-      } else if (key === "embedded") {
-        navigateToDomain("embedded");
+      } else if (key === "fullstack" || key === "embedded") {
+        navigateToDomain(key);
       } else {
         applyExperienceDomain(key, { scrollToMatch: true });
       }
@@ -1245,6 +1245,23 @@ function applyExperienceDomain(domain, { scrollToMatch = false } = {}) {
 
 function navigateToDomain(domain) {
   const behavior = reducedMotionQuery.matches ? "auto" : "smooth";
+
+  if (domain === "fullstack") {
+    applyExperienceDomain(null);
+    const workSection = byId("work");
+    const fundesciCard = elements.projectGrid?.querySelector(
+      '.project-card[data-project="fundesci"]',
+    );
+    if (fundesciCard) {
+      setActiveProject(fundesciCard, { userInitiated: true });
+      fundesciCard.classList.remove("is-domain-pulse");
+      void fundesciCard.offsetWidth;
+      fundesciCard.classList.add("is-domain-pulse");
+      window.setTimeout(() => fundesciCard.classList.remove("is-domain-pulse"), 1800);
+    }
+    workSection?.scrollIntoView({ behavior, block: "start" });
+    return;
+  }
 
   if (domain === "embedded") {
     applyExperienceDomain(null);
@@ -1525,7 +1542,7 @@ function setupHeroConstellation() {
   const size = 440;
   const nodeConfigs = [
     {
-      key: "ai",
+      key: "fullstack",
       baseAngle: -Math.PI * 0.75,
       baseRadius: 150,
       radialAmp: 14,

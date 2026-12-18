@@ -225,6 +225,26 @@ for (const page of pages) {
     html.includes('data-project="fundesci"'),
     page.file + " must include the FunDeSci project card",
   );
+  assert.ok(
+    html.includes('data-domain="fullstack"'),
+    page.file + " must expose the Full Stack constellation entry",
+  );
+  assert.ok(
+    html.includes('data-link="fullstack-web3"'),
+    page.file + " must connect the Full Stack constellation node",
+  );
+  assert.doesNotMatch(
+    html,
+    /data-domain=["']ai["']/,
+    page.file + " must not expose the retired AI constellation entry",
+  );
+  if (page.lang === "zh-Hans") {
+    assert.match(html, /多品种真实历史行情回放与交易模拟器/);
+    assert.match(html, /联合发起人及导师/);
+  } else {
+    assert.match(html, /multi-asset historical market replay and trading simulator/);
+    assert.match(html, /Co-Initiator &amp; Tutor/);
+  }
   assert.equal(
     [...html.matchAll(/class=["']signal-item["']/g)].length,
     5,
@@ -303,6 +323,12 @@ assert.equal(appTraderTrainerWebsiteZhMatch?.[1], traderTrainerWebsiteZhUrl);
 const appXiangjiMatch = app.match(/xiangjiAward:\s*["']([^"']+)["']/);
 assert.equal(appXiangjiMatch?.[1], xiangjiAwardUrl);
 assert.match(app, /let activeProjectSlug = ["']trader-trainer["'];/);
+assert.match(app, /key:\s*["']fullstack["']/);
+assert.match(app, /data-project=["']fundesci["']/);
+assert.match(app, /multi-asset historical market replay and trading simulator/);
+assert.match(app, /多品种真实历史行情回放与交易模拟器/);
+assert.match(app, /Co-Initiator & Tutor/);
+assert.match(app, /联合发起人及导师/);
 assert.equal(
   app.split(recentTechnicalOrg).length - 1,
   2,
