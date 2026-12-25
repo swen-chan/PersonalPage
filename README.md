@@ -28,7 +28,8 @@ The source resume is not copied into this repository because it contains private
 - `scripts/check-seo.mjs`: local metadata, structured-data, sitemap, asset, and project-link consistency checks
 - `favicon.svg`: site icon
 - `sitemap.xml`: canonical URL discovery for direct submission to webmaster tools
-- `robots.txt`: a reference copy only; the project-path file cannot set origin-level crawler rules
+- `robots.txt`: site-wide crawler rules and sitemap location
+- `CNAME`: GitHub Pages custom domain for `swenchan.me`
 - `.nojekyll`: direct static-file publishing on GitHub Pages
 
 ## Content Editing Rule
@@ -70,21 +71,19 @@ node scripts/check-seo.mjs
 
 The check validates both localized routes, reciprocal `hreflang`, canonical and
 social metadata, the `ProfilePage` → `Person` structured-data relationship, local
-assets, the Open Graph image dimensions, the sitemap URLs, and EIP Playground link
-consistency between static HTML and bilingual app data.
+assets, the Open Graph image, the custom domain, the sitemap URLs, and contact
+and project links in static HTML and bilingual app data.
 
-Because this site is hosted below `/PersonalPage/`, the repository's
-`robots.txt` is not the origin-level `https://swen-chan.github.io/robots.txt`
-used by crawlers. Crawling is allowed by default, but origin-wide crawler rules
-require either control of the root user site or a custom domain. Submit
-`https://swen-chan.github.io/PersonalPage/sitemap.xml` directly in search-engine
-webmaster tools.
+The custom domain serves [robots.txt](https://swenchan.me/robots.txt) at the
+site root. It allows crawling and points to the bilingual
+[sitemap](https://swenchan.me/sitemap.xml).
 
 ## Deployment
 
 GitHub Pages is configured to publish the `main` branch from the repository root:
 
-`https://swen-chan.github.io/PersonalPage/`
+- [English](https://swenchan.me/)
+- [简体中文](https://swenchan.me/zh/)
 
 Before publishing:
 

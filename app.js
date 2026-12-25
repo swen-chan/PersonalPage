@@ -7,7 +7,7 @@ const profile = {
     en: "Remote & international",
     zh: "远程与国际机会",
   },
-  email: "swenchan96@gmail.com",
+  email: "hi@swenchan.me",
   links: {
     linkedin: "https://www.linkedin.com/in/swenchan",
     github: "https://github.com/swen-chan",

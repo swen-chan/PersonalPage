@@ -4,7 +4,8 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const rootUrl = "https://swen-chan.github.io/PersonalPage/";
+const rootUrl = "https://swenchan.me/";
+const contactEmail = "hi@swenchan.me";
 const zhUrl = rootUrl + "zh/";
 const personId = rootUrl + "#swen-chan";
 const socialImageUrl = rootUrl + "assets/social/swen-chan-og.png";
@@ -46,6 +47,11 @@ const expectedAlternates = new Map([
 const app = readFileSync(path.join(root, "app.js"), "utf8");
 const sitemap = readFileSync(path.join(root, "sitemap.xml"), "utf8");
 const robots = readFileSync(path.join(root, "robots.txt"), "utf8");
+const domain = readFileSync(path.join(root, "CNAME"), "utf8").trim();
+const socialArtwork = readFileSync(path.join(root, "assets/social/swen-chan-og.svg"), "utf8");
+assert.equal(domain, new URL(rootUrl).hostname, "Pages domain must match canonical host");
+assert.ok(socialArtwork.includes(">" + domain + "</text>"), "Social artwork must show the public domain");
+assert.equal(app.match(/email:\s*["']([^"']+)["']/)?.[1], contactEmail, "Runtime contact email");
 
 function escapeRegExp(value) {
   return value.replace(/[.*+?^$(){}|[\]\\]/g, "\\$&");
@@ -165,6 +171,11 @@ for (const page of pages) {
   assert.equal(getAttribute(canonical, "href"), page.url, page.file + " canonical");
   assertAlternateSet(html, page.file);
   assertLanguageLinks(html, page);
+  const emailLinks = getTags(html, "a")
+    .map((tag) => getAttribute(tag, "href"))
+    .filter((href) => href?.startsWith("mailto:"));
+  assert.deepEqual(emailLinks, Array(2).fill("mailto:" + contactEmail), page.file + " contact links");
+  assert.ok(html.includes(" · " + contactEmail + "</a>"), page.file + " visible email");
 
   assert.equal(getMeta(html, "property", "og:type"), "profile");
   assert.equal(getMeta(html, "property", "og:url"), page.url);
