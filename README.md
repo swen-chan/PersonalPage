@@ -12,6 +12,7 @@ The page is designed for three audiences:
 
 - Hero: positioning, remote and international availability, and contact links
 - Selected Work: Trader Trainer, Xiangji, FunDeSci, Puff, and Deal Agent
+- Product communications: a separate bilingual portfolio of product launches, developer guides, outreach, AI editing and financial writing
 - Experience: Xiangji founder & full-stack delivery, FunDeSci technical leadership, ecosystem & education, independent finance & macro media (7 years), and hospital finance leadership (3 years)
 - Contact
 
@@ -21,6 +22,7 @@ The source resume is not copied into this repository because it contains private
 
 - `index.html`: semantic English content, metadata, and page structure for the default route
 - `zh/index.html`: semantic Simplified Chinese content and metadata for the `/zh/` route
+- `communications/index.html` and `zh/communications/index.html`: standalone static case studies with shared styles, illustration and icons in `communications/`
 - `app.js`: shared bilingual content, links, route-aware language rendering, and project-stage interaction
 - `styles.css`: visual system, hover expansion, and responsive layouts
 - `assets/puff/`: the real Puff poster and deferred desktop preview video used by the project stage
@@ -34,7 +36,7 @@ The source resume is not copied into this repository because it contains private
 
 ## Content Editing Rule
 
-Localized content is intentionally kept in static HTML and shared JavaScript:
+Homepage content is intentionally kept in static HTML and shared JavaScript:
 
 - `index.html` contains meaningful English content for search engines, link readers, and no-JavaScript environments.
 - `zh/index.html` contains meaningful Simplified Chinese content for the same audiences.
@@ -43,6 +45,17 @@ Localized content is intentionally kept in static HTML and shared JavaScript:
 When changing English copy, update `index.html` and `app.js`. When changing Chinese
 copy, update `zh/index.html` and `app.js`. Run the SEO check to verify that the two
 routes, metadata, language links, and local assets remain consistent.
+
+Edit both communications pages directly in HTML. They share the site's visual
+tokens but use natural scrolling and do not load the homepage script. The link
+in Selected Work sits outside the project controls rebuilt by JavaScript.
+
+The home and communications pages share the Trader Trainer screenshot. The two
+learning maps are captures of the [English](https://aiweb3.school/en/) and
+[Chinese](https://aiweb3.school/) curriculum pages. The project marks come from
+[AI × Web3 School](https://aiweb3.school/favicon-vector.svg),
+[Virtuals](https://www.virtuals.io/v2/logo.svg) and
+[Hermes Agent](https://hermesagent.com/docs/img/logo.png).
 
 Do not add unverified project results, metrics, role titles, dates, or credentials. Prefer a shorter verified statement over a broader unsupported one.
 
@@ -60,6 +73,8 @@ Then open:
 
 - `http://localhost:8080/`
 - `http://localhost:8080/zh/`
+- `http://localhost:8080/communications/`
+- `http://localhost:8080/zh/communications/`
 
 ## SEO Verification
 
@@ -69,8 +84,8 @@ Run the dependency-free regression check before publishing:
 node scripts/check-seo.mjs
 ```
 
-The check validates both localized routes, reciprocal `hreflang`, canonical and
-social metadata, the `ProfilePage` → `Person` structured-data relationship, local
+The check validates both language pairs, reciprocal `hreflang`, canonical and
+social metadata, the shared `Person` on `ProfilePage` and `CollectionPage`, local
 assets, the Open Graph image, the custom domain, the sitemap URLs, and contact
 and project links in static HTML and bilingual app data.
 

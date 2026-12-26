@@ -17,10 +17,9 @@ const xiangjiAwardUrl =
   "https://x.com/SwenChan/status/2127302414114177381?a=lmG_EmDxRGYl27eezCM&s=20";
 const recentTechnicalOrg = "FunDeSci / DeSci Asia";
 
-const pages = [
+const locales = [
   {
-    file: "index.html",
-    url: rootUrl,
+    home: rootUrl,
     lang: "en",
     appLanguage: "en",
     ogLocale: "en_US",
@@ -28,8 +27,7 @@ const pages = [
       "Swen Chan — founder and product and technology builder across AI products, developer tools, and embedded systems.",
   },
   {
-    file: "zh/index.html",
-    url: zhUrl,
+    home: zhUrl,
     lang: "zh-Hans",
     appLanguage: "zh",
     ogLocale: "zh_CN",
@@ -38,11 +36,22 @@ const pages = [
   },
 ];
 
-const expectedAlternates = new Map([
-  ["en", rootUrl],
-  ["zh-Hans", zhUrl],
-  ["x-default", rootUrl],
-]);
+function localizedPages(route) {
+  const alternates = new Map([
+    ["en", rootUrl + route],
+    ["zh-Hans", zhUrl + route],
+    ["x-default", rootUrl + route],
+  ]);
+  return locales.map((locale) => ({
+    ...locale,
+    route,
+    alternates,
+    url: locale.home + route,
+    file: new URL(locale.home + route).pathname.slice(1) + "index.html",
+  }));
+}
+
+const pages = [...localizedPages(""), ...localizedPages("communications/")];
 
 const app = readFileSync(path.join(root, "app.js"), "utf8");
 const sitemap = readFileSync(path.join(root, "sitemap.xml"), "utf8");
@@ -98,20 +107,20 @@ function getJsonLd(html) {
   return JSON.parse(match[1]);
 }
 
-function assertAlternateSet(html, pageName) {
+function assertAlternateSet(html, page) {
   const links = getTags(html, "link").filter(
     (tag) => getAttribute(tag, "rel") === "alternate",
   );
-  assert.equal(links.length, expectedAlternates.size, pageName + " alternate count");
+  assert.equal(links.length, page.alternates.size, page.file + " alternate count");
 
-  for (const [language, expectedUrl] of expectedAlternates) {
+  for (const [language, expectedUrl] of page.alternates) {
     const matches = links.filter(
       (tag) => getAttribute(tag, "hreflang") === language,
     );
     assert.equal(
       matches.length,
       1,
-      pageName + " must define one " + language + " alternate",
+      page.file + " must define one " + language + " alternate",
     );
     assert.equal(getAttribute(matches[0], "href"), expectedUrl);
   }
@@ -127,17 +136,12 @@ function assertLanguageLinks(html, page) {
     page.file + " must expose two crawlable language links",
   );
 
-  const expected = new Map([
-    ["en", rootUrl],
-    ["zh", zhUrl],
-  ]);
-
-  for (const [language, expectedUrl] of expected) {
+  for (const { appLanguage: language, lang } of locales) {
     const matches = links.filter(
       (tag) => getAttribute(tag, "data-lang-toggle") === language,
     );
     assert.equal(matches.length, 1, page.file + " language link: " + language);
-    assert.equal(new URL(getAttribute(matches[0], "href"), page.url).href, expectedUrl);
+    assert.equal(new URL(getAttribute(matches[0], "href"), page.url).href, page.alternates.get(lang));
     const expectedCurrent = language === page.appLanguage ? "page" : null;
     assert.equal(getAttribute(matches[0], "aria-current"), expectedCurrent);
   }
@@ -169,15 +173,13 @@ for (const page of pages) {
 
   const canonical = getSingleLink(html, "canonical");
   assert.equal(getAttribute(canonical, "href"), page.url, page.file + " canonical");
-  assertAlternateSet(html, page.file);
+  assertAlternateSet(html, page);
   assertLanguageLinks(html, page);
   const emailLinks = getTags(html, "a")
     .map((tag) => getAttribute(tag, "href"))
     .filter((href) => href?.startsWith("mailto:"));
   assert.deepEqual(emailLinks, Array(2).fill("mailto:" + contactEmail), page.file + " contact links");
-  assert.ok(html.includes(" · " + contactEmail + "</a>"), page.file + " visible email");
 
-  assert.equal(getMeta(html, "property", "og:type"), "profile");
   assert.equal(getMeta(html, "property", "og:url"), page.url);
   assert.equal(getMeta(html, "property", "og:locale"), page.ogLocale);
   assert.equal(getMeta(html, "property", "og:image"), socialImageUrl);
@@ -193,17 +195,50 @@ for (const page of pages) {
   const jsonLd = getJsonLd(html);
   const graph = jsonLd["@graph"];
   assert.ok(Array.isArray(graph), "JSON-LD must use an @graph");
-  const profilePage = graph.find((item) => item["@type"] === "ProfilePage");
   const person = graph.find((item) => item["@type"] === "Person");
-  assert.ok(profilePage, page.file + " JSON-LD must describe a ProfilePage");
   assert.ok(person, page.file + " JSON-LD must describe a Person");
+  assert.equal(person["@id"], personId);
+  assert.equal(person.url, rootUrl);
+  assert.equal(person.name, "Swen Chan");
+
+  assert.doesNotMatch(html, /Shenzhen|深圳/, page.file + " must stay location-neutral");
+  assertLocalReferencesExist(html, page);
+
+  const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? "";
+  const description = getMeta(html, "name", "description") ?? "";
+  const h1 = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? "";
+  for (const [label, value] of Object.entries({
+    title,
+    description,
+    h1,
+    "og:title": getMeta(html, "property", "og:title"),
+    "og:description": getMeta(html, "property", "og:description"),
+    "twitter:title": getMeta(html, "name", "twitter:title"),
+    "twitter:description": getMeta(html, "name", "twitter:description"),
+  })) {
+    assert.ok(value?.trim(), page.file + " must have a static " + label);
+    if (page.lang === "zh-Hans") {
+      assert.match(value, /[\u3400-\u9fff]/u, page.file + " must have a Chinese " + label);
+    }
+  }
+
+  if (page.route === "") assertHomepage(html, page, graph);
+  else assertCommunications(html, page, graph);
+}
+
+function assertHomepage(html, page, graph) {
+  assert.ok(html.includes(" · " + contactEmail + "</a>"), page.file + " visible email");
+  assert.equal(getMeta(html, "property", "og:type"), "profile");
+  const profilePage = graph.find((item) => item["@type"] === "ProfilePage");
+  assert.ok(profilePage, page.file + " JSON-LD must describe a ProfilePage");
   assert.equal(profilePage["@id"], page.url + "#profile-page");
   assert.equal(profilePage.url, page.url);
   assert.equal(profilePage.inLanguage, page.lang);
   assert.equal(profilePage.mainEntity?.["@id"], personId);
-  assert.equal(person["@id"], personId);
-  assert.equal(person.url, rootUrl);
-  assert.equal(person.name, "Swen Chan");
+  assert.ok(
+    getTags(html, "a").some((tag) => getAttribute(tag, "href") === "communications/"),
+    page.file + " must link to the localized communications page",
+  );
 
   const fundesciLink = getTags(html, "a").find(
     (tag) => getAttribute(tag, "href") === fundesciGithubUrl,
@@ -271,17 +306,32 @@ for (const page of pages) {
     html.includes(recentTechnicalOrg),
     page.file + " must include the recent FunDeSci technical role",
   );
-  assert.doesNotMatch(html, /Shenzhen|深圳/, page.file + " must stay location-neutral");
-  assertLocalReferencesExist(html, page);
+}
 
-  if (page.lang === "zh-Hans") {
-    const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? "";
-    const description = getMeta(html, "name", "description") ?? "";
-    const h1 = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? "";
-    const containsChinese = (value) => /[\u3400-\u9fff]/u.test(value);
-    assert.ok(containsChinese(title), "Chinese title must be static HTML");
-    assert.ok(containsChinese(description), "Chinese description must be static HTML");
-    assert.ok(containsChinese(h1), "Chinese H1 must be static HTML");
+function assertCommunications(html, page, graph) {
+  assert.equal(getMeta(html, "property", "og:type"), "website");
+  const collection = graph.find((item) => item["@type"] === "CollectionPage");
+  assert.ok(collection, page.file + " JSON-LD must describe a CollectionPage");
+  assert.equal(collection["@id"], page.url + "#communications");
+  assert.equal(collection.url, page.url);
+  assert.equal(collection.inLanguage, page.lang);
+  assert.ok(collection.name?.trim(), page.file + " collection name");
+  assert.equal(collection.author?.["@id"], personId);
+  assert.doesNotMatch(html, /<script\b[^>]*\bsrc=["'][^"']*\bapp\.js\b/i);
+  const body = html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? "";
+  assert.ok(body.replace(/<[^>]+>/g, "").includes(contactEmail), page.file + " visible email");
+  const links = getTags(html, "a").map((tag) => getAttribute(tag, "href"));
+  assert.ok(links.includes("../"), page.file + " must link back to the localized homepage");
+  assert.ok(links.includes(traderTrainerGithubUrl), page.file + " Trader Trainer repository");
+  assert.ok(
+    ["https://tradertrainer.app/", "https://tradertrain.vercel.app/"].some((base) =>
+      links.includes(base + page.appLanguage),
+    ),
+    page.file + " must link to the localized simulator",
+  );
+  for (const id of ["trader-trainer", "school", "virtuals", "hermes", "writing", "contact"]) {
+    const pattern = new RegExp(`\\sid=["']${id}["']`, "g");
+    assert.equal(html.match(pattern)?.length, 1, page.file + " anchor #" + id);
   }
 }
 
@@ -296,7 +346,7 @@ assert.equal(image.readUInt32BE(20), 630, "Open Graph image height must be 630px
 const sitemapEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
   (match) => match[1],
 );
-assert.equal(sitemapEntries.length, pages.length, "Sitemap must contain exactly two pages");
+assert.equal(sitemapEntries.length, pages.length, "Sitemap must contain exactly four pages");
 const sitemapUrls = sitemapEntries.map(
   (entry) => entry.match(/<loc>([^<]+)<\/loc>/)?.[1],
 );
@@ -306,9 +356,11 @@ assert.deepEqual(
   "Sitemap URLs must match the localized pages exactly",
 );
 
-for (const entry of sitemapEntries) {
+for (const [index, entry] of sitemapEntries.entries()) {
+  const page = pages.find((item) => item.url === sitemapUrls[index]);
   assert.match(entry, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
-  for (const [language, expectedUrl] of expectedAlternates) {
+  assert.equal(getTags(entry, "xhtml:link").length, page.alternates.size, page.file + " sitemap alternates");
+  for (const [language, expectedUrl] of page.alternates) {
     const pattern =
       "<xhtml:link\\s+rel=[\"']alternate[\"']\\s+hreflang=[\"']" +
       escapeRegExp(language) +
@@ -365,5 +417,5 @@ assert.match(app, /new URL\(["']\.["'], document\.currentScript\?\.src/);
 assert.doesNotMatch(app, /Shenzhen|深圳/, "Bilingual identity copy must stay location-neutral");
 
 console.log(
-  "SEO checks passed: localized canonicals, reciprocal hreflang, recent-role content, social cards, JSON-LD, assets, sitemap, and Trader Trainer project links.",
+  "SEO checks passed: bilingual home and communications pages, canonicals, hreflang, recent roles, social cards, JSON-LD, assets, sitemap, and Trader Trainer links.",
 );

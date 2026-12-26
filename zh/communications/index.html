@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-Hans" class="communications">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>产品传播与开发者增长 | Swen Chan</title>
+    <meta name="description" content="我如何发布交易训练工具 Trader Trainer、把 AI × Web3 School 学员的常见问题写成双语教程，以及在发布前审核和修改 AI 草稿。" />
+    <meta name="author" content="Swen Chan" />
+    <meta name="theme-color" content="#f7f2e8" />
+    <link rel="canonical" href="https://swenchan.me/zh/communications/" />
+    <link rel="alternate" hreflang="en" href="https://swenchan.me/communications/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://swenchan.me/zh/communications/" />
+    <link rel="alternate" hreflang="x-default" href="https://swenchan.me/communications/" />
+
+    <meta property="og:title" content="产品传播与开发者增长 | Swen Chan" />
+    <meta property="og:description" content="我如何发布交易训练工具 Trader Trainer、把 AI × Web3 School 学员的常见问题写成双语教程，以及在发布前审核和修改 AI 草稿。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://swenchan.me/zh/communications/" />
+    <meta property="og:site_name" content="Swen Chan" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image" content="https://swenchan.me/assets/social/swen-chan-og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Swen Chan — 专注 AI 产品、开发者工具与嵌入式系统的创业者及产品技术建设者。" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@SwenChan" />
+    <meta name="twitter:title" content="产品传播与开发者增长 | Swen Chan" />
+    <meta name="twitter:description" content="我如何发布交易训练工具 Trader Trainer、把 AI × Web3 School 学员的常见问题写成双语教程，以及在发布前审核和修改 AI 草稿。" />
+    <meta name="twitter:image" content="https://swenchan.me/assets/social/swen-chan-og.png" />
+    <meta name="twitter:image:alt" content="Swen Chan — 专注 AI 产品、开发者工具与嵌入式系统的创业者及产品技术建设者。" />
+
+    <link rel="icon" href="../../favicon.png?v=20261212i" type="image/png" sizes="192x192" />
+    <link rel="icon" href="../../favicon.svg?v=20261212i" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=20261212i" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css?v=20261226" />
+    <link rel="stylesheet" href="../../communications/communications.css?v=20261226" />
+    <script src="../../communications/navigation.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "@id": "https://swenchan.me/zh/communications/#communications",
+            "url": "https://swenchan.me/zh/communications/",
+            "name": "产品传播与开发者增长 | Swen Chan",
+            "description": "我如何发布交易训练工具 Trader Trainer、把 AI × Web3 School 学员的常见问题写成双语教程，以及在发布前审核和修改 AI 草稿。",
+            "inLanguage": "zh-Hans",
+            "author": { "@id": "https://swenchan.me/#swen-chan" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://swenchan.me/#swen-chan",
+            "name": "Swen Chan",
+            "url": "https://swenchan.me/"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">跳到正文</a>
+    <header class="page-header">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="page-links" hidden>
+        导航<svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#down"/></svg>
+      </button>
+      <div class="masthead wrap" id="page-links">
+        <a class="brand" href="../">
+          <img src="../../favicon.png" width="40" height="40" alt="" />Swen Chan
+        </a>
+        <a class="home" href="../">首页</a>
+        <nav class="contents" aria-label="作品导航">
+          <a href="#trader-trainer">产品发布</a>
+          <a href="#school">教程</a>
+          <a href="#virtuals">拓展</a>
+          <a href="#hermes">AI 审核</a>
+          <a href="#writing">写作</a>
+          <a href="#contact">联系</a>
+        </nav>
+        <nav class="lang-switch" aria-label="语言切换">
+          <a class="lang-button" href="../../communications/" hreflang="en" lang="en" data-lang-toggle="en">EN</a>
+          <a class="lang-button" href="./" hreflang="zh-Hans" lang="zh-Hans" data-lang-toggle="zh" aria-current="page">中</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <div class="intro">
+        <div>
+          <h1>产品传播<span>与开发者增长</span></h1>
+          <p>我开发金融工具，撰写中英文技术教程，<span>也和开发者一起</span>解决从入门到做出原型的难题。</p>
+          <a class="email" href="mailto:hi@swenchan.me"><svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#mail"/></svg>邮件联系</a>
+        </div>
+        <img class="illustration" src="../../communications/megaphone.webp" alt="" width="1080" height="865" fetchpriority="high" />
+      </div>
+      <ul class="outcomes" aria-label="代表成果">
+        <li><strong>2,000<span>+</span></strong><span>次访问，Trader Trainer<br />上线后的前 6 小时</span></li>
+        <li><strong>1,000<span>+</span></strong><span>名参与者<br />AI × Web3 School</span></li>
+        <li><strong>50<span>+</span></strong><span>个创业团队及开发者<br />我在 Virtuals 任职期间接洽</span></li>
+      </ul>
+
+      <article class="feature" id="trader-trainer">
+        <div class="story">
+          <h2><span class="number" aria-hidden="true">01</span><a href="#trader-trainer">Trader Trainer<svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#link"/></svg></a></h2>
+          <p class="byline">创作者兼开发者 · 2026 年 12 月</p>
+          <h3>用两种语言发布一款交易训练工具</h3>
+          <p>如果已经知道行情的结局，还能练习当时的判断吗？我开发了一款开源模拟器，让历史行情逐分钟展开。用户可以在看不到未来走势的情况下，练习仓位管理和风险控制。</p>
+          <p>我编写了中英文使用指南，并把操作提示放在图表里。产品上线后的<strong>前 6 小时，网站访问超过 2,000 次</strong>。<strong>首周</strong>发布的相关 X 帖子累计获得<strong>近 10 万次浏览</strong>。</p>
+          <p class="source">数据来自我的发布记录</p>
+          <div class="references">
+            <a href="https://tradertrainer.app/zh"><svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#screen"/></svg>立即体验</a>
+            <a href="https://github.com/swen-chan/trader-trainer"><svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#code"/></svg>源代码</a>
+          </div>
+        </div>
+        <figure class="replay">
+          <a href="../../assets/projects/trader-trainer.png?v=20261226" aria-label="查看 Trader Trainer 界面原图">
+            <img src="../../assets/projects/trader-trainer.png?v=20261226" width="2004" height="1408" alt="Trader Trainer 历史行情回放界面，五个可选品种中已选中 BTCUSDT，准备开始快速训练。" />
+            <svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#expand"/></svg>
+          </a>
+          <figcaption>Trader Trainer · 历史行情回放与快速训练</figcaption>
+        </figure>
+      </article>
+
+      <article class="feature" id="school">
+        <div class="story">
+          <h2><span class="number" aria-hidden="true">02</span><img class="project-mark" src="../../assets/projects/ai-web3-school.svg" width="40" height="40" alt="" loading="lazy" /><a href="#school">AI × Web3 School<svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#link"/></svg></a></h2>
+          <p class="byline">联合发起人兼助教 · 2026 年</p>
+          <h3>把反复出现的问题写成双语教程</h3>
+          <p>共学期间，很多学员都卡在用 API Key 接入大模型这一步。我整理了常见问题，写成中文接入教程，随后发布了英文版，也为项目编写了英文入门指南。</p>
+          <p>我与讲师、导师和生态合作方共同推进课程和黑客松。整个项目有<strong>超过 1,000 人参与</strong>。一位学员在学习笔记里记录，参加我的共学分享后，又去读了我在 X 上关于 Agent Economy 和 ERC-8183 的内容。</p>
+          <div class="references">
+            <a href="https://aiweb3.school/">项目官网</a>
+            <a href="https://github.com/IntensiveCoLearning/AI-Web3-School#statistics">公开共学统计</a>
+          </div>
+          <section class="reading">
+            <h3><svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#book"/></svg>教程与笔记</h3>
+            <ul>
+              <li>
+                <span>API Key 接入教程</span>
+                <a lang="en" href="https://x.com/SwenChan/status/2058267141707854223" aria-label="API key setup in English">EN</a>
+                <a lang="zh-Hans" href="https://x.com/SwenChan/status/2057349592296075285" aria-label="API Key 中文接入教程">中文</a>
+              </li>
+              <li>
+                <span>项目入门指南</span>
+                <a lang="en" href="https://x.com/SwenChan/status/2058272289041609186" aria-label="School onboarding in English">EN</a>
+              </li>
+              <li><a href="https://github.com/IntensiveCoLearning/AI-Web3-School/blob/main/notes/swen-chan.md">我的公开笔记与原帖索引</a><small>GitHub</small></li>
+              <li><a href="https://github.com/IntensiveCoLearning/AI-Web3-School/blob/be923a2f7bcd632785017e29da28660f349118fe/notes/liuhengting.md#L116">学员笔记中的反馈</a><small>GitHub</small></li>
+            </ul>
+            <p class="source">教程发布在 X 上，阅读时可能需要登录。</p>
+          </section>
+        </div>
+        <figure class="replay roadmap">
+          <a href="../../assets/projects/school-roadmap-zh.webp" aria-label="放大查看 AI × Web3 School 完整学习路径图">
+            <img src="../../assets/projects/school-roadmap-zh.webp" width="2190" height="3366" alt="AI 和 Web3 两条学习路线在跨领域课程汇合，再分为六个前沿方向。" loading="lazy" decoding="async" />
+            <svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#expand"/></svg>
+          </a>
+          <figcaption>AI × Web3 School · 学习路径图</figcaption>
+        </figure>
+      </article>
+
+      <article class="feature compact" id="virtuals">
+        <div class="story">
+          <h2><span class="number" aria-hidden="true">03</span><img class="project-mark" src="../../assets/projects/virtuals.svg" width="40" height="26" alt="" loading="lazy" /><a href="#virtuals">Virtuals / EconomyOS<svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#link"/></svg></a></h2>
+          <p class="byline">中国区商务拓展 · 2026 年</p>
+          <h3>从开发者的实际需求判断合作机会</h3>
+        </div>
+        <div>
+          <p>我搭建了一套发现开发者和早期项目的工作流。在 Virtuals 任职期间，我接洽了 <strong>50 多个创业团队及开发者</strong>，另与约 5 个社区沟通。我先了解团队在做什么，再演示产品，判断平台可以解决哪些问题。</p>
+          <p>对于有合作空间的项目，我协助团队对接内部负责人，并将开发者反复提出的问题整理给产品和生态团队。</p>
+          <ol class="workflow">
+            <li>发现项目</li>
+            <li>判断匹配度</li>
+            <li>演示产品</li>
+            <li>反馈需求</li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="feature" id="hermes">
+        <div class="story">
+          <h2><span class="number" aria-hidden="true">04</span><img class="project-mark" src="../../assets/projects/hermes-agent.webp" width="40" height="41" alt="" loading="lazy" /><a href="#hermes">Hermes Agent<svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#link"/></svg></a></h2>
+          <p class="byline">工作流设计与编辑审核</p>
+          <h3>哪些值得读，哪些值得回，哪些值得发</h3>
+          <p>我改造了 Hermes Agent，把关注对象分成两组。一组为每日简报提供参考，另一组用来发现我能参与的讨论。有些帖子值得回复，引作事实依据时则需要更可靠的来源。</p>
+          <p>Hermes 把建议和草稿发到 Telegram。<strong>我决定是否发布</strong>，再对照初稿和实际修改。一次简报检查了 11 个来源，从 7 条新增信息里选出 2 条供我复核。</p>
+          <div class="references">
+            <a href="https://github.com/swen-chan/hermes-demo">延伸作品 · 用 Hermes 筹备技术分享</a>
+          </div>
+        </div>
+        <section class="review">
+          <h3><svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#pen"/></svg>一次编辑判断</h3>
+          <dl>
+            <dt>初稿</dt>
+            <dd>一篇关于青少年 AI 营的草稿，以泛泛的教育感想开头。</dd>
+            <dt>修改</dt>
+            <dd>我从自己的经历写起，又补上现场观察到的细节。孩子们等 AI 回复时，还在玩自己做的游戏。</dd>
+            <dt>规则</dt>
+            <dd>我把这次修改写进了编辑规则。今后写亲历的故事，先讲发生了什么。</dd>
+          </dl>
+        </section>
+      </article>
+
+      <section class="feature compact" id="writing">
+        <h2><span class="number" aria-hidden="true">05</span><a href="#writing">七年独立财经写作<svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#link"/></svg></a></h2>
+        <div>
+          <p>我在公众号撰写金融市场与宏观经济分析，也运营过付费读者社群。从选题研究、写作到读者答疑和续费沟通，我都亲自参与。</p>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <div class="invitation">
+          <h2><a href="#contact">聊聊吧</a></h2>
+          <a class="button" href="mailto:hi@swenchan.me"><svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#mail"/></svg>联系 Swen · hi@swenchan.me</a>
+        </div>
+        <div class="signoff">
+          <a href="../">Swen Chan</a>
+          <nav aria-label="社交主页">
+            <a href="https://www.linkedin.com/in/swenchan">LinkedIn</a>
+            <a href="https://github.com/swen-chan">GitHub</a>
+            <a href="https://x.com/SwenChan">X</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

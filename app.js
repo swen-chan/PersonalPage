@@ -101,8 +101,8 @@ const copy = {
           "Zero-lookahead 1m engine · 24 historical campaigns · realistic isolated/cross-margin execution · bilingual terminal · no sign-up",
         featured: true,
         media: {
-          poster: siteAssetUrl("assets/projects/trader-trainer.png?v=20261216"),
-          alt: "Trader Trainer multi-asset zero-lookahead historical market replay terminal",
+          poster: siteAssetUrl("assets/projects/trader-trainer.png?v=20261226"),
+          alt: "Trader Trainer market selection and BTCUSDT Quick Play",
         },
         actions: [
           { label: "Launch terminal", href: profile.links.traderTrainerWebsiteEn, icon: "website" },
@@ -333,8 +333,8 @@ const copy = {
           "零未来函数 1 分钟引擎 · 24 场历史战役 · 逐仓/全仓实盘式撮合 · 中英双语 · 免注册",
         featured: true,
         media: {
-          poster: siteAssetUrl("assets/projects/trader-trainer.png?v=20261216"),
-          alt: "Trader Trainer 多品种零未来函数历史行情回放与交易训练终端",
+          poster: siteAssetUrl("assets/projects/trader-trainer.png?v=20261226"),
+          alt: "Trader Trainer 多品种行情选择与 BTCUSDT 快速训练界面",
         },
         actions: [
           { label: "在线体验", href: profile.links.traderTrainerWebsiteZh, icon: "website" },

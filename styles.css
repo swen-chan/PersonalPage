@@ -1248,13 +1248,33 @@ h3 {
   font-size: 0.98rem;
 }
 
+.project-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: -9px 3px -10px 0;
+}
+
+.communications-link {
+  padding-block: 5px;
+  color: var(--accent-strong);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.communications-link:hover {
+  color: var(--ink);
+}
+
 .project-stage-nav {
   display: flex;
   justify-content: flex-end;
   align-items: center;
   gap: 1px;
   min-height: 30px;
-  margin: -9px 3px -10px 0;
 }
 
 .project-nav-dot {
@@ -1481,6 +1501,19 @@ h3 {
   object-position: center;
   transform: scale(1.055);
   transition: opacity 0.44s ease, transform 1.2s cubic-bezier(0.2, 0.74, 0.18, 1);
+}
+
+.project-card[data-project="trader-trainer"] .project-media {
+  background: #090b0d;
+}
+
+.project-card[data-project="trader-trainer"].is-active .project-media img {
+  object-fit: contain;
+  object-position: top;
+}
+
+.project-card[data-project="trader-trainer"].is-active .project-card-shell {
+  background: linear-gradient(180deg, #090b0d42 10%, #090b0dcc 44%, #090b0df2);
 }
 
 .project-card[data-project="xiangji"] .project-card-shell {
@@ -2582,16 +2615,21 @@ h3 {
     filter: none;
   }
 
+  .project-tools {
+    margin: -6px 0;
+  }
+
   .project-stage-nav {
-    justify-content: center;
-    margin-top: -6px;
-    margin-right: 0;
-    margin-bottom: -6px;
+    flex-shrink: 0;
   }
 
   .project-card-shell {
     min-width: 0;
     padding: 18px;
+  }
+
+  .project-card[data-project="trader-trainer"].is-active .project-card-shell {
+    background: linear-gradient(160deg, #090b0de6 30%, #090b0db8 60%, #090b0df5);
   }
 
   .project-card-meta {
