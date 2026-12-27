@@ -284,6 +284,15 @@ function assertHomepage(html, page, graph) {
     /data-domain=["']ai["']/,
     page.file + " must not expose the retired AI constellation entry",
   );
+  const domainLabels = [...html.matchAll(/class="constellation-btn-label">([^<]+)</g)]
+    .map((match) => match[1]);
+  assert.deepEqual(
+    domainLabels,
+    page.lang === "zh-Hans"
+      ? ["全栈开发", "去中心化网络", "嵌入式系统", "金融与财务"]
+      : ["FULL STACK", "WEB3", "EMBEDDED", "FINANCE"],
+    page.file + " must display all four domain labels in the page language",
+  );
   if (page.lang === "zh-Hans") {
     assert.match(html, /多品种真实历史行情回放与交易模拟器/);
     assert.match(html, /联合发起人及导师/);

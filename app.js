@@ -195,7 +195,7 @@ const copy = {
       fullstack: "Full Stack",
       web3: "Web3",
       finance: "Finance",
-      embedded: "Embedded → Puff",
+      embedded: "Embedded",
     },
     constellationTooltips: {
       fullstack: "View full-stack product and engineering experience",
@@ -215,7 +215,7 @@ const copy = {
       {
         date: "Sep 2026 - Present",
         organization: "FunDeSci / DeSci Asia",
-        role: "Technical Lead (Volunteer) · Core contributor since Jul 2026",
+        role: "Technical Lead · Core contributor since Jul 2026",
         domains: ["fullstack", "web3"],
         description:
           "Maintain the React / Node.js (Express) platform, triage user issues, refine frontend UX, and support MongoDB-backed operations. Shipped tested ENS wallet-display and safe profile-prefill flows in merged PRs #2-4, and fixed a wallet-signer mismatch in donation approval checks.",
@@ -234,7 +234,7 @@ const copy = {
         role: "Program Lead & Lead Instructor",
         domains: ["ai"],
         description:
-          "Designed and delivered project-based AI programs that guided learners from idea to prototype and final presentation.",
+          "Designed and taught a hands-on AI course for ages 9–14 and ran a hackathon judged by local entrepreneurs. In five days, one child built more than ten games and went from playing other people’s games to playing their own. Others showcased mini apps and promotional videos that won praise from every judge.",
       },
       {
         date: "7 Years",
@@ -424,14 +424,14 @@ const copy = {
     domainLabels: {
       all: "全部",
       fullstack: "全栈开发",
-      web3: "Web3",
-      finance: "金融财务",
-      embedded: "嵌入式 → Puff",
+      web3: "去中心化网络",
+      finance: "金融与财务",
+      embedded: "嵌入式系统",
     },
     constellationTooltips: {
-      fullstack: "查看全栈产品与工程经历",
-      web3: "查看 Web3 与 DAO 相关经历",
-      embedded: "查看嵌入式硬件项目（Puff）",
+      fullstack: "查看全栈开发经历",
+      web3: "查看去中心化网络（Web3）与 DAO 相关经历",
+      embedded: "查看嵌入式系统项目（Puff）",
       finance: "查看金融与财务管理经历",
     },
     experience: [
@@ -446,7 +446,7 @@ const copy = {
       {
         date: "2026.09 - 至今",
         organization: "FunDeSci / DeSci Asia",
-        role: "技术负责人（志愿者）· 2026.07 起任核心贡献者",
+        role: "技术负责人 · 2026.07 起任核心贡献者",
         domains: ["fullstack", "web3"],
         description:
           "维护 React / Node.js（Express）平台，处理用户问题、优化前端体验，并支持基于 MongoDB 的业务操作。通过测试交付 ENS 钱包展示与安全的资料预填流程（合并 PR #2-4），并修复捐赠授权检查中的钱包签名者不一致问题。",
@@ -465,7 +465,7 @@ const copy = {
         role: "项目负责人及主讲",
         domains: ["ai"],
         description:
-          "设计并交付项目制 AI 课程，引导学员从想法推进到原型和最终展示。",
+          "为 9–14 岁的孩子设计并主讲 AI 创作课程，带他们把想法做成原型。组织黑客松，邀请当地企业家担任评委。有个孩子用 5 天做出了十几个游戏。以前玩的是别人做的游戏，现在玩的是自己做的。其他孩子也展示了自己开发的小程序和制作的宣传视频。孩子们的作品赢得了评委的一致好评。",
       },
       {
         date: "7 年",
@@ -1206,7 +1206,8 @@ function renderExperienceDomainBar(content) {
     } else {
       button.setAttribute("aria-pressed", "false");
     }
-    button.textContent = content.domainLabels?.[key] ?? key.toUpperCase();
+    const label = content.domainLabels[key];
+    button.textContent = key === "embedded" ? `${label} → Puff` : label;
     button.addEventListener("click", () => {
       if (key === "all") {
         applyExperienceDomain(null);
@@ -1332,6 +1333,8 @@ function renderLanguage(lang) {
     nodesGroup?.setAttribute("aria-label", content.constellationGroupLabel);
     elements.heroConstellationStage.querySelectorAll(".constellation-btn").forEach((btn) => {
       const domain = btn.dataset.domain;
+      const label = btn.querySelector(".constellation-btn-label");
+      if (label) label.textContent = content.domainLabels[domain].toUpperCase();
       const tip = content.constellationTooltips?.[domain];
       if (tip) {
         btn.setAttribute("aria-label", tip);
