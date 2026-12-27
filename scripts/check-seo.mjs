@@ -289,7 +289,7 @@ function assertHomepage(html, page, graph) {
   assert.deepEqual(
     domainLabels,
     page.lang === "zh-Hans"
-      ? ["全栈开发", "去中心化网络", "嵌入式系统", "金融与财务"]
+      ? ["全栈开发", "Web3", "嵌入式系统", "金融与财务"]
       : ["FULL STACK", "WEB3", "EMBEDDED", "FINANCE"],
     page.file + " must display all four domain labels in the page language",
   );

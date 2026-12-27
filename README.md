@@ -4,7 +4,7 @@ A bilingual personal profile and selected-work page for Swen Chan, published wit
 
 The page is designed for three audiences:
 
-- teams considering product or technology roles;
+- teams hiring for product, technology, or marketing roles;
 - founders and collaborators evaluating 0-to-1 product work;
 - developer ecosystem and education partners.
 

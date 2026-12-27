@@ -57,7 +57,7 @@ const copy = {
     heroIntro:
       "Grounded in computer science, finance, and financial management—moving end-to-end from problem framing and system architecture to client communication and delivery.",
     availability:
-      "Open to remote and international product and technology roles, and selected collaborations",
+      "Open to remote and international roles in product, technology, and marketing, plus select collaborations",
     primaryCta: "View selected work",
     signalsLabel: "Selected outcomes",
     signalsNavLabel: "Scroll selected outcomes",
@@ -223,10 +223,10 @@ const copy = {
       {
         date: "Jun - Aug 2026",
         organization: "Virtuals / EconomyOS",
-        role: "Business Development, China",
+        role: "Ecosystem Business Development, China",
         domains: ["ai", "web3"],
         description:
-          "Developed the China developer ecosystem and startup partnerships, then translated founder and developer feedback into product and ecosystem recommendations.",
+          "Sought partners for EconomyOS in China, contacting 50+ startup teams and developers as well as around five communities. Tailored demos to each team’s needs and coordinated follow-up. Tracked market trends and competitors, reported on leads, and shared recurring developer requests with the product and ecosystem teams.",
       },
       {
         date: "Jul 2026",
@@ -257,7 +257,7 @@ const copy = {
     contactTitle:
       "If my background fits what you are building, send me a concise note.",
     contactIntro:
-      "I am open to remote and international product and technology roles, selected collaborations, and relevant ecosystem work.",
+      "I’m open to remote and international roles in product, technology, and marketing. I also welcome conversations about project collaborations and ecosystem work.",
     contactNote: "Resume available on request.",
     footerAvailability: profile.availability.en,
     quickLinks: [
@@ -304,7 +304,7 @@ const copy = {
     heroTitle: "横跨 AI、Web3 与现实世界，构建产品与系统。",
     heroIntro:
       "兼具计算机、金融与财务管理背景，覆盖从问题定义、系统构建到客户沟通与项目交付的全流程。",
-    availability: "开放远程与国际化的产品、技术岗位，以及合适的合作机会",
+    availability: "关注产品、技术和市场方向的远程与国际岗位，也欢迎项目合作",
     primaryCta: "查看代表项目",
     signalsLabel: "代表成果",
     signalsNavLabel: "左右滑动查看更多代表成果",
@@ -424,13 +424,13 @@ const copy = {
     domainLabels: {
       all: "全部",
       fullstack: "全栈开发",
-      web3: "去中心化网络",
+      web3: "Web3",
       finance: "金融与财务",
       embedded: "嵌入式系统",
     },
     constellationTooltips: {
       fullstack: "查看全栈开发经历",
-      web3: "查看去中心化网络（Web3）与 DAO 相关经历",
+      web3: "查看 Web3 与 DAO 相关经历",
       embedded: "查看嵌入式系统项目（Puff）",
       finance: "查看金融与财务管理经历",
     },
@@ -454,10 +454,10 @@ const copy = {
       {
         date: "2026.06 - 2026.08",
         organization: "Virtuals / EconomyOS",
-        role: "中国区商务拓展",
+        role: "中国区商务拓展（开发者生态）",
         domains: ["ai", "web3"],
         description:
-          "拓展中国开发者生态与创业公司合作，并将创始人和开发者反馈转化为产品及生态建议。",
+          "为 EconomyOS 在中国寻找合作伙伴，接洽了 50 多个创业团队及开发者，并与约 5 个社区交流。根据团队需求演示产品，评估合作机会并协调后续对接。跟踪市场趋势和竞品动态，定期汇报合作进展，向产品和生态团队反馈开发者的共性需求。",
       },
       {
         date: "2026.07",
@@ -487,7 +487,7 @@ const copy = {
     contactEyebrow: "联系",
     contactTitle: "如果我的经历与你正在做的事情契合，欢迎发一段简洁的信息。",
     contactIntro:
-      "我开放远程与国际化的产品、技术岗位、合适的合作机会，以及相关的生态工作。",
+      "我对产品、技术和市场方向的远程与国际岗位感兴趣，也愿意参与合适的项目合作和生态建设。",
     contactNote: "如有需要，可以单独索取最新版简历。",
     footerAvailability: profile.availability.zh,
     quickLinks: [
@@ -1334,7 +1334,10 @@ function renderLanguage(lang) {
     elements.heroConstellationStage.querySelectorAll(".constellation-btn").forEach((btn) => {
       const domain = btn.dataset.domain;
       const label = btn.querySelector(".constellation-btn-label");
-      if (label) label.textContent = content.domainLabels[domain].toUpperCase();
+      if (label) {
+        const name = content.domainLabels[domain];
+        label.textContent = lang === "en" ? name.toUpperCase() : name;
+      }
       const tip = content.constellationTooltips?.[domain];
       if (tip) {
         btn.setAttribute("aria-label", tip);
