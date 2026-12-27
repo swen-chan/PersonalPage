@@ -12,8 +12,8 @@ The page is designed for three audiences:
 
 - Hero: positioning, remote and international availability, and contact links
 - Selected Work: Trader Trainer, Xiangji, FunDeSci, Puff, and Deal Agent
-- Product communications: a separate bilingual portfolio of product launches, developer guides, outreach, AI editing and financial writing
-- Experience: Xiangji founder & full-stack delivery, FunDeSci technical leadership, ecosystem & education, independent finance & macro media (7 years), and hospital finance leadership (3 years)
+- Product communications: a separate bilingual portfolio of product launches, developer guides, outreach, AI editing and independent writing
+- Experience: Xiangji founder & full-stack delivery, FunDeSci technical leadership, ecosystem & education, Swen View (independent writing since 2020), and hospital finance leadership (3 years)
 - Contact
 
 The source resume is not copied into this repository because it contains private contact information.

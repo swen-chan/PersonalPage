@@ -238,12 +238,12 @@ const copy = {
           "Designed and taught a hands-on AI course for ages 9–14 and ran a hackathon judged by local entrepreneurs. In five days, one child built more than ten games and went from playing other people’s games to playing their own. Others showcased mini apps and promotional videos that won praise from every judge.",
       },
       {
-        date: "7 Years",
-        organization: "Independent Finance & Macro Media",
-        role: "Founder · Independent Finance & Macro Analyst",
+        date: "2020 - Present",
+        organization: "Swen View",
+        role: "Independent Writer & Community Builder",
         domains: ["finance"],
         description:
-          "Operated an independent finance and macro-economics publication and paid member communities (WeChat Official Account, ZSXQ, and private groups) for 7 years, owning research writing, community operations, client relations, and commercial partnerships.",
+          "I write about economics, public policy and social change on WeChat. I also ran paid reader communities on ZSXQ and WeChat, answered reader questions and managed commercial partnerships.",
       },
       {
         date: "3 Years",
@@ -470,12 +470,12 @@ const copy = {
           "为 9–14 岁的孩子设计并主讲 AI 创作课程，带他们把想法做成原型。组织黑客松，邀请当地企业家担任评委。有个孩子用 5 天做出了十几个游戏。以前玩的是别人做的游戏，现在玩的是自己做的。其他孩子也展示了自己开发的小程序和制作的宣传视频。孩子们的作品赢得了评委的一致好评。",
       },
       {
-        date: "7 年",
-        organization: "独立财经与宏观内容平台",
-        role: "主理人 · 独立金融经济分析与付费社群运营",
+        date: "2020 年至今",
+        organization: "Swen View",
+        role: "独立作者与社群主理人",
         domains: ["finance"],
         description:
-          "持续运营独立金融与宏观经济分析公众号及付费会员社群（知识星球、私域微信群）7 年，负责深度研究内容产出、会员留存运营、读者与客户沟通及商业合作拓展。",
+          "我在微信公众号上写宏观经济、公共政策和社会变迁，也曾在知识星球和微信上运营付费读者社群，负责读者答疑和商业合作。",
       },
       {
         date: "3 年",
