@@ -245,6 +245,10 @@ h3,
   font-weight: 600;
 }
 
+.site-nav a[href="communications/"] {
+  color: var(--accent-strong);
+}
+
 .site-nav a::after {
   position: absolute;
   right: 0;
@@ -2434,27 +2438,50 @@ h3 {
 
   .topbar {
     top: 8px;
-    grid-template-columns: auto 1fr auto;
-    gap: 10px;
-    padding: 7px 9px 7px 15px;
-    border-radius: 999px;
+    grid-template-areas:
+      "brand link language"
+      "dots  link language";
+    gap: 0 clamp(4px, 2vw, 10px);
+    padding: 5px 9px 3px 15px;
   }
 
-  .brand {
+  .topbar .brand {
+    grid-area: brand;
+    text-align: center;
     font-size: 0.8rem;
     letter-spacing: 0.06em;
     white-space: nowrap;
   }
 
   .site-nav {
+    grid-area: link;
+  }
+
+  /* The dots represent homepage sections only. Keep the separate page visible. */
+  .site-nav a[href^="#"] {
     display: none;
   }
 
+  .site-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    font-size: clamp(0.75rem, 3.45vw, 0.875rem);
+  }
+
+  .site-nav a::after {
+    bottom: 7px;
+  }
+
   .mobile-screen-dots {
+    grid-area: dots;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 4px;
+  }
+
+  .mobile-dot {
+    height: 24px;
   }
 
   .lang-button {
@@ -2464,6 +2491,7 @@ h3 {
   }
 
   .topbar-actions {
+    grid-area: language;
     justify-content: flex-end;
   }
 
@@ -2715,6 +2743,18 @@ h3 {
   .site-footer {
     margin-top: 16px;
     padding-top: 14px;
+  }
+}
+
+@media (max-width: 359px) {
+  .topbar {
+    column-gap: 4px;
+    padding-inline: 10px 6px;
+  }
+
+  .lang-button {
+    min-width: 30px;
+    padding-inline: 6px;
   }
 }
 

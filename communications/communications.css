@@ -426,6 +426,7 @@ html[lang^="zh"] .intro h1 {
 }
 
 .feature .source,
+.essays time,
 .replay figcaption,
 .reading small {
   font-size: 0.85rem;
@@ -504,6 +505,47 @@ html[lang^="zh"] .intro h1 {
 
 .traffic img {
   border-radius: calc(var(--radius-md) - 1px);
+}
+
+.essays {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.essays li + li {
+  border-top: 1px solid var(--divider);
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+}
+
+.essays a {
+  display: block;
+}
+
+.essays time {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.essays h3 {
+  color: var(--accent-strong);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.essays a:is(:hover, :focus-visible) h3 {
+  color: var(--forest);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.essays h3 + p {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
 }
 
 .reading,
@@ -688,9 +730,14 @@ html[lang^="zh"] .intro h1 {
     gap: 0.85rem;
   }
 
-  .launch-results {
+  .launch-results,
+  .essays {
     border-top: 1px solid var(--line);
     padding-top: 1.5rem;
+  }
+
+  .essays {
+    margin-top: 0.75rem;
   }
 
   .roadmap {

@@ -241,9 +241,21 @@ function assertHomepage(html, page, graph) {
   assert.equal(profilePage.url, page.url);
   assert.equal(profilePage.inLanguage, page.lang);
   assert.equal(profilePage.mainEntity?.["@id"], personId);
+  const mainNav = html.match(/<nav\b[^>]*class="site-nav"[^>]*>([\s\S]*?)<\/nav>/i)?.[1] ?? "";
+  const communicationsLink = getTags(mainNav, "a").find(
+    (tag) => getAttribute(tag, "id") === "navCommunications",
+  );
+  assert.equal(
+    getAttribute(communicationsLink ?? "", "href"),
+    "communications/",
+    page.file + " primary navigation must link to the localized communications page",
+  );
   assert.ok(
-    getTags(html, "a").some((tag) => getAttribute(tag, "href") === "communications/"),
-    page.file + " must link to the localized communications page",
+    getTags(html, "a").some((tag) =>
+      getAttribute(tag, "class") === "communications-link" &&
+      getAttribute(tag, "href") === "communications/"
+    ),
+    page.file + " must keep the communications link in Selected Work",
   );
 
   const fundesciLink = getTags(html, "a").find(

@@ -49,6 +49,7 @@ const copy = {
     scrollCue: "Scroll for selected work",
     nav: {
       work: "Work",
+      communications: "Communications",
       experience: "Experience",
       contact: "Contact",
     },
@@ -297,6 +298,7 @@ const copy = {
     scrollCue: "下滑查看代表项目",
     nav: {
       work: "项目",
+      communications: "产品传播",
       experience: "经历",
       contact: "联系",
     },
@@ -556,6 +558,7 @@ const elements = {
   mobileScreenDots: byId("mobileScreenDots"),
   scrollCueText: byId("scrollCueText"),
   navWork: byId("navWork"),
+  navCommunications: byId("navCommunications"),
   navExperience: byId("navExperience"),
   navContact: byId("navContact"),
   heroKicker: byId("heroKicker"),
@@ -1364,6 +1367,7 @@ function renderLanguage(lang) {
     elements.scrollCueText.textContent = content.scrollCue;
   }
   elements.navWork.textContent = content.nav.work;
+  elements.navCommunications.textContent = content.nav.communications;
   elements.navExperience.textContent = content.nav.experience;
   elements.navContact.textContent = content.nav.contact;
   elements.heroKicker.textContent = content.heroKicker;
