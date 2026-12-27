@@ -1,0 +1,6 @@
+.local/
+node_modules/
+*.duckdb
+*.duckdb.*
+.env
+.env.*

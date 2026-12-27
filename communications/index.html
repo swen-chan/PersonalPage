@@ -43,6 +43,8 @@
     <link rel="stylesheet" href="../styles.css?v=20261226" />
     <link rel="stylesheet" href="./communications.css?v=20261227c" />
     <script src="./navigation.js" defer></script>
+    <script src="../analytics-config.js" defer></script>
+    <script src="../analytics.js" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -73,10 +75,10 @@
         Menu<svg class="icon" aria-hidden="true"><use href="./icons.svg#down"/></svg>
       </button>
       <div class="masthead wrap" id="page-links">
-        <a class="brand" href="../">
+        <a data-stat-link="nav.home" class="brand" href="../">
           <img src="../favicon.png" width="40" height="40" alt="" />Swen Chan
         </a>
-        <a class="home" href="../">Home</a>
+        <a data-stat-link="nav.home" class="home" href="../">Home</a>
         <nav class="contents" aria-label="Work and contact">
           <a href="#trader-trainer">Launch</a>
           <a href="#school">Guides</a>
@@ -97,7 +99,7 @@
         <div>
           <h1>Product Communications <span>&amp; Developer Growth</span></h1>
           <p>I build financial tools, write technical guides in English and Chinese, and help developers get from their first question to a working project.</p>
-          <a class="email" href="mailto:hi@swenchan.me"><svg class="icon" aria-hidden="true"><use href="./icons.svg#mail"/></svg>Email me</a>
+          <a data-stat-link="contact.email" class="email" href="mailto:hi@swenchan.me"><svg class="icon" aria-hidden="true"><use href="./icons.svg#mail"/></svg>Email me</a>
         </div>
         <img class="illustration" src="./megaphone.webp" alt="" width="1080" height="865" fetchpriority="high" />
       </div>
@@ -115,12 +117,12 @@
           <p>How do you practise a trading decision when you already know how the chart ends? I built an open-source simulator that reveals historical prices one minute at a time. Traders can practise sizing positions and managing risk without seeing what happens next.</p>
           <p>I wrote guides in English and Chinese and added tips directly to the charts. Launch posts on X drew <strong>nearly 100,000 views in the first week</strong>.</p>
           <div class="references">
-            <a href="https://tradertrainer.app/en"><svg class="icon" aria-hidden="true"><use href="./icons.svg#screen"/></svg>Try it</a>
-            <a href="https://github.com/swen-chan/trader-trainer"><svg class="icon" aria-hidden="true"><use href="./icons.svg#code"/></svg>Source code</a>
+            <a data-stat-link="article.trader-trainer.site" href="https://tradertrainer.app/en"><svg class="icon" aria-hidden="true"><use href="./icons.svg#screen"/></svg>Try it</a>
+            <a data-stat-link="article.trader-trainer.source" href="https://github.com/swen-chan/trader-trainer"><svg class="icon" aria-hidden="true"><use href="./icons.svg#code"/></svg>Source code</a>
           </div>
         </div>
         <figure class="replay">
-          <a href="../assets/projects/trader-trainer.png?v=20261226" aria-label="View the full-size Trader Trainer screenshot">
+          <a data-stat-link="article.trader-trainer.screenshot" href="../assets/projects/trader-trainer.png?v=20261226" aria-label="View the full-size Trader Trainer screenshot">
             <img src="../assets/projects/trader-trainer.png?v=20261226" width="2004" height="1408" alt="Trader Trainer offers five markets for historical replay, with BTCUSDT selected for Quick Play." />
             <svg class="icon" aria-hidden="true"><use href="./icons.svg#expand"/></svg>
           </a>
@@ -137,7 +139,7 @@
           <p class="source">Sessions settled ÷ sessions started = <strong>41.7%</strong><br />Dec 21–27, 2026 (UTC) · Partial data for Dec 27</p>
         </div>
         <figure class="replay traffic">
-          <a href="../assets/projects/trader-trainer-requests.webp" aria-label="Enlarge the anonymised Trader Trainer traffic chart">
+          <a data-stat-link="article.trader-trainer.requests" href="../assets/projects/trader-trainer-requests.webp" aria-label="Enlarge the anonymised Trader Trainer traffic chart">
             <img src="../assets/projects/trader-trainer-requests.webp" width="1280" height="558" loading="lazy" decoding="async" alt="HTTP requests grouped by status code in five-minute intervals. The largest two spikes are for status 200." />
             <svg class="icon" aria-hidden="true"><use href="./icons.svg#expand"/></svg>
           </a>
@@ -153,29 +155,29 @@
           <p>Learners kept asking how to connect an AI model using an API key. I collected their questions, wrote a setup guide in Chinese and published an English version. I also wrote an English onboarding guide for the programme.</p>
           <p>I worked with instructors, mentors and ecosystem partners on the curriculum and hackathon. <strong>More than 1,000 people</strong> took part in the programme. One learner later wrote about how my session led them to my posts on the agent economy and ERC-8183.</p>
           <div class="references">
-            <a href="https://aiweb3.school/en/">Programme</a>
-            <a href="https://github.com/IntensiveCoLearning/AI-Web3-School#statistics">Participation statistics</a>
+            <a data-stat-link="article.school.site" href="https://aiweb3.school/en/">Programme</a>
+            <a data-stat-link="article.school.stats" href="https://github.com/IntensiveCoLearning/AI-Web3-School#statistics">Participation statistics</a>
           </div>
           <section class="reading">
             <h3><svg class="icon" aria-hidden="true"><use href="./icons.svg#book"/></svg>Guides &amp; notes</h3>
             <ul>
               <li>
                 <span>API key setup</span>
-                <a lang="en" href="https://x.com/SwenChan/status/2058267141707854223" aria-label="API key setup in English">EN</a>
-                <a lang="zh-Hans" href="https://x.com/SwenChan/status/2057349592296075285" aria-label="API Key 中文接入教程">中文</a>
+                <a data-stat-link="article.school.api-en" lang="en" href="https://x.com/SwenChan/status/2058267141707854223" aria-label="API key setup in English">EN</a>
+                <a data-stat-link="article.school.api-zh" lang="zh-Hans" href="https://x.com/SwenChan/status/2057349592296075285" aria-label="API Key 中文接入教程">中文</a>
               </li>
               <li>
                 <span>School onboarding</span>
-                <a lang="en" href="https://x.com/SwenChan/status/2058272289041609186" aria-label="School onboarding in English">EN</a>
+                <a data-stat-link="article.school.onboarding" lang="en" href="https://x.com/SwenChan/status/2058272289041609186" aria-label="School onboarding in English">EN</a>
               </li>
-              <li><a href="https://github.com/IntensiveCoLearning/AI-Web3-School/blob/main/notes/swen-chan.md">My public notes &amp; post index</a><small>GitHub</small></li>
-              <li><a href="https://github.com/IntensiveCoLearning/AI-Web3-School/blob/be923a2f7bcd632785017e29da28660f349118fe/notes/liuhengting.md#L116">A learner's reflection</a><small>GitHub</small></li>
+              <li><a data-stat-link="article.school.notes" href="https://github.com/IntensiveCoLearning/AI-Web3-School/blob/main/notes/swen-chan.md">My public notes &amp; post index</a><small>GitHub</small></li>
+              <li><a data-stat-link="article.school.feedback" href="https://github.com/IntensiveCoLearning/AI-Web3-School/blob/be923a2f7bcd632785017e29da28660f349118fe/notes/liuhengting.md#L116">A learner's reflection</a><small>GitHub</small></li>
             </ul>
             <p class="source">The guides on X may require sign-in.</p>
           </section>
         </div>
         <figure class="replay roadmap">
-          <a href="../assets/projects/school-roadmap-en.webp" aria-label="Enlarge the AI × Web3 School learning path">
+          <a data-stat-link="article.school.map" href="../assets/projects/school-roadmap-en.webp" aria-label="Enlarge the AI × Web3 School learning path">
             <img src="../assets/projects/school-roadmap-en.webp" width="2190" height="3366" alt="The AI and Web3 tracks meet in a shared curriculum before branching into six areas of study." loading="lazy" decoding="async" />
             <svg class="icon" aria-hidden="true"><use href="./icons.svg#expand"/></svg>
           </a>
@@ -209,7 +211,7 @@
           <p>I adapted Hermes Agent to monitor two groups of accounts. One informs my daily reading. The other points me to conversations where I can contribute. A post can be worth replying to even when I would want a stronger source before citing it.</p>
           <p>Hermes sends suggestions and drafts to Telegram. <strong>I decide what to publish</strong> and compare the drafts with my edits. In one run, the brief checked 11 sources and flagged two of seven new items for closer review.</p>
           <div class="references">
-            <a href="https://github.com/swen-chan/hermes-demo">Related work · Talk prep with Hermes</a>
+            <a data-stat-link="article.hermes.demo" href="https://github.com/swen-chan/hermes-demo">Related work · Talk prep with Hermes</a>
           </div>
         </div>
         <section class="review">
@@ -233,14 +235,14 @@
         </div>
         <ul class="essays" aria-label="Selected articles in Chinese">
           <li>
-            <a href="https://mp.weixin.qq.com/s/75H6dUWI2C6tRYBw8C8hiw" hreflang="zh-Hans">
+            <a data-stat-link="article.writing.outlook" href="https://mp.weixin.qq.com/s/75H6dUWI2C6tRYBw8C8hiw" hreflang="zh-Hans">
               <time datetime="2024-01-12">12 Jan 2024</time>
               <h3>The 2024 Economic Outlook <span aria-hidden="true">↗</span></h3>
               <p>At the start of 2024, I looked at potential Fed rate cuts, housing prices in China and the prospects for a market rebound.</p>
             </a>
           </li>
           <li>
-            <a href="https://mp.weixin.qq.com/s/vIHUsVYvRywRXqEaaZJTWw" hreflang="zh-Hans">
+            <a data-stat-link="article.writing.gdp" href="https://mp.weixin.qq.com/s/vIHUsVYvRywRXqEaaZJTWw" hreflang="zh-Hans">
               <time datetime="2024-02-03">3 Feb 2024</time>
               <h3>The US–China GDP Gap Is Widening. Can China Catch Up? <span aria-hidden="true">↗</span></h3>
               <p>I recalculated the gap without exchange rate movements, then examined how inflation and growth shaped the comparison.</p>
@@ -254,14 +256,14 @@
       <div class="wrap">
         <div class="invitation">
           <h2><a href="#contact">Let’s talk.</a></h2>
-          <a class="button" href="mailto:hi@swenchan.me"><svg class="icon" aria-hidden="true"><use href="./icons.svg#mail"/></svg>Email Swen · hi@swenchan.me</a>
+          <a data-stat-link="contact.email" class="button" href="mailto:hi@swenchan.me"><svg class="icon" aria-hidden="true"><use href="./icons.svg#mail"/></svg>Email Swen · hi@swenchan.me</a>
         </div>
         <div class="signoff">
-          <a href="../">Swen Chan</a>
+          <a data-stat-link="nav.home" href="../">Swen Chan</a>
           <nav aria-label="Social profiles">
-            <a href="https://www.linkedin.com/in/swenchan">LinkedIn</a>
-            <a href="https://github.com/swen-chan">GitHub</a>
-            <a href="https://x.com/SwenChan">X</a>
+            <a data-stat-link="contact.linkedin" href="https://www.linkedin.com/in/swenchan">LinkedIn</a>
+            <a data-stat-link="contact.github" href="https://github.com/swen-chan">GitHub</a>
+            <a data-stat-link="contact.x" href="https://x.com/SwenChan">X</a>
           </nav>
         </div>
       </div>

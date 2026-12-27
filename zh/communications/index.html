@@ -43,6 +43,8 @@
     <link rel="stylesheet" href="../../styles.css?v=20261226" />
     <link rel="stylesheet" href="../../communications/communications.css?v=20261227c" />
     <script src="../../communications/navigation.js" defer></script>
+    <script src="../../analytics-config.js" defer></script>
+    <script src="../../analytics.js" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -73,10 +75,10 @@
         导航<svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#down"/></svg>
       </button>
       <div class="masthead wrap" id="page-links">
-        <a class="brand" href="../">
+        <a data-stat-link="nav.home" class="brand" href="../">
           <img src="../../favicon.png" width="40" height="40" alt="" />Swen Chan
         </a>
-        <a class="home" href="../">首页</a>
+        <a data-stat-link="nav.home" class="home" href="../">首页</a>
         <nav class="contents" aria-label="作品导航">
           <a href="#trader-trainer">产品发布</a>
           <a href="#school">教程</a>
@@ -97,7 +99,7 @@
         <div>
           <h1>产品传播<span>与开发者增长</span></h1>
           <p>我开发金融工具，撰写中英文技术教程，<span>也和开发者一起</span>解决从入门到做出原型的难题。</p>
-          <a class="email" href="mailto:hi@swenchan.me"><svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#mail"/></svg>邮件联系</a>
+          <a data-stat-link="contact.email" class="email" href="mailto:hi@swenchan.me"><svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#mail"/></svg>邮件联系</a>
         </div>
         <img class="illustration" src="../../communications/megaphone.webp" alt="" width="1080" height="865" fetchpriority="high" />
       </div>
@@ -115,12 +117,12 @@
           <p>如果已经知道行情的结局，还能练习当时的判断吗？我开发了一款开源模拟器，让历史行情逐分钟展开。用户可以在看不到未来走势的情况下，练习仓位管理和风险控制。</p>
           <p>我编写了中英文使用指南，也把操作提示放在图表里，方便用户边看边练。上线首周，X 上的产品发布帖累计获得<strong>近 10 万次浏览</strong>。</p>
           <div class="references">
-            <a href="https://tradertrainer.app/zh"><svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#screen"/></svg>立即体验</a>
-            <a href="https://github.com/swen-chan/trader-trainer"><svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#code"/></svg>源代码</a>
+            <a data-stat-link="article.trader-trainer.site" href="https://tradertrainer.app/zh"><svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#screen"/></svg>立即体验</a>
+            <a data-stat-link="article.trader-trainer.source" href="https://github.com/swen-chan/trader-trainer"><svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#code"/></svg>源代码</a>
           </div>
         </div>
         <figure class="replay">
-          <a href="../../assets/projects/trader-trainer.png?v=20261226" aria-label="查看 Trader Trainer 界面原图">
+          <a data-stat-link="article.trader-trainer.screenshot" href="../../assets/projects/trader-trainer.png?v=20261226" aria-label="查看 Trader Trainer 界面原图">
             <img src="../../assets/projects/trader-trainer.png?v=20261226" width="2004" height="1408" alt="Trader Trainer 历史行情回放界面，五个可选品种中已选中 BTCUSDT，准备开始快速训练。" />
             <svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#expand"/></svg>
           </a>
@@ -137,7 +139,7 @@
           <p class="source">结算局数 ÷ 新开局数 = <strong>41.7%</strong><br />2026 年 12 月 21–27 日（UTC），27 日数据截至截图时。</p>
         </div>
         <figure class="replay traffic">
-          <a href="../../assets/projects/trader-trainer-requests.webp" aria-label="放大查看 Trader Trainer 脱敏流量图">
+          <a data-stat-link="article.trader-trainer.requests" href="../../assets/projects/trader-trainer-requests.webp" aria-label="放大查看 Trader Trainer 脱敏流量图">
             <img src="../../assets/projects/trader-trainer-requests.webp" width="1280" height="558" loading="lazy" decoding="async" alt="按 HTTP 状态码分组的请求量，每 5 分钟统计一次。最高的两次峰值均来自状态码 200 的请求。" />
             <svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#expand"/></svg>
           </a>
@@ -153,29 +155,29 @@
           <p>共学期间，很多学员都卡在用 API Key 接入大模型这一步。我整理了常见问题，写成中文接入教程，随后发布了英文版，也为项目编写了英文入门指南。</p>
           <p>我与讲师、导师和生态合作方共同推进课程和黑客松。整个项目有<strong>超过 1,000 人参与</strong>。一位学员在学习笔记里记录，参加我的共学分享后，又去读了我在 X 上关于 Agent Economy 和 ERC-8183 的内容。</p>
           <div class="references">
-            <a href="https://aiweb3.school/">项目官网</a>
-            <a href="https://github.com/IntensiveCoLearning/AI-Web3-School#statistics">公开共学统计</a>
+            <a data-stat-link="article.school.site" href="https://aiweb3.school/">项目官网</a>
+            <a data-stat-link="article.school.stats" href="https://github.com/IntensiveCoLearning/AI-Web3-School#statistics">公开共学统计</a>
           </div>
           <section class="reading">
             <h3><svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#book"/></svg>教程与笔记</h3>
             <ul>
               <li>
                 <span>API Key 接入教程</span>
-                <a lang="en" href="https://x.com/SwenChan/status/2058267141707854223" aria-label="API key setup in English">EN</a>
-                <a lang="zh-Hans" href="https://x.com/SwenChan/status/2057349592296075285" aria-label="API Key 中文接入教程">中文</a>
+                <a data-stat-link="article.school.api-en" lang="en" href="https://x.com/SwenChan/status/2058267141707854223" aria-label="API key setup in English">EN</a>
+                <a data-stat-link="article.school.api-zh" lang="zh-Hans" href="https://x.com/SwenChan/status/2057349592296075285" aria-label="API Key 中文接入教程">中文</a>
               </li>
               <li>
                 <span>项目入门指南</span>
-                <a lang="en" href="https://x.com/SwenChan/status/2058272289041609186" aria-label="School onboarding in English">EN</a>
+                <a data-stat-link="article.school.onboarding" lang="en" href="https://x.com/SwenChan/status/2058272289041609186" aria-label="School onboarding in English">EN</a>
               </li>
-              <li><a href="https://github.com/IntensiveCoLearning/AI-Web3-School/blob/main/notes/swen-chan.md">我的公开笔记与原帖索引</a><small>GitHub</small></li>
-              <li><a href="https://github.com/IntensiveCoLearning/AI-Web3-School/blob/be923a2f7bcd632785017e29da28660f349118fe/notes/liuhengting.md#L116">学员笔记中的反馈</a><small>GitHub</small></li>
+              <li><a data-stat-link="article.school.notes" href="https://github.com/IntensiveCoLearning/AI-Web3-School/blob/main/notes/swen-chan.md">我的公开笔记与原帖索引</a><small>GitHub</small></li>
+              <li><a data-stat-link="article.school.feedback" href="https://github.com/IntensiveCoLearning/AI-Web3-School/blob/be923a2f7bcd632785017e29da28660f349118fe/notes/liuhengting.md#L116">学员笔记中的反馈</a><small>GitHub</small></li>
             </ul>
             <p class="source">教程发布在 X 上，阅读时可能需要登录。</p>
           </section>
         </div>
         <figure class="replay roadmap">
-          <a href="../../assets/projects/school-roadmap-zh.webp" aria-label="放大查看 AI × Web3 School 完整学习路径图">
+          <a data-stat-link="article.school.map" href="../../assets/projects/school-roadmap-zh.webp" aria-label="放大查看 AI × Web3 School 完整学习路径图">
             <img src="../../assets/projects/school-roadmap-zh.webp" width="2190" height="3366" alt="AI 和 Web3 两条学习路线在跨领域课程汇合，再分为六个前沿方向。" loading="lazy" decoding="async" />
             <svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#expand"/></svg>
           </a>
@@ -209,7 +211,7 @@
           <p>我改造了 Hermes Agent，把关注对象分成两组。一组为每日简报提供参考，另一组用来发现我能参与的讨论。有些帖子值得回复，引作事实依据时则需要更可靠的来源。</p>
           <p>Hermes 把建议和草稿发到 Telegram。<strong>我决定是否发布</strong>，再对照初稿和实际修改。一次简报检查了 11 个来源，从 7 条新增信息里选出 2 条供我复核。</p>
           <div class="references">
-            <a href="https://github.com/swen-chan/hermes-demo">延伸作品 · 用 Hermes 筹备技术分享</a>
+            <a data-stat-link="article.hermes.demo" href="https://github.com/swen-chan/hermes-demo">延伸作品 · 用 Hermes 筹备技术分享</a>
           </div>
         </div>
         <section class="review">
@@ -233,14 +235,14 @@
         </div>
         <ul class="essays" aria-label="代表文章">
           <li>
-            <a href="https://mp.weixin.qq.com/s/75H6dUWI2C6tRYBw8C8hiw" hreflang="zh-Hans">
+            <a data-stat-link="article.writing.outlook" href="https://mp.weixin.qq.com/s/75H6dUWI2C6tRYBw8C8hiw" hreflang="zh-Hans">
               <time datetime="2024-01-12">2024 年 1 月 12 日</time>
               <h3>2024经济形势预测 <span aria-hidden="true">↗</span></h3>
               <p>站在 2024 年初，看美联储降息预期、国内房价的定价逻辑，以及市场反弹的可能性。</p>
             </a>
           </li>
           <li>
-            <a href="https://mp.weixin.qq.com/s/vIHUsVYvRywRXqEaaZJTWw" hreflang="zh-Hans">
+            <a data-stat-link="article.writing.gdp" href="https://mp.weixin.qq.com/s/vIHUsVYvRywRXqEaaZJTWw" hreflang="zh-Hans">
               <time datetime="2024-02-03">2024 年 2 月 3 日</time>
               <h3>中美GDP差距扩大！追不上了？ <span aria-hidden="true">↗</span></h3>
               <p>剔除汇率波动后，中美 GDP 差距还会扩大吗？我重新做了计算，再看通胀与经济增速的影响。</p>
@@ -254,14 +256,14 @@
       <div class="wrap">
         <div class="invitation">
           <h2><a href="#contact">聊聊吧</a></h2>
-          <a class="button" href="mailto:hi@swenchan.me"><svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#mail"/></svg>联系 Swen · hi@swenchan.me</a>
+          <a data-stat-link="contact.email" class="button" href="mailto:hi@swenchan.me"><svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#mail"/></svg>联系 Swen · hi@swenchan.me</a>
         </div>
         <div class="signoff">
-          <a href="../">Swen Chan</a>
+          <a data-stat-link="nav.home" href="../">Swen Chan</a>
           <nav aria-label="社交主页">
-            <a href="https://www.linkedin.com/in/swenchan">LinkedIn</a>
-            <a href="https://github.com/swen-chan">GitHub</a>
-            <a href="https://x.com/SwenChan">X</a>
+            <a data-stat-link="contact.linkedin" href="https://www.linkedin.com/in/swenchan">LinkedIn</a>
+            <a data-stat-link="contact.github" href="https://github.com/swen-chan">GitHub</a>
+            <a data-stat-link="contact.x" href="https://x.com/SwenChan">X</a>
           </nav>
         </div>
       </div>

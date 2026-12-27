@@ -597,6 +597,7 @@ function createIconLink(
 ) {
   const link = document.createElement("a");
   link.className = primary ? `${className} contact-link-primary` : className;
+  link.dataset.statLink = `contact.${icon}`;
   link.href = href;
   if (href.startsWith("http")) {
     link.target = "_blank";
@@ -864,6 +865,7 @@ function createProjectAction({ label, href, icon, soon }) {
 
   const link = document.createElement("a");
   link.className = "project-link";
+  link.dataset.projectLink = icon === "x" && href.includes("/status/") ? "award" : icon;
   if (icon && ICONS[icon]) {
     link.classList.add("project-link-with-icon");
     link.insertAdjacentHTML("afterbegin", ICONS[icon]);
@@ -991,6 +993,9 @@ function setActiveProject(card, { userInitiated = false } = {}) {
   });
 
   if (userInitiated) pauseProjectAutoplay();
+  document.dispatchEvent(new CustomEvent("projectchange", {
+    detail: { slug: activeProjectSlug, userInitiated },
+  }));
 }
 
 function setupProjectStage() {
@@ -1203,6 +1208,7 @@ function renderExperienceDomainBar(content) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "domain-chip";
+    button.dataset.domain = key;
     if (key === activeExperienceDomain) {
       button.classList.add("is-active");
       button.setAttribute("aria-pressed", "true");

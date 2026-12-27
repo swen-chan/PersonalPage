@@ -1,0 +1,12 @@
+{
+  "name": "swen-personal-page",
+  "private": true,
+  "engines": { "node": ">=22.14" },
+  "scripts": {
+    "start": "node backend/server.mjs",
+    "test": "node --test backend/*.test.mjs scripts/test-tracker.mjs && node scripts/check-seo.mjs"
+  },
+  "dependencies": {
+    "@duckdb/node-api": "2.0.1-r.2"
+  }
+}

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://aicamp1-d6g1f3rcgd07aff06-1450652232.ap-shanghai.app.tcloudbase.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>访问统计 · Swen Chan</title>
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="admin.css">
+  <script defer src="../analytics-config.js"></script>
+  <script defer src="admin.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap bar">
+      <div class="identity">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-dasharray="1 3"/>
+          <ellipse cx="18" cy="18" rx="17" ry="7" transform="rotate(-42 18 18)" stroke="currentColor" stroke-width="1.7"/>
+          <ellipse cx="18" cy="18" rx="17" ry="7" transform="rotate(34 18 18)" stroke="currentColor" stroke-width="1.7"/>
+          <circle cx="18" cy="18" r="3" fill="currentColor"/><circle cx="29" cy="7" r="3.5" fill="#c46e32"/>
+        </svg>
+        <strong>Swen Chan</strong><span class="site">swenchan.me</span>
+      </div>
+      <div class="account">
+        <span class="local" id="local" hidden>本地环境</span>
+        <button id="logout" class="plain" type="button" hidden>退出登录</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="gate" id="gate">
+      <section class="login surface" aria-labelledby="access">
+        <svg class="login-art" viewBox="0 0 338 78" fill="none" aria-hidden="true">
+          <path d="M0 66H338M0 44H338M0 22H338M32 4V78M88 4V78M144 4V78M200 4V78M256 4V78M312 4V78" stroke="#d9e4da" stroke-dasharray="2 4"/>
+          <path d="M0 64Q28 62 47 46T89 45T134 47T180 36T227 28T270 31T313 16L338 9" stroke="#0d776b" stroke-width="2.3"/>
+          <circle cx="312" cy="16.5" r="11" fill="#e5f2ea"/><circle cx="312" cy="16.5" r="4.5" fill="#0d776b"/>
+          <path d="M0 69Q28 65 58 61T113 64T165 54T220 49T279 52T338 39" stroke="#b9783e" stroke-width="1.8" stroke-dasharray="5 4"/>
+        </svg>
+        <h1 id="access">访问统计</h1>
+        <p id="status" role="status">正在检查登录状态…</p>
+        <noscript>请启用 JavaScript 后打开统计后台。</noscript>
+        <form id="login" hidden>
+          <input name="username" autocomplete="username" value="admin" type="hidden">
+          <label for="password">管理密码</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256">
+          <button class="primary" type="submit">登录</button>
+        </form>
+        <button id="retry" class="primary" type="button" hidden>重试</button>
+      </section>
+    </div>
+    <div id="dashboard" hidden>
+      <div class="headline">
+        <div><h1>访问统计</h1><p class="period" id="period"></p></div>
+        <div class="actions">
+          <div id="ranges" class="switch" role="group" aria-label="统计周期">
+            <button type="button" data-days="1" aria-pressed="false">今天</button>
+            <button type="button" data-days="7" aria-pressed="true">7 天</button>
+            <button type="button" data-days="30" aria-pressed="false">30 天</button>
+            <button type="button" data-days="90" aria-pressed="false">90 天</button>
+          </div>
+          <button id="refresh" class="refresh" type="button" aria-label="刷新统计" title="刷新统计">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v6h-6M4 19v-6h6M5.5 7A8 8 0 0 1 20 11M4 13a8 8 0 0 0 14.5 4"/></svg>
+          </button>
+        </div>
+      </div>
+      <p role="alert" id="warning" hidden></p>
+      <section class="surface overview" aria-label="访问概况">
+        <div id="stats" class="stats"></div>
+        <div class="chart-title">
+          <h2>访问趋势</h2>
+          <div class="legend"><span>浏览量</span><span>访问次数</span></div>
+        </div>
+        <div id="chart">
+          <svg id="plot" role="img" aria-label="访问趋势，详细数值可在下方展开" width="100%" height="220"></svg>
+          <div id="tooltip" hidden></div>
+          <div id="empty" hidden>这段时间还没有访问记录</div>
+        </div>
+        <details class="numbers">
+          <summary>查看趋势明细</summary>
+          <table><thead><tr><th>时间</th><th>浏览量</th><th>访问次数</th></tr></thead><tbody id="series"></tbody></table>
+        </details>
+      </section>
+      <section class="surface projects">
+        <div class="section-title">
+          <h2>项目关注度</h2>
+          <label>排序
+            <select id="sort">
+              <option value="select">主动选中</option><option value="outbound">点击外链</option>
+              <option value="rate">外链点击率</option><option value="duration">平均停留</option><option value="exposure">展示次数</option>
+            </select>
+          </label>
+        </div>
+        <div id="project-list"></div>
+        <p class="hint">每次打开主页，同一项目的展示和外链点击各计一次。自动轮播与鼠标经过不计入主动选中。</p>
+      </section>
+      <div class="pair">
+        <section class="surface">
+          <div class="section-title"><h2>点击排行</h2>
+            <select id="kind" aria-label="点击类型">
+              <option value="">全部链接</option><option value="project">项目外链</option>
+              <option value="article">传播作品</option><option value="contact">联系方式</option>
+              <option value="nav">站内导航</option>
+            </select>
+          </div>
+          <div id="links"></div>
+          <button id="more" type="button" class="plain" hidden>展开全部</button>
+        </section>
+        <section class="surface">
+          <div class="section-title"><h2>板块停留</h2>
+            <select id="section-page" aria-label="板块所在页面">
+              <option value="home">主页</option><option value="communications">产品传播</option>
+            </select>
+          </div>
+          <div id="sections"></div>
+          <p class="hint">按看过该板块的页面计算平均前台停留时间。</p>
+        </section>
+      </div>
+      <div class="breakdown surface">
+        <section><h2>访问来源</h2><div id="sources"></div></section>
+        <section><h2>访问设备</h2><div id="devices"></div></section>
+        <section><h2>浏览语言</h2><div id="languages"></div></section>
+      </div>
+      <details class="method surface">
+        <summary>统计口径与隐私</summary>
+        <p>同一标签页内连续浏览算一次访问，离开 30 分钟后再来另计。浏览量按页面打开次数计算，不估算独立人数。来源与设备按访问次数统计，语言按页面浏览量统计。</p>
+        <p>平均访问时长为所选时段的前台可见总时长除以访问次数。计时包含静止阅读，切到后台即暂停。跨日访问和页面关闭时丢失的上报可能影响均值。比较区间为此前等长的自然日，今天尚未结束。</p>
+        <p>板块或展开的项目需连续可见至少 2 秒，垂直可见范围达到自身或视口较小者的一半。每次打开页面，同一板块或项目每天最多计一次展示，重复停留时长累加。主动选中或点击外链也计项目展示。</p>
+        <p>项目外链点击率为点过外链的展示次数占总展示次数的比例。点击排行保留每次点击。联系入口点击不能证明已发送消息。项目卡与板块时间可能重叠。</p>
+        <p>仅保留汇总计数，忽略开启 GPC 或 DNT 的浏览器和预览页面。屏蔽、网络中断或自动化流量可能造成偏差。</p>
+      </details>
+      <p id="updated" role="status"></p>
+    </div>
+  </main>
+</body>
+</html>
