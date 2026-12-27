@@ -41,7 +41,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../styles.css?v=20261226" />
-    <link rel="stylesheet" href="./communications.css?v=20261226" />
+    <link rel="stylesheet" href="./communications.css?v=20261227-traffic" />
     <script src="./navigation.js" defer></script>
     <script type="application/ld+json">
       {
@@ -102,19 +102,18 @@
         <img class="illustration" src="./megaphone.webp" alt="" width="1080" height="865" fetchpriority="high" />
       </div>
       <ul class="outcomes" aria-label="Selected outcomes">
-        <li><strong>2,000<span>+</span></strong><span>Trader Trainer visits<br />in the first six hours</span></li>
+        <li><strong>2,000<span>+</span></strong><span>HTTP requests in 6 hours<br />Trader Trainer · Day 1</span></li>
         <li><strong>1,000<span>+</span></strong><span>participants in<br />AI × Web3 School</span></li>
         <li><strong>50<span>+</span></strong><span>startup teams and developers I contacted at Virtuals</span></li>
       </ul>
 
-      <article class="feature" id="trader-trainer">
+      <article class="feature launch" id="trader-trainer">
         <div class="story">
           <h2><span class="number" aria-hidden="true">01</span><a href="#trader-trainer">Trader Trainer<svg class="icon" aria-hidden="true"><use href="./icons.svg#link"/></svg></a></h2>
           <p class="byline">Creator &amp; Developer · December 2026</p>
           <h3>Launching a trading simulator in two languages</h3>
           <p>How do you practise a trading decision when you already know how the chart ends? I built an open-source simulator that reveals historical prices one minute at a time. Traders can practise sizing positions and managing risk without seeing what happens next.</p>
-          <p>I wrote English and Chinese guides and added tips directly to the charts. The site recorded <strong>over 2,000 visits in its first six hours</strong>. Launch posts on X drew <strong>nearly 100,000 views in the first week</strong>.</p>
-          <p class="source">From my launch analytics</p>
+          <p>I wrote English and Chinese guides and added tips directly to the charts. Launch posts on X drew <strong>nearly 100,000 views in the first week</strong>.</p>
           <div class="references">
             <a href="https://tradertrainer.app/en"><svg class="icon" aria-hidden="true"><use href="./icons.svg#screen"/></svg>Try it</a>
             <a href="https://github.com/swen-chan/trader-trainer"><svg class="icon" aria-hidden="true"><use href="./icons.svg#code"/></svg>Source code</a>
@@ -127,12 +126,29 @@
           </a>
           <figcaption>Trader Trainer · Historical replay in Quick Play</figcaption>
         </figure>
+        <div class="launch-results">
+          <h3>From launch traffic to practice trades</h3>
+          <p>Trader Trainer received <strong>over 2,000 HTTP requests</strong> in six hours on launch day. From day four, I used the admin dashboard to track session starts, first trades and settlements.</p>
+          <dl class="session-stats">
+            <div><dt>Sessions started</dt><dd>446</dd></div>
+            <div><dt>First trades</dt><dd>218</dd></div>
+            <div><dt>Sessions settled</dt><dd>186</dd></div>
+          </dl>
+          <p class="source">Sessions settled ÷ sessions started = <strong>41.7%</strong><br />Dec 21–27, 2026 (UTC) · Partial data for Dec 27</p>
+        </div>
+        <figure class="replay traffic">
+          <a href="../assets/projects/trader-trainer-requests.webp" aria-label="Enlarge the anonymised Trader Trainer traffic chart">
+            <img src="../assets/projects/trader-trainer-requests.webp" width="1280" height="558" loading="lazy" decoding="async" alt="HTTP requests grouped by status code in five-minute intervals. The largest two spikes are for status 200." />
+            <svg class="icon" aria-hidden="true"><use href="./icons.svg#expand"/></svg>
+          </a>
+          <figcaption>Launch day · Six hours of HTTP requests by status code. A single visit can generate multiple requests.</figcaption>
+        </figure>
       </article>
 
       <article class="feature" id="school">
         <div class="story">
           <h2><span class="number" aria-hidden="true">02</span><img class="project-mark" src="../assets/projects/ai-web3-school.svg" width="40" height="40" alt="" loading="lazy" /><a href="#school">AI × Web3 School<svg class="icon" aria-hidden="true"><use href="./icons.svg#link"/></svg></a></h2>
-          <p class="byline">Co-founder &amp; Teaching Assistant · 2026</p>
+          <p class="byline">Co-Initiator &amp; Teaching Assistant · 2026</p>
           <h3>Turning recurring questions into bilingual guides</h3>
           <p>Learners kept asking how to connect an AI model using an API key. I collected their questions, wrote a setup guide in Chinese and published an English version. I also wrote an English onboarding guide for the programme.</p>
           <p>I worked with instructors, mentors and ecosystem partners on the curriculum and hackathon. <strong>More than 1,000 people</strong> took part in the programme. One learner later wrote about how my session led them to my posts on the agent economy and ERC-8183.</p>

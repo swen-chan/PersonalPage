@@ -300,6 +300,40 @@ html[lang^="zh"] .intro h1 {
   border-top: 1px solid var(--divider);
 }
 
+.launch {
+  row-gap: clamp(2rem, 3vw, 3rem);
+}
+
+.session-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin: 1.25rem 0 0.85rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--divider);
+}
+
+.session-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: end;
+  gap: 0.4rem;
+}
+
+.session-stats dt {
+  color: var(--text);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.session-stats dd {
+  margin: 0;
+  color: var(--accent-strong);
+  font: 600 clamp(1.65rem, 2.5vw, 2.1rem)/1 var(--display);
+  letter-spacing: -0.04em;
+}
+
 .feature.compact {
   align-items: start;
   padding-block: clamp(3rem, 4.5vw, 4.25rem);
@@ -460,6 +494,16 @@ html[lang^="zh"] .intro h1 {
   margin-top: 0.85rem;
   text-align: center;
   text-wrap: balance;
+}
+
+.traffic a {
+  border: 1px solid var(--line);
+  background: white;
+  box-shadow: none;
+}
+
+.traffic img {
+  border-radius: calc(var(--radius-md) - 1px);
 }
 
 .reading,
@@ -642,6 +686,11 @@ html[lang^="zh"] .intro h1 {
 
   .feature.compact {
     gap: 0.85rem;
+  }
+
+  .launch-results {
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
   }
 
   .roadmap {
@@ -830,8 +879,13 @@ html[lang^="zh"] .intro h1 {
     gap: 0.6rem;
   }
 
+  .outcomes {
+    padding-inline: 0.875rem;
+  }
+
   .outcomes li {
     grid-template-columns: 5.35rem auto;
+    gap: 0.625rem;
   }
 
   .outcomes strong {

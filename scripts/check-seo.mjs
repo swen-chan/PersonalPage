@@ -22,6 +22,7 @@ const locales = [
     home: rootUrl,
     lang: "en",
     appLanguage: "en",
+    schoolRole: "Co-Initiator & Teaching Assistant",
     ogLocale: "en_US",
     socialImageAlt:
       "Swen Chan — founder and product and technology builder across AI products, developer tools, and embedded systems.",
@@ -30,6 +31,7 @@ const locales = [
     home: zhUrl,
     lang: "zh-Hans",
     appLanguage: "zh",
+    schoolRole: "联合发起人兼助教",
     ogLocale: "zh_CN",
     socialImageAlt:
       "Swen Chan — 专注 AI 产品、开发者工具与嵌入式系统的创业者及产品技术建设者。",
@@ -202,6 +204,10 @@ for (const page of pages) {
   assert.equal(person.name, "Swen Chan");
 
   assert.doesNotMatch(html, /Shenzhen|深圳/, page.file + " must stay location-neutral");
+  assert.ok(
+    html.includes(page.schoolRole.replace("&", "&amp;")),
+    page.file + " must show the current AI × Web3 School role",
+  );
   assertLocalReferencesExist(html, page);
 
   const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? "";
@@ -295,10 +301,8 @@ function assertHomepage(html, page, graph) {
   );
   if (page.lang === "zh-Hans") {
     assert.match(html, /多品种真实历史行情回放与交易模拟器/);
-    assert.match(html, /联合发起人及导师/);
   } else {
     assert.match(html, /multi-asset historical market replay and trading simulator/);
-    assert.match(html, /Co-Initiator &amp; Tutor/);
   }
   assert.equal(
     [...html.matchAll(/class=["']signal-item["']/g)].length,
@@ -329,6 +333,12 @@ function assertCommunications(html, page, graph) {
   assert.doesNotMatch(html, /<script\b[^>]*\bsrc=["'][^"']*\bapp\.js\b/i);
   const body = html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? "";
   assert.ok(body.replace(/<[^>]+>/g, "").includes(contactEmail), page.file + " visible email");
+  const outcomes = body.match(/<ul class="outcomes"[^>]*>([\s\S]*?)<\/ul>/)?.[1] ?? "";
+  assert.match(
+    outcomes.replace(/<[^>]+>/g, ""),
+    page.lang === "zh-Hans" ? /2,000\+次 HTTP 请求/ : /2,000\+HTTP requests/,
+    page.file + " must count launch-day HTTP requests separately from practice sessions",
+  );
   const links = getTags(html, "a").map((tag) => getAttribute(tag, "href"));
   assert.ok(links.includes("../"), page.file + " must link back to the localized homepage");
   assert.ok(links.includes(traderTrainerGithubUrl), page.file + " Trader Trainer repository");
@@ -408,8 +418,9 @@ assert.match(
 );
 assert.match(app, /multi-asset historical market replay and trading simulator/);
 assert.match(app, /多品种真实历史行情回放与交易模拟器/);
-assert.match(app, /Co-Initiator & Tutor/);
-assert.match(app, /联合发起人及导师/);
+for (const { schoolRole } of locales) {
+  assert.ok(app.includes("AI × Web3 School · " + schoolRole), "Runtime School role: " + schoolRole);
+}
 assert.equal(
   app.split(recentTechnicalOrg).length - 1,
   2,

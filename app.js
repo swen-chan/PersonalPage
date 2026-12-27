@@ -70,7 +70,7 @@ const copy = {
       },
       {
         value: "1,000+ learners",
-        label: "AI × Web3 School · Co-Initiator & Tutor",
+        label: "AI × Web3 School · Co-Initiator & Teaching Assistant",
       },
       {
         value: "1st Place",
@@ -312,7 +312,7 @@ const copy = {
     signalsNextLabel: "查看更多成果",
     signals: [
       { value: "入选 15 人", label: "红杉中国 AGI Builders，近 2,000 人申请" },
-      { value: "1,000+ 学员", label: "AI × Web3 School · 联合发起人及导师" },
+      { value: "1,000+ 学员", label: "AI × Web3 School · 联合发起人兼助教" },
       { value: "第一名", label: "The Scaling Summit AI Agent Demo Day" },
       { value: "一等奖", label: "第二届乡建黑客松" },
       { value: "第二名", label: "Spark AI Hackathon" },

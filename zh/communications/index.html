@@ -41,7 +41,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../../styles.css?v=20261226" />
-    <link rel="stylesheet" href="../../communications/communications.css?v=20261226" />
+    <link rel="stylesheet" href="../../communications/communications.css?v=20261227-traffic" />
     <script src="../../communications/navigation.js" defer></script>
     <script type="application/ld+json">
       {
@@ -102,19 +102,18 @@
         <img class="illustration" src="../../communications/megaphone.webp" alt="" width="1080" height="865" fetchpriority="high" />
       </div>
       <ul class="outcomes" aria-label="代表成果">
-        <li><strong>2,000<span>+</span></strong><span>次访问，Trader Trainer<br />上线后的前 6 小时</span></li>
+        <li><strong>2,000<span>+</span></strong><span>次 HTTP 请求（6 小时）<br />Trader Trainer 上线首日</span></li>
         <li><strong>1,000<span>+</span></strong><span>名参与者<br />AI × Web3 School</span></li>
         <li><strong>50<span>+</span></strong><span>个创业团队及开发者<br />我在 Virtuals 任职期间接洽</span></li>
       </ul>
 
-      <article class="feature" id="trader-trainer">
+      <article class="feature launch" id="trader-trainer">
         <div class="story">
           <h2><span class="number" aria-hidden="true">01</span><a href="#trader-trainer">Trader Trainer<svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#link"/></svg></a></h2>
           <p class="byline">创作者兼开发者 · 2026 年 12 月</p>
           <h3>用两种语言发布一款交易训练工具</h3>
           <p>如果已经知道行情的结局，还能练习当时的判断吗？我开发了一款开源模拟器，让历史行情逐分钟展开。用户可以在看不到未来走势的情况下，练习仓位管理和风险控制。</p>
-          <p>我编写了中英文使用指南，并把操作提示放在图表里。产品上线后的<strong>前 6 小时，网站访问超过 2,000 次</strong>。<strong>首周</strong>发布的相关 X 帖子累计获得<strong>近 10 万次浏览</strong>。</p>
-          <p class="source">数据来自我的发布记录</p>
+          <p>我编写了中英文使用指南，并把操作提示放在图表里。<strong>首周</strong>发布的相关 X 帖子累计获得<strong>近 10 万次浏览</strong>。</p>
           <div class="references">
             <a href="https://tradertrainer.app/zh"><svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#screen"/></svg>立即体验</a>
             <a href="https://github.com/swen-chan/trader-trainer"><svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#code"/></svg>源代码</a>
@@ -126,6 +125,23 @@
             <svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#expand"/></svg>
           </a>
           <figcaption>Trader Trainer · 历史行情回放与快速训练</figcaption>
+        </figure>
+        <div class="launch-results">
+          <h3>从首日流量到模拟交易</h3>
+          <p>上线首日，Trader Trainer 在 6 小时内收到<strong>超过 2,000 次 HTTP 请求</strong>。从第 4 天起，我用后台跟踪用户的训练情况，分别统计开局、首次下单和结算的局数。</p>
+          <dl class="session-stats">
+            <div><dt>新开局</dt><dd>446</dd></div>
+            <div><dt>首次下单</dt><dd>218</dd></div>
+            <div><dt>完成结算</dt><dd>186</dd></div>
+          </dl>
+          <p class="source">结算局数 ÷ 新开局数 = <strong>41.7%</strong><br />2026 年 12 月 21–27 日（UTC），27 日数据截至截图时。</p>
+        </div>
+        <figure class="replay traffic">
+          <a href="../../assets/projects/trader-trainer-requests.webp" aria-label="放大查看 Trader Trainer 脱敏流量图">
+            <img src="../../assets/projects/trader-trainer-requests.webp" width="1280" height="558" loading="lazy" decoding="async" alt="按 HTTP 状态码分组的请求量，每 5 分钟统计一次。最高的两次峰值均来自状态码 200 的请求。" />
+            <svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#expand"/></svg>
+          </a>
+          <figcaption>上线首日 · 6 小时内的 HTTP 请求量，按状态码分组。一次访问可能产生多次请求。</figcaption>
         </figure>
       </article>
 
