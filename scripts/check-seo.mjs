@@ -299,16 +299,17 @@ function assertHomepage(html, page, graph) {
   );
   assert.doesNotMatch(
     html,
-    /data-domain=["']ai["']/,
-    page.file + " must not expose the retired AI constellation entry",
+    /data-domain=["'](?:ai|embedded)["']/,
+    page.file + " must not expose a retired constellation entry",
   );
+  assert.ok(html.includes('data-domain="devrel"'), page.file + " DevRel entry");
   const domainLabels = [...html.matchAll(/class="constellation-btn-label">([^<]+)</g)]
     .map((match) => match[1]);
   assert.deepEqual(
     domainLabels,
     page.lang === "zh-Hans"
-      ? ["全栈开发", "Web3", "嵌入式系统", "金融与财务"]
-      : ["FULL STACK", "WEB3", "EMBEDDED", "FINANCE"],
+      ? ["全栈开发", "Web3", "开发者关系", "金融与财务"]
+      : ["FULL STACK", "WEB3", "DEVREL", "FINANCE"],
     page.file + " must display all four domain labels in the page language",
   );
   if (page.lang === "zh-Hans") {
@@ -321,6 +322,15 @@ function assertHomepage(html, page, graph) {
     5,
     page.file + " must include all 5 signal items",
   );
+  const firstSignal = html.match(/<article class="signal-item">([\s\S]*?)<\/article>/)?.[1] ?? "";
+  const firstRole = html.match(/<article class="timeline-item[^"]*">([\s\S]*?)<\/article>/)?.[1] ?? "";
+  for (const card of [firstSignal, firstRole]) {
+    assert.ok(card.includes("AI × Web3 School"), page.file + " must lead with School");
+    assert.ok(card.includes(page.schoolRole.replace("&", "&amp;")), page.file + " School role");
+  }
+  assert.match(firstSignal, /1,000\+/);
+  assert.match(firstSignal, page.lang === "zh-Hans" ? /全球/ : /global/i);
+  assert.ok(firstRole.includes('href="communications/#school"'), page.file + " School case study");
   for (const screenId of ["overview", "work", "experience", "contact"]) {
     assert.ok(
       html.includes(`data-screen="${screenId}"`),
@@ -431,8 +441,10 @@ assert.match(
 assert.match(app, /multi-asset historical market replay and trading simulator/);
 assert.match(app, /多品种真实历史行情回放与交易模拟器/);
 for (const { schoolRole } of locales) {
-  assert.ok(app.includes("AI × Web3 School · " + schoolRole), "Runtime School role: " + schoolRole);
+  assert.ok(app.includes(`role: "${schoolRole}"`), "Runtime School role: " + schoolRole);
 }
+assert.equal([...app.matchAll(/signals:\s*\[\s*\{\s*value: "AI × Web3 School"/g)].length, 2);
+assert.equal([...app.matchAll(/domains: \[[^\]]*"devrel"/g)].length, 6, "Three DevRel roles per language");
 assert.equal(
   app.split(recentTechnicalOrg).length - 1,
   2,

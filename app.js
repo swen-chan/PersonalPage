@@ -66,12 +66,12 @@ const copy = {
     signalsNextLabel: "More outcomes",
     signals: [
       {
-        value: "15 selected",
-        label: "Sequoia China AGI Builders, from nearly 2,000 applicants",
+        value: "AI × Web3 School",
+        label: "Co-Initiator & Teaching Assistant · Global program with 1,000+ participants",
       },
       {
-        value: "1,000+ learners",
-        label: "AI × Web3 School · Co-Initiator & Teaching Assistant",
+        value: "15 selected",
+        label: "Sequoia China AGI Builders, from nearly 2,000 applicants",
       },
       {
         value: "1st Place",
@@ -184,9 +184,9 @@ const copy = {
       },
     ],
     experienceEyebrow: "Experience",
-    experienceTitle: "Technical delivery, product, ecosystem, and evaluation work.",
+    experienceTitle: "Product engineering, developer relations and finance.",
     experienceIntro:
-      "Roles that show how I move between user context, hands-on engineering, and delivery.",
+      "I turn recurring developer questions into bilingual guides and share feedback from demos with product teams.",
     experienceNavLabel: "Scroll experience cards",
     experiencePrevLabel: "Previous experience",
     experienceNextLabel: "More experience",
@@ -196,15 +196,24 @@ const copy = {
       fullstack: "Full Stack",
       web3: "Web3",
       finance: "Finance",
-      embedded: "Embedded",
+      devrel: "DevRel",
     },
     constellationTooltips: {
       fullstack: "View full-stack product and engineering experience",
       web3: "View Web3 & DAO experience",
-      embedded: "View Embedded Systems work (Puff)",
+      devrel: "View developer relations and education experience",
       finance: "View Finance & Macro experience",
     },
     experience: [
+      {
+        date: "May - Jun 2026",
+        organization: "AI × Web3 School",
+        role: "Co-Initiator & Teaching Assistant",
+        domains: ["devrel", "web3"],
+        description:
+          "I worked with instructors and mentors to design a bootcamp and hackathon for developers worldwide. Participants kept asking how to connect their apps to a model with an API key. I wrote setup guides in English and Chinese, along with an English guide for new participants.",
+        link: { href: "communications/#school", label: "Guides and learner feedback →", stat: "nav.school" },
+      },
       {
         date: "Nov 2026 - Present",
         organization: "Xiangji (乡集) · Rural Construction DAO Ecosystem",
@@ -225,17 +234,17 @@ const copy = {
         date: "Jun - Aug 2026",
         organization: "Virtuals / EconomyOS",
         role: "Ecosystem Business Development, China",
-        domains: ["ai", "web3"],
+        domains: ["ai", "web3", "devrel"],
         description:
           "Sought partners for EconomyOS in China, contacting 50+ startup teams and developers as well as around five communities. Tailored demos to each team’s needs and coordinated follow-up. Tracked market trends and competitors, reported on leads, and shared recurring developer requests with the product and ecosystem teams.",
       },
       {
         date: "Jul 2026",
-        organization: "Youth AI Creation Program",
+        organization: "Youth AI Camp · Hefei",
         role: "Program Lead & Lead Instructor",
-        domains: ["ai"],
+        domains: ["ai", "devrel"],
         description:
-          "Designed and taught a hands-on AI course for ages 9–14 and ran a hackathon judged by local entrepreneurs. In five days, one child built more than ten games and went from playing other people’s games to playing their own. Others showcased mini apps and promotional videos that won praise from every judge.",
+          "I taught seven students aged 9–14 at a five-day AI camp I designed in Hefei. Local entrepreneurs judged the closing hackathon. One student built more than ten games and went from playing other people’s games to playing their own. Others showcased mini apps and promotional videos that won praise from every judge.",
       },
       {
         date: "2020 - Present",
@@ -313,8 +322,11 @@ const copy = {
     signalsPrevLabel: "查看前序成果",
     signalsNextLabel: "查看更多成果",
     signals: [
+      {
+        value: "AI × Web3 School",
+        label: "联合发起人兼助教 · 面向全球开发者，1,000+ 人参与",
+      },
       { value: "入选 15 人", label: "红杉中国 AGI Builders，近 2,000 人申请" },
-      { value: "1,000+ 学员", label: "AI × Web3 School · 联合发起人兼助教" },
       { value: "第一名", label: "The Scaling Summit AI Agent Demo Day" },
       { value: "一等奖", label: "第二届乡建黑客松" },
       { value: "第二名", label: "Spark AI Hackathon" },
@@ -416,9 +428,9 @@ const copy = {
       },
     ],
     experienceEyebrow: "经历",
-    experienceTitle: "技术交付、产品、生态与评估实践。",
+    experienceTitle: "产品研发、开发者关系与金融实践。",
     experienceIntro:
-      "这些经历体现了我如何在用户语境、一线工程与项目交付之间切换。",
+      "我把开发者常问的问题写成双语教程，也把演示中收到的反馈带回产品团队。",
     experienceNavLabel: "左右滑动查看经历",
     experiencePrevLabel: "查看前序经历",
     experienceNextLabel: "查看更多经历",
@@ -428,15 +440,24 @@ const copy = {
       fullstack: "全栈开发",
       web3: "Web3",
       finance: "金融与财务",
-      embedded: "嵌入式系统",
+      devrel: "开发者关系",
     },
     constellationTooltips: {
       fullstack: "查看全栈开发经历",
       web3: "查看 Web3 与 DAO 相关经历",
-      embedded: "查看嵌入式系统项目（Puff）",
+      devrel: "查看开发者关系与教育经历",
       finance: "查看金融与财务管理经历",
     },
     experience: [
+      {
+        date: "2026.05 - 2026.06",
+        organization: "AI × Web3 School",
+        role: "联合发起人兼助教",
+        domains: ["devrel", "web3"],
+        description:
+          "我与讲师、导师共同设计了面向全球开发者的共学课程和黑客松。不少学员拿到了 API Key，却不清楚如何在应用中接入大模型。我把答疑中反复出现的问题整理成中英文接入教程，还为项目编写了英文入门指南。",
+        link: { href: "communications/#school", label: "双语教程与学员反馈 →", stat: "nav.school" },
+      },
       {
         date: "2026.11 - 至今",
         organization: "乡集 (Xiangji) · 乡建 DAO 生态",
@@ -457,17 +478,17 @@ const copy = {
         date: "2026.06 - 2026.08",
         organization: "Virtuals / EconomyOS",
         role: "中国区商务拓展（开发者生态）",
-        domains: ["ai", "web3"],
+        domains: ["ai", "web3", "devrel"],
         description:
           "为 EconomyOS 在中国寻找合作伙伴，接洽了 50 多个创业团队及开发者，并与约 5 个社区交流。根据团队需求演示产品，评估合作机会并协调后续对接。跟踪市场趋势和竞品动态，定期汇报合作进展，向产品和生态团队反馈开发者的共性需求。",
       },
       {
         date: "2026.07",
-        organization: "青少年 AI 创作项目",
+        organization: "合肥 · 青少年 AI 创作营",
         role: "项目负责人及主讲",
-        domains: ["ai"],
+        domains: ["ai", "devrel"],
         description:
-          "为 9–14 岁的孩子设计并主讲 AI 创作课程，带他们把想法做成原型。组织黑客松，邀请当地企业家担任评委。有个孩子用 5 天做出了十几个游戏。以前玩的是别人做的游戏，现在玩的是自己做的。其他孩子也展示了自己开发的小程序和制作的宣传视频。孩子们的作品赢得了评委的一致好评。",
+          "我在合肥为 7 名 9–14 岁的孩子设计并主讲了为期 5 天的 AI 创作营，邀请当地企业家担任结营黑客松的评委。有个孩子做出了十几个游戏，从玩别人的游戏变成了玩自己的游戏。其他孩子也展示了自己开发的小程序和制作的宣传视频。孩子们的作品赢得了评委的一致好评。",
       },
       {
         date: "2020 年至今",
@@ -1203,7 +1224,7 @@ function renderExperienceDomainBar(content) {
   }
 
   bar.hidden = false;
-  const order = ["all", "fullstack", "web3", "finance", "embedded"];
+  const order = ["all", "fullstack", "web3", "devrel", "finance"];
   order.forEach((key) => {
     const button = document.createElement("button");
     button.type = "button";
@@ -1215,13 +1236,11 @@ function renderExperienceDomainBar(content) {
     } else {
       button.setAttribute("aria-pressed", "false");
     }
-    const label = content.domainLabels[key];
-    button.textContent = key === "embedded" ? `${label} → Puff` : label;
+    if (key === "devrel") button.dataset.statLink = "nav.experience";
+    button.textContent = content.domainLabels[key];
     button.addEventListener("click", () => {
       if (key === "all") {
         applyExperienceDomain(null);
-      } else if (key === "embedded") {
-        navigateToDomain("embedded");
       } else {
         applyExperienceDomain(key, { scrollToMatch: true });
       }
@@ -1256,21 +1275,6 @@ function applyExperienceDomain(domain, { scrollToMatch = false } = {}) {
 function navigateToDomain(domain) {
   const behavior = reducedMotionQuery.matches ? "auto" : "smooth";
 
-  if (domain === "embedded") {
-    applyExperienceDomain(null);
-    const workSection = byId("work");
-    const puffCard = elements.projectGrid?.querySelector('.project-card[data-project="puff"]');
-    if (puffCard) {
-      setActiveProject(puffCard, { userInitiated: true });
-      puffCard.classList.remove("is-domain-pulse");
-      void puffCard.offsetWidth;
-      puffCard.classList.add("is-domain-pulse");
-      window.setTimeout(() => puffCard.classList.remove("is-domain-pulse"), 1800);
-    }
-    workSection?.scrollIntoView({ behavior, block: "start" });
-    return;
-  }
-
   applyExperienceDomain(domain, { scrollToMatch: true });
   byId("experience")?.scrollIntoView({ behavior, block: "start" });
 }
@@ -1280,7 +1284,7 @@ function renderExperience(items, content) {
   items.forEach((item, index) => {
     const row = document.createElement("article");
     row.className =
-      index < 2 ? "timeline-item timeline-item-featured" : "timeline-item";
+      index < 3 ? "timeline-item timeline-item-featured" : "timeline-item";
     row.dataset.domains = (item.domains || []).join(",");
     const head = document.createElement("div");
     head.className = "timeline-head";
@@ -1298,6 +1302,14 @@ function renderExperience(items, content) {
     description.className = "timeline-desc";
     description.textContent = item.description;
     row.append(head, title, description);
+    if (item.link) {
+      const link = document.createElement("a");
+      link.className = "timeline-link";
+      link.href = item.link.href;
+      link.textContent = item.link.label;
+      link.dataset.statLink = item.link.stat;
+      row.append(link);
+    }
     elements.experienceList.append(row);
   });
 
@@ -1561,7 +1573,7 @@ function setupHeroConstellation() {
       phase: 1.7,
     },
     {
-      key: "embedded",
+      key: "devrel",
       baseAngle: Math.PI * 0.25,
       baseRadius: 150,
       radialAmp: 14,
