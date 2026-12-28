@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-Hans" class="education">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>开发者教育 | Swen Chan</title>
+    <meta name="description" content="跟我试讲五分钟的 Hermes Agent 演示，阅读 AI × Web3 School 双语教程，再动手核对以太坊手续费上限如何影响小费和总额。" />
+    <meta name="author" content="Swen Chan" />
+    <meta name="theme-color" content="#f7f2e8" />
+    <link rel="canonical" href="https://swenchan.me/zh/developer-education/" />
+    <link rel="alternate" hreflang="en" href="https://swenchan.me/developer-education/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://swenchan.me/zh/developer-education/" />
+    <link rel="alternate" hreflang="x-default" href="https://swenchan.me/developer-education/" />
+
+    <meta property="og:title" content="开发者教育 | Swen Chan" />
+    <meta property="og:description" content="跟我试讲五分钟的 Hermes Agent 演示，阅读 AI × Web3 School 双语教程，再动手核对以太坊手续费上限如何影响小费和总额。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://swenchan.me/zh/developer-education/" />
+    <meta property="og:site_name" content="Swen Chan" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image" content="https://swenchan.me/assets/social/swen-chan-og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Swen Chan — 专注 AI 产品、开发者工具与嵌入式系统的创业者及产品技术建设者。" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@SwenChan" />
+    <meta name="twitter:title" content="开发者教育 | Swen Chan" />
+    <meta name="twitter:description" content="跟我试讲五分钟的 Hermes Agent 演示，阅读 AI × Web3 School 双语教程，再动手核对以太坊手续费上限如何影响小费和总额。" />
+    <meta name="twitter:image" content="https://swenchan.me/assets/social/swen-chan-og.png" />
+    <meta name="twitter:image:alt" content="Swen Chan — 专注 AI 产品、开发者工具与嵌入式系统的创业者及产品技术建设者。" />
+
+    <link rel="icon" href="../../favicon.png?v=20261212i" type="image/png" sizes="192x192" />
+    <link rel="icon" href="../../favicon.svg?v=20261212i" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=20261212i" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css?v=20261229" />
+    <link rel="stylesheet" href="../../developer-education/education.css" />
+    <script src="../../communications/navigation.js" defer></script>
+    <script src="../../developer-education/education.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "@id": "https://swenchan.me/zh/developer-education/#developer-education",
+            "url": "https://swenchan.me/zh/developer-education/",
+            "name": "开发者教育 | Swen Chan",
+            "description": "跟我试讲五分钟的 Hermes Agent 演示，阅读 AI × Web3 School 双语教程，再动手核对以太坊手续费上限如何影响小费和总额。",
+            "inLanguage": "zh-Hans",
+            "author": { "@id": "https://swenchan.me/#swen-chan" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://swenchan.me/#swen-chan",
+            "name": "Swen Chan",
+            "url": "https://swenchan.me/"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a>
+    <header class="page-header">
+      <div class="wrap masthead">
+        <a class="brand" href="../"><img src="../../favicon.png" width="40" height="40" alt="" />Swen Chan</a>
+        <a class="home" href="../"><span aria-hidden="true">←</span> 首页</a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="chapters" hidden>
+          目录<svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#down"/></svg>
+        </button>
+        <nav class="contents" id="chapters" aria-label="章节与联系">
+          <a href="#hermes">Hermes</a>
+          <a href="#school">教程</a>
+          <a href="#fee-lab">手续费实验</a>
+          <a href="#virtuals">Virtuals</a>
+          <a href="#workshop">工作坊</a>
+          <a href="#contact">联系</a>
+        </nav>
+        <nav class="lang-switch" aria-label="语言切换">
+          <a class="lang-button" href="../../developer-education/" hreflang="en" lang="en" data-lang-toggle="en">EN</a>
+          <a class="lang-button" href="./" hreflang="zh-Hans" lang="zh-Hans" data-lang-toggle="zh" aria-current="page">中</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap" id="main">
+      <div class="intro">
+        <div>
+          <h1>开发者<span>教育</span></h1>
+          <p>我做 AI 工具，也教人使用它们。这里有我准备的演示、教程和练习，记录了我怎样帮人从第一个问题走到能跑起来的例子。</p>
+          <div class="actions">
+            <a class="primary" href="#hermes">看五分钟演示怎么讲<span aria-hidden="true">↓</span></a>
+            <a href="#fee-lab">试试手续费小实验<span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <img class="handbook" src="../../developer-education/handbook.webp" width="960" height="640" alt="" fetchpriority="high" />
+      </div>
+
+      <article id="hermes">
+        <div class="story">
+          <p class="chapter"><span aria-hidden="true">01</span>Hermes Agent</p>
+          <h2><a href="#hermes">五分钟，怎么讲清一个 <span>AI Agent？</span><svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#link"/></svg></a></h2>
+        </div>
+        <div class="handout">
+          <fieldset>
+            <legend>你会从哪一步开始？</legend>
+            <div class="options">
+              <label><input type="radio" name="start" value="chat" checked />我只用过聊天应用</label>
+              <label><input type="radio" name="start" value="agent" />我用过编程 Agent</label>
+            </div>
+            <div class="first-step" aria-live="polite">
+              <div class="chat">
+                <p>在 macOS 打开终端，或在 Windows 打开 PowerShell。从指南的环境准备开始。</p>
+                <a href="https://github.com/swen-chan/hermes-demo/blob/main/03-hermes-guide.md#1-前置条件选一条路径" hreflang="zh-Hans">查看环境准备 <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="agent">
+                <p>直接看安装部分。环境准备好后，先布置一个有明确结束条件的小任务。</p>
+                <a href="https://github.com/swen-chan/hermes-demo/blob/main/03-hermes-guide.md#2-安装-hermes" hreflang="zh-Hans">查看安装步骤 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </fieldset>
+          <div class="exercise">
+            <div class="exercise-heading">
+              <h3><svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#pen"/></svg>试一试</h3>
+              <button type="button" id="copy" data-success="已复制" data-failure="已选中练习，请手动复制。" hidden>
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg>
+                复制
+              </button>
+            </div>
+            <p id="copy-status" role="status"></p>
+            <p id="prompt">为只用过聊天机器人的听众，设计一场五分钟分享。给我六页幻灯片的大纲，包含一个具体例子，为每页分配时间。写完大纲就停下，等我审核。</p>
+            <p class="coach">六页的时间加起来正好五分钟吗？初学者能复现那个例子吗？</p>
+          </div>
+        </div>
+        <div class="materials">
+          <p>为大理创客松准备分享时，我让 Hermes Agent 帮我筹备一场介绍它自己的演讲。大纲、幻灯片和讲稿的生成过程，就是演示内容。安装步骤单独整理成指南，听众可以先看懂演示，会后再动手。</p>
+          <h3>我的分享材料</h3>
+          <ul class="files">
+            <li><a href="https://github.com/swen-chan/hermes-demo/blob/main/01-talk-outline.md" hreflang="zh-Hans"><svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#book"/></svg>时间分配<span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/swen-chan/hermes-demo/blob/main/02-slides.md" hreflang="zh-Hans"><svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#screen"/></svg>六页讲稿<span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/swen-chan/hermes-demo/blob/main/03-hermes-guide.md" hreflang="zh-Hans"><svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#code"/></svg>分层搭建指南<span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </article>
+
+      <article id="school">
+        <div class="story">
+          <p class="chapter"><span aria-hidden="true">02</span>AI × Web3 School</p>
+          <h2><a href="#school">学员反复问我的问题<svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#link"/></svg></a></h2>
+          <p class="role">联合发起人兼助教</p>
+          <p><strong>“有了 API Key，怎么让应用调起大模型？”</strong> 在 AI × Web3 School，学员反复问到这一点。我先写了中文接入教程，再发布英文版，还整理了英文入门指南。</p>
+          <p>我和讲师、导师一起参与设计四周共学和两周黑客松，整个项目有 1,000 多人参与。</p>
+          <h3>我在 X 上写的教程</h3>
+          <div class="links">
+            <a lang="en" href="https://x.com/SwenChan/status/2058267141707854223">API key guide in English</a>
+            <a lang="zh-Hans" href="https://x.com/SwenChan/status/2057349592296075285">API Key 中文教程</a>
+            <a lang="en" href="https://x.com/SwenChan/status/2058272289041609186">English onboarding</a>
+          </div>
+          <p class="note">阅读 X 原帖可能需要登录。 <a href="https://github.com/IntensiveCoLearning/AI-Web3-School/blob/main/notes/swen-chan.md">公开笔记和原帖索引 · GitHub ↗</a></p>
+          <h3>项目资料</h3>
+          <div class="links">
+            <a lang="en" href="https://aiweb3.school/en/">Program in English</a>
+            <a lang="zh-Hans" href="https://aiweb3.school/">中文项目主页</a>
+            <a href="https://github.com/IntensiveCoLearning/AI-Web3-School#statistics">项目统计</a>
+          </div>
+        </div>
+        <figure class="roadmap">
+          <a href="../../assets/projects/school-roadmap-zh.webp">
+            <img src="../../assets/projects/school-roadmap-zh.webp" width="2190" height="3366" loading="lazy" decoding="async" alt="AI 路线从大模型走向智能体，Web3 路线从密码学走向智能合约，两条路线在智能体钱包与支付等应用中汇合。" />
+            <span><svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#expand"/></svg>放大查看课程路线图</span>
+          </a>
+        </figure>
+      </article>
+
+      <article id="fee-lab">
+        <div class="story">
+          <p class="chapter"><span aria-hidden="true">03</span>EIP Playground</p>
+          <h2><a href="#fee-lab">你能核对 AI 助教的答案吗？<svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#link"/></svg></a></h2>
+          <p>在 EIP Playground 里，我先用后端程序算出以太坊交易费用，再让 AI 助教解释。这样学员手里就有一组可以核对的数字。试着只改变一个参数。如果费用上限低于基础费，会发生什么？</p>
+          <p>我用 gwei 表示每单位 gas 的价格。单价乘以实际消耗的 gas 数量，再除以十亿，就是以 ETH 计的总费用。</p>
+          <p>这里我简化了原项目的计算。即使上限足够支付基础费，也不保证交易会被打包。</p>
+        </div>
+        <div class="lab">
+          <p class="lab-label"><svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#code"/></svg>教学示例，在浏览器本地计算</p>
+          <dl class="constants">
+            <div><dt>基础费</dt><dd>20 gwei</dd></div>
+            <div><dt>小费上限</dt><dd>2 gwei</dd></div>
+            <div><dt>消耗的 gas</dt><dd>21,000</dd></div>
+          </dl>
+          <div id="calculator" hidden>
+            <fieldset>
+              <legend>每单位 gas 的费用上限</legend>
+              <div class="options">
+                <label><input type="radio" name="cap" value="35" checked />35 gwei</label>
+                <label><input type="radio" name="cap" value="21" />21 gwei</label>
+                <label><input type="radio" name="cap" value="18" />18 gwei</label>
+              </div>
+            </fieldset>
+            <div id="result" aria-live="polite" aria-atomic="true">
+              <dl id="breakdown">
+                <div><dt>实际小费</dt><dd id="tip"></dd></div>
+                <div><dt>合计单价</dt><dd id="price"></dd></div>
+                <div><dt>总费用</dt><dd id="total"></dd></div>
+              </dl>
+              <p id="full-tip">35 gwei 是上限。加上完整的 2 gwei 小费，单价只需 22 gwei。</p>
+              <p id="limited-tip">扣除 20 gwei 基础费后，上限只给小费留下了 1 gwei。</p>
+              <p id="blocked">上限低于 20 gwei 的基础费，当前区块无法包含这笔交易。</p>
+            </div>
+          </div>
+          <div id="comparison">
+            <table>
+              <caption>上限、小费和单价的单位均为 gwei</caption>
+              <thead><tr><th scope="col">上限</th><th scope="col">小费</th><th scope="col">单价</th><th scope="col">总额 (ETH)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">35</th><td>2</td><td>22</td><td>0.000462</td></tr>
+                <tr><th scope="row">21</th><td>1</td><td>21</td><td>0.000441</td></tr>
+                <tr><th scope="row">18</th><td>—</td><td>—</td><td>—</td></tr>
+              </tbody>
+            </table>
+            <p>上限为 35 gwei 时能支付完整小费，21 gwei 时小费只能给 1 gwei。18 gwei 低于基础费，当前区块无法包含这笔交易。</p>
+          </div>
+        </div>
+        <div class="materials">
+          <h3>原项目代码</h3>
+          <div class="links">
+            <a href="https://github.com/EIP-Playground/EIP-Playground/blob/67e25b2980855bf3f1c87108bc5e2b83bee33933/spoon-core/spoon_ai/tutor/service.py#L294-L338">费用计算 ↗</a>
+            <a href="https://github.com/EIP-Playground/EIP-Playground/blob/67e25b2980855bf3f1c87108bc5e2b83bee33933/spoon-core/spoon_ai/tutor/service.py#L706-L726">助教解释 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article id="virtuals">
+        <div>
+          <p class="chapter"><span aria-hidden="true">04</span>Virtuals</p>
+          <h2><a href="#virtuals">产品演示先讲什么<svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#link"/></svg></a></h2>
+        </div>
+        <div>
+          <p>在 Virtuals，我联系了 50 多个创业团队和开发者。我先了解他们在做什么，再用英语演示平台，把反复出现的问题反馈给产品和生态团队。我还搭建了一个 Hermes Agent 工作流，从 Devpost 和 DoraHacks 筛选相关项目。</p>
+          <a class="related" href="../communications/#virtuals">我在 Virtuals 的开发者拓展 →</a>
+        </div>
+      </article>
+
+      <article id="workshop">
+        <div>
+          <p class="chapter"><span aria-hidden="true">05</span>合肥工作坊</p>
+          <h2><a href="#workshop">五天，从想法到演示<svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#link"/></svg></a></h2>
+        </div>
+        <p>我在合肥为 7 名学员设计并主讲了五天的 AI 创作营。大家从自己的点子出发，最后一天展示了亲手做出的原型。</p>
+      </article>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap">
+        <h2><a href="#contact">联系<svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#link"/></svg></a></h2>
+        <a href="mailto:hi@swenchan.me"><svg class="icon" aria-hidden="true"><use href="../../communications/icons.svg#mail"/></svg>hi@swenchan.me</a>
+        <a href="https://github.com/swen-chan">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/swenchan">LinkedIn ↗</a>
+        <a href="../">返回首页 ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>

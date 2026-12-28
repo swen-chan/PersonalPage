@@ -13,6 +13,7 @@ The page is designed for three audiences:
 - Hero: positioning, remote and international availability, and contact links
 - Selected Work: Trader Trainer, Xiangji, FunDeSci, Puff, and Deal Agent
 - Product communications: a separate bilingual portfolio of product launches, developer guides, outreach, AI editing and independent writing
+- Developer education: a five-minute Hermes demo guide, bilingual course materials, a local Ethereum fee exercise, and two short teaching stories
 - Experience: Xiangji founder & full-stack delivery, FunDeSci technical leadership, ecosystem & education, Swen View (independent writing since 2020), and hospital finance leadership (3 years)
 - Contact
 
@@ -23,6 +24,7 @@ The source resume is not copied into this repository because it contains private
 - `index.html`: semantic English content, metadata, and page structure for the default route
 - `zh/index.html`: semantic Simplified Chinese content and metadata for the `/zh/` route
 - `communications/index.html` and `zh/communications/index.html`: standalone static case studies with shared styles, illustration and icons in `communications/`
+- `developer-education/index.html` and `zh/developer-education/index.html`: static lessons with shared styling, illustration and progressive enhancements in `developer-education/`
 - `app.js`: shared bilingual content, links, route-aware language rendering, and project-stage interaction
 - `styles.css`: visual system, hover expansion, and responsive layouts
 - `assets/puff/`: the real Puff poster and deferred desktop preview video used by the project stage
@@ -49,14 +51,15 @@ When changing English copy, update `index.html` and `app.js`. When changing Chin
 copy, update `zh/index.html` and `app.js`. Run the SEO check to verify that the two
 routes, metadata, language links, and local assets remain consistent.
 
-Edit both communications pages directly in HTML. They share the site's visual
-tokens but use natural scrolling and do not load the homepage script. The link
-in Selected Work sits outside the project controls rebuilt by JavaScript.
+Edit the English and Chinese HTML files for Communications and Developer
+Education directly. They share the site's visual tokens, scroll naturally and
+do not load the homepage script. Both links in Selected Work sit outside the
+project controls rebuilt by JavaScript.
 
-The home and communications pages share the Trader Trainer screenshot. Each
-AI × Web3 School case study shows its [English](https://aiweb3.school/en/) or
-[Chinese](https://aiweb3.school/) homepage and links to the corresponding
-learning map. The project marks come from
+The home and communications pages share the Trader Trainer screenshot.
+Communications shows the [English](https://aiweb3.school/en/) or
+[Chinese](https://aiweb3.school/) AI × Web3 School homepage. Developer Education
+shows the matching learning map. The project marks come from
 [AI × Web3 School](https://aiweb3.school/favicon-vector.svg),
 [Virtuals](https://www.virtuals.io/v2/logo.svg) and
 [Hermes Agent](https://hermesagent.com/docs/img/logo.png).
@@ -79,6 +82,14 @@ Then open:
 - `http://localhost:8080/zh/`
 - `http://localhost:8080/communications/`
 - `http://localhost:8080/zh/communications/`
+- `http://localhost:8080/developer-education/`
+- `http://localhost:8080/zh/developer-education/`
+
+Use this static preview for Developer Education. Try both starting points in
+`#hermes`, copy the exercise and switch languages at `#fee-lab`. The three caps
+give 0.000462 ETH, 0.000441 ETH and no inclusion in the current block. Disable
+JavaScript to check the two paths, selectable exercise text and comparison table.
+The lesson needs no keys, wallet, backend or analytics.
 
 ## Private analytics
 
@@ -97,7 +108,8 @@ Local counts persist in `~/.local/state/swenchan/dev/analytics.duckdb`. The temp
 expire on restart. Set `ANALYTICS_ADMIN_PASSWORD` in the server environment to use a stable password.
 Use `PORT` to change the port and bypass proxies for `localhost`, `127.0.0.1` and `::1`.
 
-Both languages and both public page types report to the same site. The admin page never loads the tracker.
+Only the home and communications pages in both languages report to the same site.
+Developer Education and the admin page never load the tracker.
 A visit is scoped to a tab with a 30-minute inactivity window. Only the last active time is kept in session
 storage. Without storage, a new page starts a new visit. There is no cross-tab visitor identifier or unique
 person count. Frontmost visible time is sent in increments every 15 seconds, on navigation and on hide.
@@ -141,7 +153,7 @@ Run the dependency-free regression check before publishing:
 node scripts/check-seo.mjs
 ```
 
-The check validates both language pairs, reciprocal `hreflang`, canonical and
+The check validates all three language pairs, reciprocal `hreflang`, canonical and
 social metadata, the shared `Person` on `ProfilePage` and `CollectionPage`, local
 assets, the Open Graph image, the custom domain, the sitemap URLs, and contact
 and project links in static HTML and bilingual app data.
