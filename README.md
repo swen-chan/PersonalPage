@@ -53,9 +53,10 @@ Edit both communications pages directly in HTML. They share the site's visual
 tokens but use natural scrolling and do not load the homepage script. The link
 in Selected Work sits outside the project controls rebuilt by JavaScript.
 
-The home and communications pages share the Trader Trainer screenshot. The two
-learning maps are captures of the [English](https://aiweb3.school/en/) and
-[Chinese](https://aiweb3.school/) curriculum pages. The project marks come from
+The home and communications pages share the Trader Trainer screenshot. Each
+AI × Web3 School case study shows its [English](https://aiweb3.school/en/) or
+[Chinese](https://aiweb3.school/) homepage and links to the corresponding
+learning map. The project marks come from
 [AI × Web3 School](https://aiweb3.school/favicon-vector.svg),
 [Virtuals](https://www.virtuals.io/v2/logo.svg) and
 [Hermes Agent](https://hermesagent.com/docs/img/logo.png).

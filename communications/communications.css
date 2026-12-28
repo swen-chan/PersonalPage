@@ -548,6 +548,22 @@ html[lang^="zh"] .intro h1 {
   font-size: 0.95rem;
 }
 
+#school {
+  padding-block: clamp(2rem, 4vw, 3.7rem);
+  row-gap: clamp(1.8rem, 3vw, 2.75rem);
+}
+
+.school-cover a {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: white;
+}
+
+.school-cover img {
+  aspect-ratio: 1.42;
+  object-fit: cover;
+}
+
 .reading,
 .review {
   padding: clamp(1.5rem, 2.7vw, 2.5rem);
@@ -555,7 +571,7 @@ html[lang^="zh"] .intro h1 {
 }
 
 .reading {
-  margin-top: 1.8rem;
+  grid-column: 1 / -1;
   background: #f1ebdd;
 }
 
@@ -605,6 +621,38 @@ html[lang^="zh"] .intro h1 {
 .reading a[lang]:hover {
   background: var(--accent-strong);
   color: var(--cream);
+}
+
+@media (min-width: 961px) {
+  .reading {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 1.55rem 2rem 1.25rem;
+  }
+
+  .reading .source {
+    grid-area: 1 / 2;
+  }
+
+  .reading ul {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+    column-gap: 7%;
+    margin: 1.15rem 0 0;
+    border-bottom: 0;
+  }
+
+  .reading li {
+    padding-block: 0.6rem;
+  }
+
+  .reading li:nth-child(3) {
+    border-top: 0;
+  }
 }
 
 .workflow {
@@ -740,9 +788,33 @@ html[lang^="zh"] .intro h1 {
     margin-top: 0.75rem;
   }
 
-  .roadmap {
-    width: min(100%, 36rem);
-    justify-self: center;
+  #school {
+    grid-template-areas: "heading" "cover" "description" "guides";
+    row-gap: 1.45rem;
+  }
+
+  #school .story {
+    display: contents;
+  }
+
+  .school-heading {
+    grid-area: heading;
+  }
+
+  #school .byline {
+    margin-bottom: 0;
+  }
+
+  .school-cover {
+    grid-area: cover;
+  }
+
+  .school-description {
+    grid-area: description;
+  }
+
+  .reading {
+    grid-area: guides;
   }
 
   .illustration {
@@ -895,6 +967,16 @@ html[lang^="zh"] .intro h1 {
   .invitation .button {
     font-size: 0.9375rem;
     padding-inline: 1rem;
+  }
+}
+
+@media (max-width: 660px) {
+  #school .references {
+    column-gap: 1.15rem;
+  }
+
+  .school-cover img {
+    aspect-ratio: 1.52;
   }
 }
 
