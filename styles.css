@@ -1260,13 +1260,7 @@ h3 {
   margin: -9px 3px -10px 0;
 }
 
-.work-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.4rem;
-}
-
-.work-links a {
+.communications-link {
   padding-block: 5px;
   color: var(--accent-strong);
   font-size: 0.875rem;
@@ -1275,7 +1269,7 @@ h3 {
   text-underline-offset: 0.25em;
 }
 
-.work-links a:hover {
+.communications-link:hover {
   color: var(--ink);
 }
 
@@ -2651,12 +2645,6 @@ h3 {
 
   .project-tools {
     margin: -6px 0;
-  }
-
-  .work-links a {
-    display: flex;
-    align-items: center;
-    min-height: 40px;
   }
 
   .project-stage-nav {

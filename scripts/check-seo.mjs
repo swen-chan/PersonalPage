@@ -38,7 +38,7 @@ const locales = [
   },
 ];
 
-function localizedPages(route, check, emailCount = 2) {
+function localizedPages(route) {
   const alternates = new Map([
     ["en", rootUrl + route],
     ["zh-Hans", zhUrl + route],
@@ -46,19 +46,14 @@ function localizedPages(route, check, emailCount = 2) {
   ]);
   return locales.map((locale) => ({
     ...locale,
-    check,
-    emailCount,
+    route,
     alternates,
     url: locale.home + route,
     file: new URL(locale.home + route).pathname.slice(1) + "index.html",
   }));
 }
 
-const pages = [
-  ...localizedPages("", assertHomepage),
-  ...localizedPages("communications/", assertCommunications),
-  ...localizedPages("developer-education/", assertDeveloperEducation, 1),
-];
+const pages = [...localizedPages(""), ...localizedPages("communications/")];
 
 const app = readFileSync(path.join(root, "app.js"), "utf8");
 const sitemap = readFileSync(path.join(root, "sitemap.xml"), "utf8");
@@ -185,7 +180,7 @@ for (const page of pages) {
   const emailLinks = getTags(html, "a")
     .map((tag) => getAttribute(tag, "href"))
     .filter((href) => href?.startsWith("mailto:"));
-  assert.deepEqual(emailLinks, Array(page.emailCount).fill("mailto:" + contactEmail), page.file + " contact links");
+  assert.deepEqual(emailLinks, Array(2).fill("mailto:" + contactEmail), page.file + " contact links");
 
   assert.equal(getMeta(html, "property", "og:url"), page.url);
   assert.equal(getMeta(html, "property", "og:locale"), page.ogLocale);
@@ -233,7 +228,8 @@ for (const page of pages) {
     }
   }
 
-  page.check(html, page, graph, { title, description, h1 });
+  if (page.route === "") assertHomepage(html, page, graph);
+  else assertCommunications(html, page, graph);
 }
 
 function assertHomepage(html, page, graph) {
@@ -261,11 +257,6 @@ function assertHomepage(html, page, graph) {
     ),
     page.file + " must keep the communications link in Selected Work",
   );
-  const workLinks = html.match(/class="project-tools"[^>]*>([\s\S]*?)\bid="projectStageNav"/)?.[1] ?? "";
-  const workHrefs = getTags(workLinks, "a").map((tag) => getAttribute(tag, "href"));
-  for (const href of ["communications/", "developer-education/"]) {
-    assert.ok(workHrefs.includes(href), page.file + " static Selected Work link: " + href);
-  }
 
   const fundesciLink = getTags(html, "a").find(
     (tag) => getAttribute(tag, "href") === fundesciGithubUrl,
@@ -342,11 +333,11 @@ function assertHomepage(html, page, graph) {
   );
 }
 
-function assertCollection(html, page, graph, fragment) {
+function assertCommunications(html, page, graph) {
   assert.equal(getMeta(html, "property", "og:type"), "website");
   const collection = graph.find((item) => item["@type"] === "CollectionPage");
   assert.ok(collection, page.file + " JSON-LD must describe a CollectionPage");
-  assert.equal(collection["@id"], page.url + fragment);
+  assert.equal(collection["@id"], page.url + "#communications");
   assert.equal(collection.url, page.url);
   assert.equal(collection.inLanguage, page.lang);
   assert.ok(collection.name?.trim(), page.file + " collection name");
@@ -354,19 +345,14 @@ function assertCollection(html, page, graph, fragment) {
   assert.doesNotMatch(html, /<script\b[^>]*\bsrc=["'][^"']*\bapp\.js\b/i);
   const body = html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? "";
   assert.ok(body.replace(/<[^>]+>/g, "").includes(contactEmail), page.file + " visible email");
-  const links = getTags(html, "a").map((tag) => getAttribute(tag, "href"));
-  assert.ok(links.includes("../"), page.file + " must link back to the localized homepage");
-  return { body, links, collection };
-}
-
-function assertCommunications(html, page, graph) {
-  const { body, links } = assertCollection(html, page, graph, "#communications");
   const outcomes = body.match(/<ul class="outcomes"[^>]*>([\s\S]*?)<\/ul>/)?.[1] ?? "";
   assert.match(
     outcomes.replace(/<[^>]+>/g, ""),
     page.lang === "zh-Hans" ? /2,000\+次 HTTP 请求/ : /2,000\+HTTP requests/,
     page.file + " must count launch-day HTTP requests separately from practice sessions",
   );
+  const links = getTags(html, "a").map((tag) => getAttribute(tag, "href"));
+  assert.ok(links.includes("../"), page.file + " must link back to the localized homepage");
   assert.ok(links.includes(traderTrainerGithubUrl), page.file + " Trader Trainer repository");
   assert.ok(
     ["https://tradertrainer.app/", "https://tradertrain.vercel.app/"].some((base) =>
@@ -380,65 +366,6 @@ function assertCommunications(html, page, graph) {
   }
 }
 
-function assertDeveloperEducation(html, page, graph, { title, description, h1 }) {
-  const { body, links, collection } = assertCollection(html, page, graph, "#developer-education");
-  const heading = page.lang === "zh-Hans" ? "开发者教育" : "Developer Education";
-  assert.equal(h1.replace(/<[^>]+>/g, "").trim().replace(/\s+/g, " "), heading, page.file + " heading");
-  assert.equal(title, heading + " | Swen Chan", page.file + " title");
-  assert.equal(getMeta(html, "property", "og:title"), title);
-  assert.equal(getMeta(html, "name", "twitter:title"), title);
-  assert.equal(getMeta(html, "property", "og:description"), description);
-  assert.equal(getMeta(html, "name", "twitter:description"), description);
-  assert.equal(getMeta(html, "property", "og:locale:alternate"),
-    locales.find((locale) => locale.lang !== page.lang).ogLocale);
-  assert.equal(collection.name, title);
-  assert.equal(collection.description, description);
-  assert.doesNotMatch(html, /<script\b[^>]*\bsrc=["'][^"']*\banalytics(?:-config)?\.js\b/i);
-
-  const sections = ["hermes", "school", "fee-lab", "virtuals", "workshop", "contact"];
-  const ids = [...body.matchAll(/\sid=["']([^"']+)["']/g)].map((match) => match[1]);
-  assert.deepEqual(ids.filter((id) => sections.includes(id)), sections, page.file + " section order");
-  const headingLinks = [...body.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)]
-    .flatMap(([, content]) => getTags(content, "a"))
-    .map((tag) => getAttribute(tag, "href"));
-  for (const id of sections) {
-    assert.ok(headingLinks.includes("#" + id), page.file + " section permalink #" + id);
-  }
-
-  const hermes = "https://github.com/swen-chan/hermes-demo/blob/main/";
-  const school = "https://github.com/IntensiveCoLearning/AI-Web3-School";
-  const tutor = "https://github.com/EIP-Playground/EIP-Playground/blob/" +
-    "67e25b2980855bf3f1c87108bc5e2b83bee33933/spoon-core/spoon_ai/tutor/service.py";
-  const roadmap = (page.lang === "zh-Hans" ? "../../" : "../") +
-    "assets/projects/school-roadmap-" + page.appLanguage + ".webp";
-  for (const href of [
-    hermes + "01-talk-outline.md",
-    hermes + "02-slides.md",
-    hermes + "03-hermes-guide.md",
-    hermes + "03-hermes-guide.md#1-前置条件选一条路径",
-    hermes + "03-hermes-guide.md#2-安装-hermes",
-    "https://x.com/SwenChan/status/2058267141707854223",
-    "https://x.com/SwenChan/status/2057349592296075285",
-    "https://x.com/SwenChan/status/2058272289041609186",
-    school + "/blob/main/notes/swen-chan.md",
-    school + "#statistics",
-    "https://aiweb3.school/en/",
-    "https://aiweb3.school/",
-    roadmap,
-    tutor + "#L294-L338",
-    tutor + "#L706-L726",
-    "../communications/#virtuals",
-    "https://github.com/swen-chan",
-    "https://www.linkedin.com/in/swenchan",
-  ]) {
-    assert.ok(links.includes(href), page.file + " missing link: " + href);
-  }
-  const image = getTags(body, "img").find((tag) => getAttribute(tag, "src") === roadmap);
-  assert.ok(image && getAttribute(image, "alt")?.trim(), page.file + " localized roadmap with alt text");
-  assert.equal(getAttribute(image, "width"), "2190");
-  assert.equal(getAttribute(image, "height"), "3366");
-}
-
 const imagePath = path.join(root, "assets/social/swen-chan-og.png");
 assert.ok(existsSync(imagePath), "Generated Open Graph PNG must exist");
 const image = readFileSync(imagePath);
@@ -450,7 +377,7 @@ assert.equal(image.readUInt32BE(20), 630, "Open Graph image height must be 630px
 const sitemapEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
   (match) => match[1],
 );
-assert.equal(sitemapEntries.length, pages.length, "Sitemap must contain exactly " + pages.length + " pages");
+assert.equal(sitemapEntries.length, pages.length, "Sitemap must contain exactly four pages");
 const sitemapUrls = sitemapEntries.map(
   (entry) => entry.match(/<loc>([^<]+)<\/loc>/)?.[1],
 );
@@ -522,5 +449,5 @@ assert.match(app, /new URL\(["']\.["'], document\.currentScript\?\.src/);
 assert.doesNotMatch(app, /Shenzhen|深圳/, "Bilingual identity copy must stay location-neutral");
 
 console.log(
-  "SEO checks passed for " + pages.length + " pages: bilingual home, communications and developer education, canonicals, hreflang, roles, social cards, JSON-LD, assets, sitemap and project links.",
+  "SEO checks passed: bilingual home and communications pages, canonicals, hreflang, recent roles, social cards, JSON-LD, assets, sitemap, and Trader Trainer links.",
 );
